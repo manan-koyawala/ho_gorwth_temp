@@ -21,7 +21,7 @@ class SignInScreen extends StatelessWidget
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      AppBarCancel(),
+                      sizeH(35),
                       SizedBox(
                           height: getScreenHeight(context) / 6,
                           width: getScreenWidth(context),
@@ -44,7 +44,9 @@ class SignInScreen extends StatelessWidget
                       sizeH25(),
                       simpleButton(
                           backgroundColor: CustomColors.primaryColor,
-                          onTap: () {},
+                          onTap: () {
+                            Navigation.pushNamedReplacement(dashboardScreen);
+                          },
                           prefixIcon: Icon(
                             Icons.email,
                             size: 20,
@@ -102,7 +104,7 @@ class SignInScreen extends StatelessWidget
             )),
             BottomAuthButton(
               onTap: () {
-                Navigation.pushNamedReplacement(signUpScreen);
+                Navigation.pushNamed(signUpScreen);
               },
               title: CustomStrings.no_account,
               button_title: CustomStrings.sign_up,
