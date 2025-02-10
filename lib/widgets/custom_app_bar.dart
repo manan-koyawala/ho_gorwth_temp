@@ -39,7 +39,7 @@ class CustomAppBar extends StatelessWidget with text_with_button, utils {
       color: theme.canvasColor,
       child: Row(
         children: [
-          showAppLogo == null || showAppLogo == false ? AppLogo() : Container(),
+          showAppLogo == null || showAppLogo == false ? Container() : AppLogo(),
           showBack == null || showBack == false
               ? Container()
               : iconButton(
@@ -59,20 +59,6 @@ class CustomAppBar extends StatelessWidget with text_with_button, utils {
               child: Row(
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
-              showAppLogo == null || showAppLogo == false
-                  ? Container()
-                  : CP(
-                      h: 16,
-                      child: InkWell(
-                        onTap: onSignInButtonTap ?? () {},
-                        child: text(
-                          text: CustomStrings.sign_in.toUpperCase(),
-                          fontSize: 16,
-                          textColor: theme.hoverColor,
-                          fontWeight: 5,
-                        ),
-                      ),
-                    ),
               showNotification == null || showNotification == false
                   ? Container()
                   : Stack(
