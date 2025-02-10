@@ -109,7 +109,7 @@ class SignUpScreen extends StatelessWidget
             )),
             BottomAuthButton(
               onTap: () {
-                Navigation.pushNamedReplacement(signInScreen);
+                Navigation.pushNamedAndRemoveUntil(signInScreen);
               },
               title: CustomStrings.already_have,
               button_title: CustomStrings.sign_in,
