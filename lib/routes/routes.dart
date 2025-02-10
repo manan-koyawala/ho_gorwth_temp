@@ -1,0 +1,89 @@
+import 'package:udemy_x_ho_growth/screens/webview.dart';
+import 'package:udemy_x_ho_growth/screens/about_ho_growth.dart';
+import 'package:udemy_x_ho_growth/utilities/package_export.dart';
+import 'package:udemy_x_ho_growth/screens/my_profile_screen.dart';
+import 'package:udemy_x_ho_growth/screens/payment_history_screen.dart';
+import 'package:udemy_x_ho_growth/screens/change_password_screen.dart';
+
+// * Route names
+const String splashScreen = "splash_screen";
+const String onboardingScreen = "on_boarding_screen";
+const String signInScreen = "sign_in_screen";
+const String signUpScreen = "sign_up_screen";
+const String dashboardScreen = "dashboard_screen";
+const String featuredScreen = "featured_screen";
+const String searchScreen = "search_screen";
+const String myLearningScreen = "my_learning_screen";
+const String wishlistScreen = "mylist_screen";
+const String accountScreen = "account_screen";
+const String detailedScreen = "detailed_screen";
+const String curriculumScreen = "curriculum_screen";
+const String seeAllCoursesScreen = "see_all_courses_screen";
+const String myLearningDetailedScreen = "my_learning_detailed_screen";
+const String notificationScreen = "notification_screen";
+const String myProfileScreen = "my_profile_screen";
+const String changePasswordScreen = "change_password_screen";
+const String paymentHistoryScreen = "payment_history_screen";
+const String aboutHoGrowthScreen = "about_hogrowth_screen";
+const String webView = "web_view";
+
+// * Contoller
+MaterialPageRoute<dynamic> contoller(RouteSettings routes) {
+  switch (routes.name) {
+    case splashScreen:
+      return Navigation.route(SplashScreen());
+    case onboardingScreen:
+      return Navigation.route(OnBoardingScreen());
+    case signInScreen:
+      return Navigation.route(SignInScreen());
+    case signUpScreen:
+      return Navigation.route(SignUpScreen());
+    case dashboardScreen:
+      return Navigation.route(DashboardScreen());
+    case featuredScreen:
+      return Navigation.route(FeaturedScreen());
+    case searchScreen:
+      return Navigation.route(SearchScreen());
+    case myLearningScreen:
+      return Navigation.route(MyLearningsScreen());
+    case wishlistScreen:
+      return Navigation.route(WishListScreen());
+    case accountScreen:
+      return Navigation.route(AccountScreen());
+    case detailedScreen:
+      final args = routes.arguments as Map?;
+      return Navigation.route(DetailedProductScreen(
+        heroTag: args!["heroTag"],
+      ));
+    case curriculumScreen:
+      final args = routes.arguments as Map?;
+      return Navigation.route(CurriculumScreen(
+        sections: args!["sections"],
+        length: args["length"],
+      ));
+    case seeAllCoursesScreen:
+      return Navigation.route(SeeAllCoursesScreen());
+    case myLearningDetailedScreen:
+      return Navigation.route(MyLearningDetailedScreen());
+    case notificationScreen:
+      return Navigation.route(NotificationScreen());
+    case myProfileScreen:
+      return Navigation.route(MyProfileScreen());
+    case changePasswordScreen:
+      return Navigation.route(ChangePasswordScreen());
+    case paymentHistoryScreen:
+      return Navigation.route(PaymentHistoryScreen());
+    case aboutHoGrowthScreen:
+      return Navigation.route(AboutHoGrowthScreen());
+    case webView:
+      final args = routes.arguments as Map?;
+
+      return Navigation.route(WebView(
+        url: args!["url"],
+        title: args["title"],
+      ));
+
+    default:
+      throw ("${routes.name} route doesn't exist");
+  }
+}

@@ -1,0 +1,108 @@
+import 'package:udemy_x_ho_growth/utilities/package_export.dart';
+
+class ProductView extends StatelessWidget with text_with_button, utils {
+  const ProductView(
+      {super.key,
+      this.bestSeller,
+      required this.label,
+      required this.sub_label,
+      required this.rating,
+      required this.price,
+      required this.image_url,
+      required this.peopleCount,
+      required this.onTap,
+      required this.heroTag});
+  final bool? bestSeller;
+  final String label;
+  final String sub_label;
+  final double rating;
+  final double price;
+  final String image_url;
+  final int peopleCount;
+  final VoidCallback onTap;
+  final String heroTag;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return SizedBox(
+      height: 300,
+      width: getScreenWidth(context) * .6,
+      child: ClickEffect(
+        onTap: onTap,
+        borderRadius: radius(0),
+        child: Container(
+          margin: const EdgeInsets.only(right: 16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Hero(
+                tag: heroTag,
+                child: ClipRRect(
+                  borderRadius: radius(5),
+                  child: SizedBox(
+                    height: 140,
+                    width: getScreenWidth(context) * .6,
+                    child: Image.asset(
+                      image_url,
+                      fit: BoxFit.cover,
+                    ),
+                  ),
+                ),
+              ),
+              sizeH(5),
+              text(
+                text: label,
+                fontSize: 20,
+                fontWeight: 5,
+                softWrap: true,
+                textColor: theme.cardColor,
+              ),
+              sizeH(5),
+              text(
+                text: sub_label,
+                fontSize: 12,
+                textColor: theme.focusColor,
+              ),
+              sizeH(5),
+              Row(
+                children: [
+                  MyRatingBar(rating: rating, onRatingUpdate: (rating) {}),
+                  sizeW(5),
+                  text(
+                    text: "($peopleCount)",
+                    fontSize: 10,
+                    textColor: theme.focusColor,
+                  ),
+                ],
+              ),
+              sizeH(5),
+              text(
+                text: "$rupeeSymbol${price.toStringAsFixed(2)}",
+                fontSize: 18,
+                fontWeight: 7,
+                textColor: theme.cardColor,
+              ),
+              sizeH(5),
+              bestSeller != null && bestSeller!
+                  ? Container(
+                      padding: const EdgeInsets.all(6),
+                      decoration: BoxDecoration(
+                        color: CustomColors.primaryColor,
+                        borderRadius: radius(2),
+                      ),
+                      child: text(
+                        text: "Bestseller",
+                        fontSize: 12,
+                        fontWeight: 5,
+                        textColor: black, // black
+                      ),
+                    )
+                  : Container()
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

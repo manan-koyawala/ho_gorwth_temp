@@ -1,0 +1,124 @@
+import 'package:flutter/cupertino.dart';
+import 'package:udemy_x_ho_growth/utilities/package_export.dart';
+
+class CustomAppBar extends StatelessWidget with text_with_button, utils {
+  const CustomAppBar({
+    super.key,
+    this.showBack,
+    this.showNotification,
+    this.showSignInButton,
+    this.onNotificationTap,
+    this.onSignInButtonTap,
+    this.showShareIcon,
+    this.onShare,
+    this.onCartClick,
+    this.showCart,
+    this.title,
+    this.onBack,
+  });
+  final bool? showBack;
+  final bool? showNotification;
+  final bool? showSignInButton;
+  final bool? showShareIcon;
+  final bool? showCart;
+  final String? title;
+  final VoidCallback? onNotificationTap;
+  final VoidCallback? onSignInButtonTap;
+  final VoidCallback? onShare;
+  final VoidCallback? onCartClick;
+  final VoidCallback? onBack;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Container(
+      alignment: Alignment.center,
+      height: 50,
+      width: getScreenWidth(context),
+      color: theme.canvasColor,
+      child: Row(
+        children: [
+          showBack == null || showBack == false
+              ? Container()
+              : iconButton(
+                  onTap: () {
+                    onBack ?? Navigation.pop();
+                  },
+                  icon: Icon(
+                    Icons.arrow_back,
+                    color: theme.cardColor,
+                  )),
+          text(
+              text: title ?? '',
+              fontSize: 20,
+              textColor: theme.cardColor,
+              fontWeight: 7),
+          Expanded(
+              child: Row(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              showSignInButton == null || showSignInButton == false
+                  ? Container()
+                  : CP(
+                      h: 16,
+                      child: InkWell(
+                        onTap: onSignInButtonTap ?? () {},
+                        child: text(
+                          text: CustomStrings.sign_in.toUpperCase(),
+                          fontSize: 16,
+                          textColor: theme.hoverColor,
+                          fontWeight: 5,
+                        ),
+                      ),
+                    ),
+              showNotification == null || showNotification == false
+                  ? Container()
+                  : Stack(
+                      children: [
+                        iconButton(
+                            onTap: onNotificationTap ?? () {},
+                            icon: Icon(
+                              CupertinoIcons.bell,
+                              color: theme.cardColor,
+                            )),
+                        Positioned(
+                          right: 15,
+                          top: 12,
+                          child: CircleAvatar(
+                            radius: 5,
+                            backgroundColor: CustomColors.primaryColor,
+                          ),
+                        )
+                      ],
+                    ),
+              showShareIcon == null || showShareIcon == false
+                  ? Container()
+                  : Stack(
+                      children: [
+                        iconButton(
+                            onTap: onShare ?? () {},
+                            icon: Icon(
+                              Icons.share,
+                              color: theme.cardColor,
+                            )),
+                      ],
+                    ),
+              showCart == null || showCart == false
+                  ? Container()
+                  : Stack(
+                      children: [
+                        iconButton(
+                            onTap: onCartClick ?? () {},
+                            icon: Icon(
+                              CupertinoIcons.cart,
+                              color: theme.cardColor,
+                            )),
+                      ],
+                    ),
+            ],
+          ))
+        ],
+      ),
+    );
+  }
+}
