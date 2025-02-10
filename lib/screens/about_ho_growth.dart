@@ -38,7 +38,7 @@ class AboutHoGrowthScreen extends StatelessWidget with text_with_button, utils {
                 onTap: () {
                   Navigation.pushNamedArgs(webView, {
                     "url": "https://hogrowth.com/about-us",
-                    "title": CustomStrings.privacy_policy,
+                    "title": CustomStrings.about_us,
                   });
                 },
                 label: CustomStrings.about_us),

@@ -25,7 +25,6 @@ class FeaturedScreen extends StatelessWidget with text_with_button, utils {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               CustomAppBar(
-                showSignInButton: true,
                 showNotification: true,
                 onNotificationTap: () {
                   Navigation.pushNamed(notificationScreen);

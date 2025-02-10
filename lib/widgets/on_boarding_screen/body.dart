@@ -1,6 +1,4 @@
-import 'package:udemy_x_ho_growth/routes/routes.dart';
 import 'package:udemy_x_ho_growth/utilities/package_export.dart';
-import 'package:udemy_x_ho_growth/utilities/PackageConstants.dart';
 
 class Body extends StatelessWidget with text_with_button, utils {
   const Body({super.key});
@@ -17,24 +15,10 @@ class Body extends StatelessWidget with text_with_button, utils {
         children: [
           Expanded(
             child: simpleButton(
-              height: 50,
-              onTap: () {
-                Navigation.pushNamed(dashboardScreen);
-              },
-              backgroundColor: theme.hintColor,
-              title: text(
-                text: CustomStrings.browse,
-                fontSize: 18,
-                fontWeight: 7,
-                textColor: theme.splashColor,
-              ),
-            ),
-          ),
-          Expanded(
-            child: simpleButton(
                 height: 50,
                 onTap: () {
-                  Navigation.pushNamed(signInScreen);
+                  CommonSharedPreferences.setIntro(true);
+                  Navigation.pushNamedReplacement(signInScreen);
                 },
                 backgroundColor: theme.hintColor,
                 title: text(

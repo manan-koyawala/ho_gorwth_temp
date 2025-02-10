@@ -1,4 +1,5 @@
 import 'package:flutter/cupertino.dart';
+import 'package:udemy_x_ho_growth/widgets/app_logo.dart';
 import 'package:udemy_x_ho_growth/utilities/package_export.dart';
 
 class CustomAppBar extends StatelessWidget with text_with_button, utils {
@@ -6,7 +7,7 @@ class CustomAppBar extends StatelessWidget with text_with_button, utils {
     super.key,
     this.showBack,
     this.showNotification,
-    this.showSignInButton,
+    this.showAppLogo,
     this.onNotificationTap,
     this.onSignInButtonTap,
     this.showShareIcon,
@@ -18,7 +19,7 @@ class CustomAppBar extends StatelessWidget with text_with_button, utils {
   });
   final bool? showBack;
   final bool? showNotification;
-  final bool? showSignInButton;
+  final bool? showAppLogo;
   final bool? showShareIcon;
   final bool? showCart;
   final String? title;
@@ -38,6 +39,7 @@ class CustomAppBar extends StatelessWidget with text_with_button, utils {
       color: theme.canvasColor,
       child: Row(
         children: [
+          showAppLogo == null || showAppLogo == false ? AppLogo() : Container(),
           showBack == null || showBack == false
               ? Container()
               : iconButton(
@@ -57,7 +59,7 @@ class CustomAppBar extends StatelessWidget with text_with_button, utils {
               child: Row(
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
-              showSignInButton == null || showSignInButton == false
+              showAppLogo == null || showAppLogo == false
                   ? Container()
                   : CP(
                       h: 16,
