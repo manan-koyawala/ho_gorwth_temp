@@ -1,4 +1,5 @@
 import 'package:flutter/cupertino.dart';
+import 'package:udemy_x_ho_growth/screens/Payment_Screen.dart';
 import 'package:udemy_x_ho_growth/utilities/package_export.dart';
 
 class DetailedProductScreen extends StatelessWidget
@@ -49,9 +50,13 @@ class DetailedProductScreen extends StatelessWidget
                             ),
                           ),
                           sizeW(15),
-                          Expanded(
-                              child: ThemeButton(
-                            onTap: () {},
+                          Expanded(child: ThemeButton(
+                            onTap: () {
+                              Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                      builder: (context) => PaymentScreen()));
+                            },
                           ))
                         ],
                       ),
@@ -216,7 +221,13 @@ class DetailedProductScreen extends StatelessWidget
                         ),
                         sizeH(10),
                         ThemeButton(
-                          onTap: () {},
+                          onTap: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                  builder: (context) => PaymentScreen()),
+                            );
+                          },
                         ),
                         sizeH25(),
                         AddToCart(
