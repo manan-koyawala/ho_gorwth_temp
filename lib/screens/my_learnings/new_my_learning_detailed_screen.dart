@@ -1,4 +1,6 @@
 import 'package:flutter/rendering.dart';
+import 'package:udemy_x_ho_growth/screens/my_learnings/about_this_course_screen.dart';
+import 'package:udemy_x_ho_growth/screens/my_learnings/course_certificate_screen.dart';
 import 'package:udemy_x_ho_growth/utilities/package_export.dart';
 import 'package:udemy_x_ho_growth/widgets/my_learnings_detailed/quiz_viewer.dart';
 import 'package:udemy_x_ho_growth/widgets/my_learnings_detailed/document_viewer.dart';
@@ -80,10 +82,45 @@ class _MyLearningDetailedScreenState extends State<MyLearningDetailedScreen>
   Widget _buildMoreSection() {
     return ListView(
       children: [
-        _buildMoreItem(Icons.info_outline, "About this Course", () {}),
-        _buildMoreItem(Icons.school, "What you'll learn", () {}),
-        _buildMoreItem(Icons.library_books, "Course Includes", () {}),
-        _buildMoreItem(Icons.card_giftcard, "Course Certificate", () {}),
+        _buildMoreItem(Icons.info_outline, "About this Course", () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => AboutCourseScreen(courseData: {
+                "title": "Master Python Programming",
+                "description": "Learn Python programming in just a few hours!",
+              }),
+            ),
+          );
+        }),
+        _buildMoreItem(Icons.school, "What you'll learn", () {
+          _showDialog(context, "What you'll learn", [
+            "The basics of Python programming language by examples.",
+            "Object-oriented programming concept (OOP).",
+            "Classes, objects, inheritance, garbage collection.",
+            "Advanced Python programming techniques."
+          ]);
+        }),
+        _buildMoreItem(Icons.library_books, "Course Includes", () {
+          _showDialog(context, "Course Includes", [
+            "19 Total hours on-demand video",
+            "Articles",
+            "Full lifetime access",
+            "Access on mobile, desktop, and TV",
+            "Certificate of completion"
+          ]);
+        }),
+        _buildMoreItem(Icons.info_outline, "Course Certificate", () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => CourseCertificate(course: {
+                "title": "Master Python Programming", // Example course data
+                "description": "Learn Python programming in just a few hours!"
+              }),
+            ),
+          );
+        }),
         _buildMoreItem(
           Icons.share,
           "Share this Course",
@@ -330,12 +367,8 @@ class _MyLearningDetailedScreenState extends State<MyLearningDetailedScreen>
                 dividerColor: Colors.transparent,
                 unselectedLabelColor: theme.focusColor,
                 tabs: [
-                  Tab(
-                    text: "Lectures",
-                  ),
-                  Tab(
-                    text: "More",
-                  ),
+                  Tab(text: CustomStrings.lecturesL),
+                  Tab(text: CustomStrings.more),
                 ],
               ),
               Expanded(
@@ -349,4 +382,64 @@ class _MyLearningDetailedScreenState extends State<MyLearningDetailedScreen>
       ),
     );
   }
+}
+
+void _showDialog(BuildContext context, String title, List<String> content) {
+  bool isDarkMode = Theme.of(context).brightness == Brightness.dark;
+  showDialog(
+    context: context,
+    barrierDismissible: true,
+    builder: (context) {
+      return AlertDialog(
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(10),
+          side: BorderSide(color: Colors.white, width: 2),
+        ),
+        backgroundColor: isDarkMode ? Colors.black : Colors.white,
+        title: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text(
+              title,
+              style: TextStyle(
+                color: isDarkMode ? Colors.white : Colors.black,
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            GestureDetector(
+              onTap: () => Navigator.of(context).pop(),
+              child: Icon(
+                Icons.close,
+                color: isDarkMode ? Colors.white : Colors.black,
+              ),
+            ),
+          ],
+        ),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: content.map((item) {
+            return Padding(
+              padding: const EdgeInsets.symmetric(vertical: 4.0),
+              child: Row(
+                children: [
+                  Icon(Icons.check, color: Color(0XFFFFCD00), size: 18),
+                  SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      item,
+                      style: TextStyle(
+                        color: isDarkMode ? Colors.white : Colors.black,
+                        fontSize: 16,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            );
+          }).toList(),
+        ),
+      );
+    },
+  );
 }
