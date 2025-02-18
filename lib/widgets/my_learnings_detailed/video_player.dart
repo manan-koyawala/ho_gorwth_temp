@@ -1,7 +1,77 @@
+import 'package:flutter/material.dart';
+import 'package:video_player/video_player.dart';
+import 'package:flick_video_player/flick_video_player.dart';
 import 'package:udemy_x_ho_growth/utilities/package_export.dart';
 
-class VideoPlayer extends StatelessWidget with text_with_button, utils {
-  const VideoPlayer({super.key});
+class VideoPlayerWidget extends StatefulWidget {
+  const VideoPlayerWidget({super.key});
+
+  @override
+  State<VideoPlayerWidget> createState() => _VideoPlayerWidgetState();
+}
+
+class _VideoPlayerWidgetState extends State<VideoPlayerWidget>
+    with text_with_button, utils {
+  late FlickManager flickManager;
+
+  @override
+  void initState() {
+    super.initState();
+
+    flickManager = FlickManager(
+      videoPlayerController:
+          VideoPlayerController.asset('assets/video/sample.mp4'),
+      autoPlay: false,
+    );
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+    flickManager.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Stack(
+      children: [
+        SizedBox(
+          height: getScreenHeight(context) / 4,
+          width: getScreenWidth(context),
+          child: FlickVideoPlayer(
+            flickManager: flickManager,
+            flickVideoWithControls: FlickVideoWithControls(
+              closedCaptionTextStyle: TextStyle(fontSize: 8),
+              controls: FlickPortraitControls(),
+            ),
+            flickVideoWithControlsFullscreen: FlickVideoWithControls(
+              controls: FlickLandscapeControls(),
+            ),
+          ),
+        ),
+        // Overlay container for the video
+
+        // Back button
+        Positioned(
+          top: 10,
+          left: 10,
+          child: iconButton(
+            onTap: () {
+              Navigation.pop();
+            },
+            icon: Icon(
+              Icons.arrow_back,
+              color: white,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class VideoPlayerHeader extends StatelessWidget with text_with_button, utils {
+  const VideoPlayerHeader({super.key});
 
   @override
   Widget build(BuildContext context) {
