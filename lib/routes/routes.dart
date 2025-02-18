@@ -4,6 +4,7 @@ import 'package:udemy_x_ho_growth/utilities/package_export.dart';
 import 'package:udemy_x_ho_growth/screens/my_profile_screen.dart';
 import 'package:udemy_x_ho_growth/screens/payment_history_screen.dart';
 import 'package:udemy_x_ho_growth/screens/change_password_screen.dart';
+import 'package:udemy_x_ho_growth/screens/my_learnings/new_my_learning_detailed_screen.dart';
 
 // * Route names
 const String splashScreen = "splash_screen";

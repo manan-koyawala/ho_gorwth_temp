@@ -125,7 +125,7 @@ mixin text_with_button {
     required Widget child,
   }) {
     return InkWell(
-      splashColor: Colors.transparent,
+      splashFactory: NoSplash.splashFactory,
       onTap: onTap,
       child: child,
     );
