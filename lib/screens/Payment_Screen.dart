@@ -25,7 +25,9 @@ class _PaymentScreenState extends State<PaymentScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
-    final textColor = theme.textTheme.bodyLarge?.color ?? Colors.black;
+    final textColor = theme.brightness == Brightness.dark
+        ? theme.textTheme.bodyLarge?.color ?? Colors.white
+        : Colors.black; // Set black for light mode, white for dark mode
 
     return Scaffold(
       backgroundColor: theme.canvasColor,
@@ -74,8 +76,12 @@ class _PaymentScreenState extends State<PaymentScreen> {
                           const SizedBox(height: 4),
                           Text(
                             'by Ho Growth Instructor, Mukesh Kumar',
-                            style:
-                                TextStyle(fontSize: 14, color: theme.hintColor),
+                            style: TextStyle(
+                              fontSize: 14,
+                              color: theme.brightness == Brightness.light
+                                  ? Colors.black
+                                  : theme.hintColor,
+                            ),
                           ),
                         ],
                       ),
@@ -133,8 +139,14 @@ class _PaymentScreenState extends State<PaymentScreen> {
                     _buildSummaryRow('Total Payable:', '₹900.00', textColor,
                         isBold: true),
                     const SizedBox(height: 4),
-                    Text('*Includes Taxes',
-                        style: TextStyle(fontSize: 12, color: theme.hintColor)),
+                    Text(
+                      '*Includes Taxes',
+                      style: TextStyle(
+                          fontSize: 12,
+                          color: theme.brightness == Brightness.light
+                              ? Colors.black
+                              : theme.hintColor),
+                    ),
                     const SizedBox(height: 20),
                   ],
                 ),
@@ -149,7 +161,8 @@ class _PaymentScreenState extends State<PaymentScreen> {
                     height: 50,
                     child: ElevatedButton(
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: isDark ? Colors.amber : Colors.yellow,
+                        backgroundColor:
+                            isDark ? Color(0XFFFFCD00) : Color(0XFFFFCD00),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(8),
                         ),
@@ -169,7 +182,12 @@ class _PaymentScreenState extends State<PaymentScreen> {
                     child: Text(
                       'By proceeding you agree to our Terms, Privacy & Refund Policy',
                       textAlign: TextAlign.center,
-                      style: TextStyle(fontSize: 12, color: theme.hintColor),
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: theme.brightness == Brightness.light
+                            ? Colors.black
+                            : theme.hintColor,
+                      ),
                     ),
                   ),
                 ],
