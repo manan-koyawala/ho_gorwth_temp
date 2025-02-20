@@ -8,22 +8,26 @@ class ThemeButton extends StatelessWidget with text_with_button, utils {
       this.h,
       this.w,
       this.fontSize,
-      this.borderRadius});
+      this.borderRadius,
+      this.disableColor,
+      this.onDisable});
   final VoidCallback onTap;
   final String? label;
   final double? h;
   final double? w;
   final double? fontSize;
   final double? borderRadius;
+  final Color? disableColor;
+  final VoidCallback? onDisable;
 
   @override
   Widget build(BuildContext context) {
     return simpleButton(
       height: h,
       width: w,
-      onTap: onTap,
+      onTap: disableColor == null ? onTap : onDisable ?? () {},
       borderRadius: borderRadius,
-      backgroundColor: CustomColors.primaryColor,
+      backgroundColor: disableColor ?? CustomColors.primaryColor,
       title: text(
         text: label ?? CustomStrings.buy_now,
         fontSize: fontSize ?? 18,

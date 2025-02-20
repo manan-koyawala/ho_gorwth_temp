@@ -20,4 +20,5 @@ class CustomImages {
   static String splash_frame7 = "assets/icons/frame7.png";
   static String item1 = "assets/icons/temp.jpg";
   static String banner = "assets/images/banner.jpg";
+  static String login_asset = "assets/images/login_asset.png";
 }
