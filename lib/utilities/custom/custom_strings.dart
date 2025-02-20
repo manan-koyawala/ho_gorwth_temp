@@ -30,6 +30,32 @@ class CustomStrings {
   static String city = "City";
   static String pincode = "Pincode";
 
+  // * Quiz rules
+  static String quiz = "Quiz";
+  static String questions = "Questions";
+  static String question = "Question";
+  static String start_quiz = "Start quiz";
+  static String submit = "Submit";
+  static String previous_question = "Previous Question";
+  static String next_question = "Next Question";
+  static String continue_learning = "Continue Learning";
+  static String que = "Que";
+  static String of = "of";
+  static String quiz_rules = "Quiz Rules";
+  static String quiz_rule_1 = "The Duration of the quiz is 1 minute.";
+  static String quiz_rule_2 = "The quiz will have 5 questions.";
+  static String quiz_rule_3 =
+      "The type of questions will be multiple choice questions.";
+  static String quiz_rule_4 =
+      "Once you start the quiz you cannot go quiz in between.";
+  static String submitted_on = "Submitted on";
+  static String your_score = "Your Score";
+  static String please_select_answer = "Please select answer";
+  static String quiz_summary = "Quiz Summary";
+  static String selected_answer = "Selected Answer";
+  static String correct_answer = "Correct Answer";
+  static String not_selected = "Not Selected";
+
   // * About HoGrowth
   static String terms_and_conditions = "Terms and Conditions";
   static String privacy_policy = "Privacy Policy";

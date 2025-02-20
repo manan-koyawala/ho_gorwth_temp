@@ -12,11 +12,15 @@ class CourseContent extends StatelessWidget with text_with_button, utils {
     return Column(
       children: [
         Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Icon(
-              icon,
-              color: theme.focusColor,
-              size: iconSize ?? 18,
+            CP(
+              v: 7,
+              child: Icon(
+                icon,
+                color: theme.focusColor,
+                size: iconSize ?? 18,
+              ),
             ),
             sizeW10(),
             Expanded(

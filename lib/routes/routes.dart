@@ -1,7 +1,10 @@
 import 'package:udemy_x_ho_growth/screens/webview.dart';
+import 'package:udemy_x_ho_growth/screens/quiz/quiz_rules.dart';
 import 'package:udemy_x_ho_growth/screens/about_ho_growth.dart';
+import 'package:udemy_x_ho_growth/screens/quiz/quiz_result.dart';
 import 'package:udemy_x_ho_growth/utilities/package_export.dart';
 import 'package:udemy_x_ho_growth/screens/my_profile_screen.dart';
+import 'package:udemy_x_ho_growth/screens/quiz/quiz_questions.dart';
 import 'package:udemy_x_ho_growth/screens/payment_history_screen.dart';
 import 'package:udemy_x_ho_growth/screens/change_password_screen.dart';
 import 'package:udemy_x_ho_growth/screens/my_learnings/new_my_learning_detailed_screen.dart';
@@ -27,6 +30,9 @@ const String changePasswordScreen = "change_password_screen";
 const String paymentHistoryScreen = "payment_history_screen";
 const String aboutHoGrowthScreen = "about_hogrowth_screen";
 const String webView = "web_view";
+const String quizRulesScreen = "quiz_rules_screen";
+const String quizQuestionScreen = "quiz_questions_screen";
+const String quizResultScreen = "quiz_result_screen";
 
 // * Contoller
 MaterialPageRoute<dynamic> contoller(RouteSettings routes) {
@@ -82,6 +88,15 @@ MaterialPageRoute<dynamic> contoller(RouteSettings routes) {
       return Navigation.route(WebView(
         url: args!["url"],
         title: args["title"],
+      ));
+    case quizRulesScreen:
+      return Navigation.route(QuizRulesScreen());
+    case quizQuestionScreen:
+      return Navigation.route(QuizQuestionsScreen());
+    case quizResultScreen:
+      final args = routes.arguments as Map?;
+      return Navigation.route(QuizResultScreen(
+        questions: args![CustomStrings.questions.toLowerCase()],
       ));
 
     default:

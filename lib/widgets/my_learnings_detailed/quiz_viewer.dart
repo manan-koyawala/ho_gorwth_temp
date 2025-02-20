@@ -46,7 +46,9 @@ class QuizViwer extends StatelessWidget with text_with_button, utils {
                   height: 45,
                   width: getScreenWidth(context) / 3,
                   backgroundColor: theme.hintColor,
-                  onTap: () {},
+                  onTap: () {
+                    Navigation.pushNamed(quizRulesScreen);
+                  },
                   borderRadius: 50,
                   title: text(
                     text: "Take Quiz",

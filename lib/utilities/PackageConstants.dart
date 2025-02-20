@@ -277,15 +277,16 @@ class Navigation {
   }
 }
 
-toast(String msg) {
+toast(String msg, {ToastGravity? gravity}) {
   Fluttertoast.showToast(
-      msg: msg,
-      toastLength: Toast.LENGTH_SHORT,
-      gravity: ToastGravity.BOTTOM,
-      timeInSecForIosWeb: 1,
-      backgroundColor: Colors.black54,
-      textColor: Colors.white,
-      fontSize: 16.0);
+    msg: msg,
+    toastLength: Toast.LENGTH_SHORT,
+    gravity: gravity ?? ToastGravity.BOTTOM,
+    timeInSecForIosWeb: 1,
+    backgroundColor: Colors.black54,
+    textColor: Colors.white,
+    fontSize: 16.0,
+  );
 }
 
 class Dialogs with text_with_button, utils {

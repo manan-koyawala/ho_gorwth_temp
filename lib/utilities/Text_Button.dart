@@ -123,11 +123,17 @@ mixin text_with_button {
   Widget inkWell({
     required VoidCallback onTap,
     required Widget child,
+    double? r,
   }) {
-    return InkWell(
-      splashFactory: NoSplash.splashFactory,
-      onTap: onTap,
-      child: child,
+    return ClipRRect(
+      borderRadius: BorderRadius.all(Radius.circular(r ?? 0)),
+      child: InkWell(
+        radius: r,
+        borderRadius: BorderRadius.all(Radius.circular(r ?? 0)),
+        splashFactory: NoSplash.splashFactory,
+        onTap: onTap,
+        child: child,
+      ),
     );
   }
 }
