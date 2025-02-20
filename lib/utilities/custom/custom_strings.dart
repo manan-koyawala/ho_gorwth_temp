@@ -63,6 +63,9 @@ class CustomStrings {
   static String play_store = "HoGrowth in the Play Store";
   static String online_courses = "HoGrowth - Online Courses";
 
+  // * About This Course
+  static String about_this_course = "About This course";
+
   // * Payment history
   static String success = "Success";
   static String successful = "Successful";
