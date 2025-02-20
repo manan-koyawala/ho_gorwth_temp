@@ -1,122 +1,298 @@
-import 'package:udemy_x_ho_growth/utilities/package_export.dart';
+// import 'package:udemy_x_ho_growth/utilities/package_export.dart';
 
-class SignUpScreen extends StatelessWidget
-    with text_with_button, utils, formField {
-  const SignUpScreen({super.key});
+// class SignUpScreen extends StatelessWidget
+//     with text_with_button, utils, formField {
+//   const SignUpScreen({super.key});
+
+//   @override
+//   Widget build(BuildContext context) {
+//     final theme = Theme.of(context);
+//     return SafeArea(
+//       child: Scaffold(
+//         body: Column(
+//           children: [
+//             Expanded(
+//                 child: Container(
+//               width: getScreenWidth(context),
+//               color: theme.canvasColor,
+//               child: CP(
+//                 h: 16,
+//                 child: Column(
+//                   crossAxisAlignment: CrossAxisAlignment.center,
+//                   children: [
+//                     AppBarCancel(),
+//                     SizedBox(
+//                         height: getScreenHeight(context) / 6,
+//                         width: getScreenWidth(context),
+//                         child: Placeholder()),
+//                     sizeH25(),
+//                     text(
+//                         text: CustomStrings.sign_up_title,
+//                         fontSize: 24,
+//                         fontWeight: 7,
+//                         textColor: theme.cardColor,
+//                         textAlign: TextAlign.center),
+//                     sizeH25(),
+//                     Row(
+//                       children: [
+//                         Checkbox(
+//                           value: false,
+//                           onChanged: (val) {},
+//                           activeColor: theme.cardColor,
+//                         ),
+//                         Expanded(
+//                           child: text(
+//                               text: CustomStrings.offers,
+//                               fontSize: 12,
+//                               softWrap: true,
+//                               textColor: theme.cardColor),
+//                         )
+//                       ],
+//                     ),
+//                     sizeH25(),
+//                     simpleButton(
+//                         backgroundColor: theme.hintColor,
+//                         onTap: () {},
+//                         prefixIcon: Icon(
+//                           Icons.email,
+//                           size: 20,
+//                           color: theme.splashColor,
+//                         ),
+//                         prefixIconGap: 5,
+//                         title: text(
+//                             text: CustomStrings.sign_up_with_email,
+//                             fontSize: 18,
+//                             fontWeight: 7,
+//                             textColor: theme.splashColor)),
+//                     sizeH25(),
+//                     Row(
+//                       children: [
+//                         Expanded(
+//                           child: Container(
+//                             height: 2,
+//                             width: double.infinity,
+//                             color: theme.cardColor,
+//                           ),
+//                         ),
+//                         sizeW(10),
+//                         text(
+//                             text: CustomStrings.sign_up_options,
+//                             fontSize: 14,
+//                             textColor: theme.cardColor),
+//                         sizeW(10),
+//                         Expanded(
+//                           child: Container(
+//                             height: 2,
+//                             width: double.infinity,
+//                             color: theme.cardColor,
+//                           ),
+//                         ),
+//                       ],
+//                     ),
+//                     sizeH25(),
+//                     Row(
+//                       mainAxisAlignment: MainAxisAlignment.center,
+//                       children: [
+//                         LoginOptions(
+//                             onTap: () {},
+//                             image_url: CustomImages.auth_with_google),
+//                         LoginOptions(
+//                             onTap: () {},
+//                             image_url: getThemeMode(context)
+//                                 ? CustomImages.auth_with_apple_light
+//                                 : CustomImages.auth_with_apple_dark),
+//                       ],
+//                     ),
+//                   ],
+//                 ),
+//               ),
+//             )),
+//             BottomAuthButton(
+//               onTap: () {
+//                 Navigation.pushNamedAndRemoveUntil(signInScreen);
+//               },
+//               title: CustomStrings.already_have,
+//               button_title: CustomStrings.sign_in,
+//             )
+//           ],
+//         ),
+//       ),
+//     );
+//   }
+// }
+
+import 'package:flutter/material.dart';
+import 'package:udemy_x_ho_growth/utilities/custom/custom_images.dart';
+
+class SignUpScreen extends StatefulWidget {
+  @override
+  _SignUpScreenState createState() => _SignUpScreenState();
+}
+
+class _SignUpScreenState extends State<SignUpScreen> {
+  bool receiveOffers = false; // Checkbox state
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final textColor = theme.textTheme.bodyLarge?.color;
+    final isDarkMode = theme.brightness == Brightness.dark;
+    final borderColor = isDarkMode ? Colors.white : Colors.grey;
+
     return SafeArea(
       child: Scaffold(
-        body: Column(
-          children: [
-            Expanded(
-                child: Container(
-              width: getScreenWidth(context),
-              color: theme.canvasColor,
-              child: CP(
-                h: 16,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.center,
+        backgroundColor: theme.canvasColor,
+        body: SingleChildScrollView(
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: 20),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                const SizedBox(height: 50), // Adjusted space at the top
+                Center(),
+                const SizedBox(height: 20),
+                Center(),
+                const SizedBox(height: 30),
+                buildTextField(
+                    "Name", "Enter Full Name", false, textColor, borderColor),
+                const SizedBox(height: 15),
+                buildTextField("Email ID", "Enter Email ID", false, textColor,
+                    borderColor),
+                const SizedBox(height: 15),
+                buildTextField("Mobile Number", "Enter Mobile Number", false,
+                    textColor, borderColor, TextInputType.phone),
+                const SizedBox(height: 15),
+                buildTextField(
+                    "Password", "Enter Password", true, textColor, borderColor),
+                const SizedBox(height: 10),
+                Row(
                   children: [
-                    AppBarCancel(),
-                    SizedBox(
-                        height: getScreenHeight(context) / 6,
-                        width: getScreenWidth(context),
-                        child: Placeholder()),
-                    sizeH25(),
-                    text(
-                        text: CustomStrings.sign_up_title,
-                        fontSize: 24,
-                        fontWeight: 7,
-                        textColor: theme.cardColor,
-                        textAlign: TextAlign.center),
-                    sizeH25(),
-                    Row(
-                      children: [
-                        Checkbox(
-                          value: false,
-                          onChanged: (val) {},
-                          activeColor: theme.cardColor,
-                        ),
-                        Expanded(
-                          child: text(
-                              text: CustomStrings.offers,
-                              fontSize: 12,
-                              softWrap: true,
-                              textColor: theme.cardColor),
-                        )
-                      ],
+                    Checkbox(
+                      value: receiveOffers,
+                      activeColor: Colors.yellow, // Checkbox box color
+                      checkColor: Colors.black, // Checkmark color
+                      onChanged: (value) {
+                        setState(() {
+                          receiveOffers = value!;
+                        });
+                      },
                     ),
-                    sizeH25(),
-                    simpleButton(
-                        backgroundColor: theme.hintColor,
-                        onTap: () {},
-                        prefixIcon: Icon(
-                          Icons.email,
-                          size: 20,
-                          color: theme.splashColor,
-                        ),
-                        prefixIconGap: 5,
-                        title: text(
-                            text: CustomStrings.sign_up_with_email,
-                            fontSize: 18,
-                            fontWeight: 7,
-                            textColor: theme.splashColor)),
-                    sizeH25(),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: Container(
-                            height: 2,
-                            width: double.infinity,
-                            color: theme.cardColor,
-                          ),
-                        ),
-                        sizeW(10),
-                        text(
-                            text: CustomStrings.sign_up_options,
-                            fontSize: 14,
-                            textColor: theme.cardColor),
-                        sizeW(10),
-                        Expanded(
-                          child: Container(
-                            height: 2,
-                            width: double.infinity,
-                            color: theme.cardColor,
-                          ),
-                        ),
-                      ],
-                    ),
-                    sizeH25(),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        LoginOptions(
-                            onTap: () {},
-                            image_url: CustomImages.auth_with_google),
-                        LoginOptions(
-                            onTap: () {},
-                            image_url: getThemeMode(context)
-                                ? CustomImages.auth_with_apple_light
-                                : CustomImages.auth_with_apple_dark),
-                      ],
+                    Expanded(
+                      child: Text(
+                        "Send me special offers and learning tips",
+                        style: TextStyle(color: textColor),
+                      ),
                     ),
                   ],
                 ),
-              ),
-            )),
-            BottomAuthButton(
-              onTap: () {
-                Navigation.pushNamedAndRemoveUntil(signInScreen);
-              },
-              title: CustomStrings.already_have,
-              button_title: CustomStrings.sign_in,
-            )
-          ],
+                const SizedBox(height: 15),
+                ElevatedButton(
+                  onPressed: () {},
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: const Color(0xFFFFCD00),
+                    minimumSize:
+                        const Size(double.infinity, 50), // Yellow button color
+                    elevation: 12.0,
+                    padding: const EdgeInsets.symmetric(vertical: 10),
+                    shape:
+                        RoundedRectangleBorder(borderRadius: BorderRadius.zero),
+                    textStyle: const TextStyle(color: Colors.white),
+                  ),
+                  child: const Text(
+                    'Sign Up',
+                    style: TextStyle(
+                        color: Colors.black, fontWeight: FontWeight.bold),
+                  ),
+                ),
+                const SizedBox(height: 20),
+                Row(
+                  children: [
+                    const Expanded(
+                        child: Divider(thickness: 1, color: Colors.black26)),
+                    const Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 10),
+                      child: Text("Or"),
+                    ),
+                    const Expanded(
+                        child: Divider(thickness: 1, color: Colors.black26)),
+                  ],
+                ),
+                const SizedBox(height: 20),
+                OutlinedButton.icon(
+                  onPressed: () {},
+                  icon: Image.asset(
+                    CustomImages.auth_with_google,
+                    height: 24, // Adjust size as needed
+                  ),
+                  label: Text(
+                    "Continue with Google",
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
+                      color: isDarkMode ? Colors.white : Colors.black,
+                    ),
+                  ),
+                  style: OutlinedButton.styleFrom(
+                    side: BorderSide(
+                        color: isDarkMode ? Colors.white : Colors.black),
+                    padding: const EdgeInsets.symmetric(vertical: 10),
+                    shape:
+                        RoundedRectangleBorder(borderRadius: BorderRadius.zero),
+                    backgroundColor: Colors.transparent,
+                    minimumSize: const Size(double.infinity, 50),
+                  ),
+                ),
+                const SizedBox(height: 20),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    const Text("Already have an account? "),
+                    GestureDetector(
+                      onTap: () {
+                        Navigator.pop(context); // Navigate back to Sign In
+                      },
+                      child: Text(
+                        "Sign In",
+                        style: TextStyle(
+                            fontWeight: FontWeight.bold, color: textColor),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 20),
+              ],
+            ),
+          ),
         ),
       ),
+    );
+  }
+
+  Widget buildTextField(String label, String hint, bool isPassword,
+      Color? textColor, Color borderColor,
+      [TextInputType keyboardType = TextInputType.text]) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(label, style: TextStyle(fontWeight: FontWeight.bold)),
+        SizedBox(height: 5),
+        TextField(
+          obscureText: isPassword,
+          keyboardType: keyboardType,
+          decoration: InputDecoration(
+            hintText: hint,
+            hintStyle: TextStyle(color: textColor?.withOpacity(0.6)),
+            border:
+                OutlineInputBorder(borderSide: BorderSide(color: borderColor)),
+            enabledBorder:
+                OutlineInputBorder(borderSide: BorderSide(color: borderColor)),
+            focusedBorder:
+                OutlineInputBorder(borderSide: BorderSide(color: borderColor)),
+            suffixIcon: isPassword ? Icon(Icons.visibility_off) : null,
+          ),
+          style: TextStyle(color: textColor),
+        ),
+      ],
     );
   }
 }
