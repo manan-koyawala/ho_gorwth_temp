@@ -10,4 +10,7 @@ class CustomColors {
   static Color rattingColor = Colors.yellow.shade900;
   static Color blackShadow = const Color.fromARGB(255, 39, 39, 39);
   static Color borderColor = const Color.fromARGB(255, 216, 216, 216);
+  static Color red = Colors.red;
+  static Color green = Colors.green;
+  static Color buttonDisable = Colors.grey.shade300;
 }

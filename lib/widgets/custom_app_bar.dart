@@ -16,6 +16,7 @@ class CustomAppBar extends StatelessWidget with text_with_button, utils {
     this.showCart,
     this.title,
     this.onBack,
+    this.fontWeight,
   });
   final bool? showBack;
   final bool? showNotification;
@@ -28,6 +29,7 @@ class CustomAppBar extends StatelessWidget with text_with_button, utils {
   final VoidCallback? onShare;
   final VoidCallback? onCartClick;
   final VoidCallback? onBack;
+  final int? fontWeight;
 
   @override
   Widget build(BuildContext context) {
@@ -54,7 +56,7 @@ class CustomAppBar extends StatelessWidget with text_with_button, utils {
               text: title ?? '',
               fontSize: 20,
               textColor: theme.cardColor,
-              fontWeight: 7),
+              fontWeight: fontWeight ?? 7),
           Expanded(
               child: Row(
             mainAxisAlignment: MainAxisAlignment.end,

@@ -1,7 +1,7 @@
+import 'dart:developer';
 import 'PackageConstants.dart';
 import 'package:flutter/material.dart';
 import '../service/navigator_key.dart';
-import 'package:flutter/rendering.dart';
 import 'package:flutter/foundation.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -84,9 +84,9 @@ mixin utils {
     return SizedBox(width: w);
   }
 
-  printD(Object? s) {
+  printD(String s) {
     if (kDebugMode) {
-      print(s);
+      log(s);
     }
   }
 

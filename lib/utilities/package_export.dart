@@ -72,3 +72,8 @@ export 'package:udemy_x_ho_growth/widgets/payment_history/filter_radio.dart';
 export 'package:udemy_x_ho_growth/widgets/payment_history/filter_by_date.dart';
 export 'package:udemy_x_ho_growth/widgets/payment_history/filter_by_status.dart';
 export 'package:udemy_x_ho_growth/widgets/payment_history/payment_history_card.dart';
+export 'package:udemy_x_ho_growth/widgets/detailed_screen/course_content.dart';
+export 'package:udemy_x_ho_growth/models/questions.dart';
+export 'package:udemy_x_ho_growth/widgets/quiz/quiz_answer_summary.dart';
+export 'package:udemy_x_ho_growth/widgets/quiz/quiz_options.dart';
+export 'package:udemy_x_ho_growth/widgets/radio_widget.dart';
