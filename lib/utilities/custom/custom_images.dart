@@ -21,5 +21,4 @@ class CustomImages {
   static String item1 = "assets/icons/temp.jpg";
   static String banner = "assets/images/banner.jpg";
   static String login_asset = "assets/images/login_asset.png";
-  static String forgetpassword_asset = "assets/images/forgetpassword_asset.png";
 }

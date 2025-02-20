@@ -27,6 +27,13 @@ class SignInScreen extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 20),
+              Center(
+                child: Image.asset(
+                  CustomImages.login_asset, // Login asset image
+                  height: 150,
+                ),
+              ),
+              const SizedBox(height: 20),
 
               const SizedBox(height: 30),
               buildTextField(
@@ -60,7 +67,9 @@ class SignInScreen extends StatelessWidget {
               ),
               const SizedBox(height: 15),
               ElevatedButton(
-                onPressed: () {},
+                onPressed: () {
+                  Navigation.pushNamedReplacement(dashboardScreen);
+                },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: const Color(0xFFFFCD00),
                   minimumSize: const Size(double.infinity, 50),

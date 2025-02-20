@@ -149,9 +149,19 @@ class _SignUpScreenState extends State<SignUpScreen> {
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 const SizedBox(height: 50), // Adjusted space at the top
-                Center(),
+                Center(
+                  child: Image.asset(
+                    CustomImages.app_log, // App logo
+                    height: 50,
+                  ),
+                ),
                 const SizedBox(height: 20),
-                Center(),
+                Center(
+                  child: Image.asset(
+                    CustomImages.login_asset, // Login asset image
+                    height: 150,
+                  ),
+                ),
                 const SizedBox(height: 30),
                 buildTextField(
                     "Name", "Enter Full Name", false, textColor, borderColor),
