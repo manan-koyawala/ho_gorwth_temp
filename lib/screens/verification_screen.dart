@@ -1,5 +1,5 @@
-// import 'dart:io';
 // import 'package:flutter/material.dart';
+// import 'package:udemy_x_ho_growth/utilities/custom/custom_images.dart';
 
 // void main() {
 //   runApp(MyApp());
@@ -56,80 +56,87 @@
 //   @override
 //   Widget build(BuildContext context) {
 //     final isDarkMode = Theme.of(context).brightness == Brightness.dark;
-//     final backgroundColor = isDarkMode ? Colors.black : Colors.grey[200];
-//     final containerColor = isDarkMode ? Colors.grey[900] : Colors.white;
+//     final backgroundColor = isDarkMode ? Colors.black : Colors.white;
 //     final textColor = isDarkMode ? Colors.white : Colors.black;
 //     final borderColor = isDarkMode ? Colors.white54 : Colors.grey;
 //     final buttonColor = Color(0XFFFFCD00);
 
 //     return SafeArea(
-//       // Added SafeArea here
 //       child: Scaffold(
 //         backgroundColor: backgroundColor,
-//         body: Center(
-//           child: Container(
-//             padding: EdgeInsets.all(20),
-//             width: MediaQuery.of(context).size.width * 0.9,
-//             decoration: BoxDecoration(
-//               color: containerColor,
-//               borderRadius: BorderRadius.circular(10),
-//               boxShadow: [
-//                 BoxShadow(
-//                   color: Colors.black26,
-//                   blurRadius: 10,
-//                   spreadRadius: 2,
-//                 ),
-//               ],
-//             ),
+//         body: SingleChildScrollView(
+//           child: Padding(
+//             padding: EdgeInsets.symmetric(horizontal: 20, vertical: 40),
 //             child: Column(
-//               mainAxisSize: MainAxisSize.min,
+//               crossAxisAlignment: CrossAxisAlignment.start,
 //               children: [
-//                 Icon(Icons.verified_user, size: 50, color: textColor),
-//                 SizedBox(height: 10),
-//                 Text(
-//                   "Verification",
-//                   style: TextStyle(
-//                       fontSize: 22,
-//                       fontWeight: FontWeight.bold,
-//                       color: textColor),
+//                 IconButton(
+//                   onPressed: () {
+//                     Navigator.pop(context);
+//                   },
+//                   icon: Icon(Icons.arrow_back, color: textColor),
 //                 ),
-//                 SizedBox(height: 5),
-//                 Text(
-//                   "Enter the 6-digit code sent to your email",
-//                   style: TextStyle(
-//                       fontSize: 14, color: textColor.withOpacity(0.7)),
-//                   textAlign: TextAlign.center,
+//                 SizedBox(height: 30),
+//                 Center(
+//                   child: Column(
+//                     children: [
+//                       // Image.asset(
+//                       //   CustomImages.verify_asset, // Corrected usage
+//                       //   height: 150, // Adjusted the size properly
+//                       // ),
+//                       SizedBox(height: 10),
+//                       Icon(Icons.verified_user, size: 80, color: buttonColor),
+//                       SizedBox(height: 10),
+//                       Text(
+//                         "Verification",
+//                         style: TextStyle(
+//                             fontSize: 22,
+//                             fontWeight: FontWeight.bold,
+//                             color: textColor),
+//                       ),
+//                       SizedBox(height: 5),
+//                       Text(
+//                         "Enter the 6-digit code sent to your email",
+//                         style: TextStyle(
+//                             fontSize: 14, color: textColor.withOpacity(0.7)),
+//                         textAlign: TextAlign.center,
+//                       ),
+//                     ],
+//                   ),
 //                 ),
 //                 SizedBox(height: 30),
 //                 buildTextField("New Password", "Enter New Password", true,
-//                     textColor, borderColor),
+//                     textColor, borderColor, newPasswordController),
 //                 SizedBox(height: 15),
 //                 buildTextField("Confirm Password", "Confirm New Password", true,
-//                     textColor, borderColor),
+//                     textColor, borderColor, confirmPasswordController),
 //                 SizedBox(height: 15),
 //                 buildTextField("Enter OTP", "Enter 6-digit code", false,
-//                     textColor, borderColor, TextInputType.number),
+//                     textColor, borderColor, otpController,
+//                     keyboardType: TextInputType.number),
 //                 SizedBox(height: 15),
-//                 Text(
-//                   "Please wait 78s before requesting another code",
-//                   style: TextStyle(
-//                       fontSize: 12, color: textColor.withOpacity(0.6)),
+//                 Center(
+//                   child: Text(
+//                     "Please wait 78s before requesting another code",
+//                     style: TextStyle(
+//                         fontSize: 12, color: textColor.withOpacity(0.6)),
+//                   ),
 //                 ),
-//                 SizedBox(height: 20),
+//                 SizedBox(height: 30),
 //                 Row(
 //                   children: [
 //                     Expanded(
 //                       child: OutlinedButton(
 //                         onPressed: () {
-//                           Navigator.pop(context); // Go back to previous screen
+//                           Navigator.pop(context);
 //                         },
 //                         style: OutlinedButton.styleFrom(
 //                           padding: EdgeInsets.symmetric(vertical: 15),
+//                           side: BorderSide(color: textColor),
+//                           foregroundColor: textColor,
 //                           shape: RoundedRectangleBorder(
 //                             borderRadius: BorderRadius.zero, // Square shape
 //                           ),
-//                           side: BorderSide(color: Colors.black), // Black border
-//                           foregroundColor: Colors.black, // Black text
 //                         ),
 //                         child: Text("Cancel"),
 //                       ),
@@ -137,13 +144,11 @@
 //                     SizedBox(width: 10),
 //                     Expanded(
 //                       child: ElevatedButton(
-//                         onPressed: () {
-//                           // Navigate to the Verification Screen
-//                         },
+//                         onPressed: onSave,
 //                         style: ElevatedButton.styleFrom(
 //                           minimumSize: Size(double.infinity, 50),
-//                           backgroundColor: Color(0xFFFFCD00), // Yellow button
-//                           foregroundColor: Colors.black, // Black text
+//                           backgroundColor: buttonColor,
+//                           foregroundColor: Colors.black,
 //                           shape: RoundedRectangleBorder(
 //                             borderRadius: BorderRadius.zero, // Square shape
 //                           ),
@@ -162,8 +167,8 @@
 //   }
 
 //   Widget buildTextField(String label, String hint, bool isPassword,
-//       Color textColor, Color borderColor,
-//       [TextInputType keyboardType = TextInputType.text]) {
+//       Color textColor, Color borderColor, TextEditingController controller,
+//       {TextInputType keyboardType = TextInputType.text}) {
 //     return Column(
 //       crossAxisAlignment: CrossAxisAlignment.start,
 //       children: [
@@ -171,6 +176,7 @@
 //             style: TextStyle(fontWeight: FontWeight.bold, color: textColor)),
 //         SizedBox(height: 5),
 //         TextField(
+//           controller: controller,
 //           obscureText: isPassword,
 //           keyboardType: keyboardType,
 //           decoration: InputDecoration(
@@ -191,6 +197,7 @@
 // }
 
 import 'package:flutter/material.dart';
+import 'package:udemy_x_ho_growth/utilities/custom/custom_images.dart';
 
 void main() {
   runApp(MyApp());
@@ -254,46 +261,64 @@ class _VerificationScreenState extends State<VerificationScreen> {
 
     return SafeArea(
       child: Scaffold(
+        appBar: AppBar(
+          backgroundColor: backgroundColor,
+          elevation: 0,
+          leading: IconButton(
+            onPressed: () {
+              Navigator.pop(context);
+            },
+            icon: Icon(Icons.arrow_back, color: textColor),
+          ),
+        ),
         backgroundColor: backgroundColor,
+        resizeToAvoidBottomInset: true, // Fix for keyboard overflow
         body: SingleChildScrollView(
+          // Wrap content in scrollable view
           child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: 20, vertical: 40),
+            padding: const EdgeInsets.all(20.0),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Icon(Icons.arrow_back, color: textColor),
-                SizedBox(height: 30),
+                SizedBox(height: 10),
                 Center(
                   child: Column(
                     children: [
-                      Icon(Icons.verified_user, size: 80, color: buttonColor),
-                      SizedBox(height: 10),
+                      Image.asset(
+                        CustomImages.verify_asset, // Corrected usage
+                        height: 150, // Adjusted the size properly
+                      ),
+                      SizedBox(height: 15),
                       Text(
                         "Verification",
                         style: TextStyle(
-                            fontSize: 22,
-                            fontWeight: FontWeight.bold,
-                            color: textColor),
+                          fontSize: 24,
+                          fontWeight: FontWeight.bold,
+                          color: textColor,
+                        ),
                       ),
-                      SizedBox(height: 5),
+                      SizedBox(height: 10),
                       Text(
                         "Enter the 6-digit code sent to your email",
                         style: TextStyle(
-                            fontSize: 14, color: textColor.withOpacity(0.7)),
+                          fontSize: 14,
+                          color: textColor.withOpacity(0.7),
+                        ),
                         textAlign: TextAlign.center,
                       ),
                     ],
                   ),
                 ),
-                SizedBox(height: 30),
+                SizedBox(height: 15),
                 buildTextField("New Password", "Enter New Password", true,
-                    textColor, borderColor),
+                    textColor, borderColor, newPasswordController),
                 SizedBox(height: 15),
                 buildTextField("Confirm Password", "Confirm New Password", true,
-                    textColor, borderColor),
+                    textColor, borderColor, confirmPasswordController),
                 SizedBox(height: 15),
                 buildTextField("Enter OTP", "Enter 6-digit code", false,
-                    textColor, borderColor, TextInputType.number),
+                    textColor, borderColor, otpController,
+                    keyboardType: TextInputType.number),
                 SizedBox(height: 15),
                 Center(
                   child: Text(
@@ -302,7 +327,7 @@ class _VerificationScreenState extends State<VerificationScreen> {
                         fontSize: 12, color: textColor.withOpacity(0.6)),
                   ),
                 ),
-                SizedBox(height: 30),
+                SizedBox(height: 15),
                 Row(
                   children: [
                     Expanded(
@@ -315,8 +340,7 @@ class _VerificationScreenState extends State<VerificationScreen> {
                           side: BorderSide(color: textColor),
                           foregroundColor: textColor,
                           shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.zero, // Square shape
-                          ),
+                              borderRadius: BorderRadius.zero),
                         ),
                         child: Text("Cancel"),
                       ),
@@ -324,20 +348,20 @@ class _VerificationScreenState extends State<VerificationScreen> {
                     SizedBox(width: 10),
                     Expanded(
                       child: ElevatedButton(
-                        onPressed: () {},
+                        onPressed: onSave,
                         style: ElevatedButton.styleFrom(
                           minimumSize: Size(double.infinity, 50),
                           backgroundColor: buttonColor,
                           foregroundColor: Colors.black,
                           shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.zero, // Square shape
-                          ),
+                              borderRadius: BorderRadius.zero),
                         ),
                         child: Text("Continue"),
                       ),
                     ),
                   ],
                 ),
+                SizedBox(height: 20), // Extra space at bottom to prevent cutoff
               ],
             ),
           ),
@@ -347,8 +371,8 @@ class _VerificationScreenState extends State<VerificationScreen> {
   }
 
   Widget buildTextField(String label, String hint, bool isPassword,
-      Color textColor, Color borderColor,
-      [TextInputType keyboardType = TextInputType.text]) {
+      Color textColor, Color borderColor, TextEditingController controller,
+      {TextInputType keyboardType = TextInputType.text}) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -356,6 +380,7 @@ class _VerificationScreenState extends State<VerificationScreen> {
             style: TextStyle(fontWeight: FontWeight.bold, color: textColor)),
         SizedBox(height: 5),
         TextField(
+          controller: controller,
           obscureText: isPassword,
           keyboardType: keyboardType,
           decoration: InputDecoration(

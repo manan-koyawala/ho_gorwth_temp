@@ -1,9 +1,8 @@
-import 'package:flutter/material.dart';
-import 'package:udemy_x_ho_growth/screens/sign_up_screen.dart';
 import 'package:udemy_x_ho_growth/utilities/package_export.dart';
-import 'package:udemy_x_ho_growth/utilities/custom/custom_images.dart';
 
 class SignInScreen extends StatelessWidget {
+  const SignInScreen({super.key});
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -14,144 +13,146 @@ class SignInScreen extends StatelessWidget {
     return SafeArea(
       child: Scaffold(
         backgroundColor: theme.canvasColor,
-        body: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              const SizedBox(height: 50), // Adjusted space at the top
-              Center(
-                child: Image.asset(
-                  CustomImages.app_logo_dark, // App logo
-                  height: 50,
-                ),
-              ),
-              const SizedBox(height: 20),
-              Center(
-                child: Image.asset(
-                  CustomImages.login_asset, // Login asset image
-                  height: 150,
-                ),
-              ),
-              const SizedBox(height: 20),
-
-              const SizedBox(height: 30),
-              buildTextField(
-                "Email ID",
-                "Enter Email ID",
-                false,
-                textColor,
-                borderColor,
-              ),
-              const SizedBox(height: 15),
-              buildTextField(
-                "Password",
-                "Enter Password",
-                true,
-                textColor,
-                borderColor,
-              ),
-              const SizedBox(height: 10),
-              Align(
-                alignment: Alignment.centerRight,
-                child: GestureDetector(
-                  onTap: () {},
-                  child: Text(
-                    "Forget Password?",
-                    style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                      color: textColor,
-                    ),
+        body: SingleChildScrollView(
+          keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                const SizedBox(height: 50),
+                Center(
+                  child: Image.asset(
+                    CustomImages.app_logo_dark, // Fixed naming
+                    height: 50,
                   ),
                 ),
-              ),
-              const SizedBox(height: 15),
-              ElevatedButton(
-                onPressed: () {
-                  Navigation.pushNamedReplacement(dashboardScreen);
-                },
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFFFFCD00),
-                  minimumSize: const Size(double.infinity, 50),
-                  elevation: 12.0,
-                  padding: const EdgeInsets.symmetric(vertical: 10),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.zero,
-                  ),
-                  textStyle: const TextStyle(color: Colors.white),
-                ),
-                child: const Text(
-                  'Sign In',
-                  style: TextStyle(
-                    color: Colors.black,
-                    fontWeight: FontWeight.bold,
+                const SizedBox(height: 20),
+                Center(
+                  child: Image.asset(
+                    CustomImages.login_asset,
+                    height: 150,
                   ),
                 ),
-              ),
-              const SizedBox(height: 20),
-              Row(
-                children: [
-                  const Expanded(
-                      child: Divider(thickness: 1, color: Colors.black26)),
-                  const Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 10),
-                    child: Text("Or"),
-                  ),
-                  const Expanded(
-                      child: Divider(thickness: 1, color: Colors.black26)),
-                ],
-              ),
-              const SizedBox(height: 20),
-              OutlinedButton.icon(
-                onPressed: () {},
-                icon: Image.asset(
-                  CustomImages.auth_with_google,
-                  height: 24,
-                ),
-                label: Text(
-                  "Continue with Google",
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                    color: isDarkMode ? Colors.white : Colors.black,
-                  ),
-                ),
-                style: OutlinedButton.styleFrom(
-                  splashFactory: NoSplash.splashFactory,
-                  side: BorderSide(
-                    color: isDarkMode ? Colors.white : Colors.black,
-                  ),
-                  padding: const EdgeInsets.symmetric(vertical: 10),
-                  shape:
-                      RoundedRectangleBorder(borderRadius: BorderRadius.zero),
-                  backgroundColor: Colors.transparent,
-                  minimumSize: const Size(double.infinity, 50),
-                ),
-              ),
-              const Spacer(),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  const Text("Don't have an account? "),
-                  GestureDetector(
+                const SizedBox(height: 30),
+                buildTextField("Email ID", "Enter Email ID", false, textColor,
+                    borderColor),
+                const SizedBox(height: 15),
+                buildTextField(
+                    "Password", "Enter Password", true, textColor, borderColor),
+                const SizedBox(height: 10),
+                Align(
+                  alignment: Alignment.centerRight,
+                  child: GestureDetector(
                     onTap: () {
                       Navigator.push(
                         context,
-                        MaterialPageRoute(builder: (context) => SignUpScreen()),
+                        MaterialPageRoute(
+                            builder: (context) => ForgotPasswordScreen()),
                       );
                     },
                     child: Text(
-                      "Sign Up",
+                      "Forgot Password?",
                       style: TextStyle(
                         fontWeight: FontWeight.bold,
                         color: textColor,
                       ),
                     ),
                   ),
-                ],
-              ),
-              const SizedBox(height: 20),
-            ],
+                ),
+                const SizedBox(height: 15),
+                ElevatedButton(
+                  onPressed: () {
+                    Navigation.pushNamedReplacement(dashboardScreen);
+                  },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: const Color(0xFFFFCD00),
+                    minimumSize: const Size(double.infinity, 50),
+                    elevation: 12.0,
+                    padding: const EdgeInsets.symmetric(vertical: 10),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.zero,
+                    ),
+                    textStyle: const TextStyle(color: Colors.white),
+                  ),
+                  child: const Text(
+                    'Sign In',
+                    style: TextStyle(
+                      color: Colors.black,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 20),
+                Row(
+                  children: const [
+                    Expanded(
+                        child: Divider(thickness: 1, color: Colors.black26)),
+                    Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 10),
+                      child: Text("Or"),
+                    ),
+                    Expanded(
+                        child: Divider(thickness: 1, color: Colors.black26)),
+                  ],
+                ),
+                const SizedBox(height: 20),
+                OutlinedButton.icon(
+                  onPressed: () {},
+                  icon: Image.asset(
+                    CustomImages.auth_with_google,
+                    height: 24,
+                  ),
+                  label: Text(
+                    "Continue with Google",
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
+                      color: isDarkMode ? Colors.white : Colors.black,
+                    ),
+                  ),
+                  style: OutlinedButton.styleFrom(
+                    splashFactory: NoSplash.splashFactory,
+                    side: BorderSide(
+                      color: isDarkMode ? Colors.white : Colors.black,
+                    ),
+                    padding: const EdgeInsets.symmetric(vertical: 10),
+                    shape:
+                        RoundedRectangleBorder(borderRadius: BorderRadius.zero),
+                    backgroundColor: Colors.transparent,
+                    minimumSize: const Size(double.infinity, 50),
+                  ),
+                ),
+
+                /// **Added space here**
+                const SizedBox(height: 130),
+
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    const Text("Don't have an account? "),
+                    GestureDetector(
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                              builder: (context) => SignUpScreen()),
+                        );
+                      },
+                      child: Text(
+                        "Sign Up",
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          color: textColor,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+
+                const SizedBox(height: 20),
+              ],
+            ),
           ),
         ),
       ),

@@ -27,4 +27,6 @@ class CustomImages {
   static String slider3 = "assets/images/slider3.jpg";
   static String slider4 = "assets/images/slider4.jpg";
   static String slider5 = "assets/images/slider5.jpg";
+  static String forgetpassword_asset = "assets/images/forgetpassword_asset.png";
+  static String verify_asset = "assets/images/verify_asset.png";
 }
