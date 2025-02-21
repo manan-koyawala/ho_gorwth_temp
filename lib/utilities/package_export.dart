@@ -77,3 +77,4 @@ export 'package:udemy_x_ho_growth/models/questions.dart';
 export 'package:udemy_x_ho_growth/widgets/quiz/quiz_answer_summary.dart';
 export 'package:udemy_x_ho_growth/widgets/quiz/quiz_options.dart';
 export 'package:udemy_x_ho_growth/widgets/radio_widget.dart';
+export 'package:udemy_x_ho_growth/screens/forgot_password_screen';

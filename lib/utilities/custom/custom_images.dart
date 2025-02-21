@@ -10,7 +10,8 @@ class CustomImages {
   static String auth_with_google = "assets/icons/sign_in_1.png";
   static String auth_with_apple_dark = "assets/icons/sign_in_3_dark.png";
   static String auth_with_apple_light = "assets/icons/sign_in_3_light.png";
-  static String app_log = "assets/images/app_log.png";
+  static String app_logo_dark = "assets/images/app_logo_dark.png";
+  static String app_logo_light = "assets/images/app_logo_light.png";
   static String splash_frame1 = "assets/icons/frame1.png";
   static String splash_frame2 = "assets/icons/frame2.png";
   static String splash_frame3 = "assets/icons/frame3.png";
@@ -21,4 +22,11 @@ class CustomImages {
   static String item1 = "assets/icons/temp.jpg";
   static String banner = "assets/images/banner.jpg";
   static String login_asset = "assets/images/login_asset.png";
+  static String slider1 = "assets/images/slider1.jpg";
+  static String slider2 = "assets/images/slider2.jpg";
+  static String slider3 = "assets/images/slider3.jpg";
+  static String slider4 = "assets/images/slider4.jpg";
+  static String slider5 = "assets/images/slider5.jpg";
+  static String forgetpassword_asset = "assets/images/forgetpassword_asset.png";
+  static String verify_asset = "assets/images/verify_asset.png";
 }

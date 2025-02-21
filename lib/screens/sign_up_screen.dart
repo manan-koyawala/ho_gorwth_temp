@@ -1,3 +1,5 @@
+import 'package:flutter/material.dart';
+import 'package:udemy_x_ho_growth/utilities/custom/custom_images.dart';
 // import 'package:udemy_x_ho_growth/utilities/package_export.dart';
 
 // class SignUpScreen extends StatelessWidget
@@ -121,9 +123,6 @@
 //   }
 // }
 
-import 'package:flutter/material.dart';
-import 'package:udemy_x_ho_growth/utilities/custom/custom_images.dart';
-
 class SignUpScreen extends StatefulWidget {
   @override
   _SignUpScreenState createState() => _SignUpScreenState();
@@ -151,7 +150,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                 const SizedBox(height: 50), // Adjusted space at the top
                 Center(
                   child: Image.asset(
-                    CustomImages.app_log, // App logo
+                    CustomImages.app_logo_dark, // App logo
                     height: 50,
                   ),
                 ),

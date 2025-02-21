@@ -1,3 +1,5 @@
+import 'package:flutter/cupertino.dart';
+import 'package:udemy_x_ho_growth/widgets/app_logo.dart';
 import 'package:udemy_x_ho_growth/utilities/package_export.dart';
 
 class FeaturedScreen extends StatelessWidget with text_with_button, utils {
@@ -24,12 +26,51 @@ class FeaturedScreen extends StatelessWidget with text_with_button, utils {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              CustomAppBar(
-                showAppLogo: true,
-                showNotification: true,
-                onNotificationTap: () {
-                  Navigation.pushNamed(notificationScreen);
-                },
+              Container(
+                height: 70,
+                width: getScreenWidth(context),
+                decoration: BoxDecoration(
+                  color: theme.canvasColor,
+                ),
+                child: CP(
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      CP(
+                        h: 6,
+                        child: SizedBox(
+                            height: 60,
+                            child: theme.brightness == Brightness.light
+                                ? AppLogoDark()
+                                : AppLogoLight()),
+                      ),
+                      CP(
+                        h: 16,
+                        child: Stack(
+                          children: [
+                            inkWell(
+                                onTap: () {
+                                  Navigation.pushNamed(notificationScreen);
+                                },
+                                child: Icon(
+                                  CupertinoIcons.bell,
+                                  color: theme.cardColor,
+                                  size: 28,
+                                )),
+                            Positioned(
+                              right: 5,
+                              top: 0,
+                              child: CircleAvatar(
+                                radius: 5,
+                                backgroundColor: CustomColors.primaryColor,
+                              ),
+                            )
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
               ),
               TopBanner(),
               CP(
@@ -166,7 +207,7 @@ class FeaturedScreen extends StatelessWidget with text_with_button, utils {
                         shrinkWrap: true,
                         itemCount: 10 + 1,
                         itemBuilder: (context, index) {
-                          final heroTag = 'intro2$index';
+                          final heroTag = 'intro3$index';
                           return index < 10
                               ? ProductView(
                                   heroTag: heroTag,
@@ -178,9 +219,7 @@ class FeaturedScreen extends StatelessWidget with text_with_button, utils {
                                   peopleCount: 5148,
                                   onTap: () {
                                     Navigation.pushNamedArgs(
-                                        detailedScreen,
-                                        Navigation.pushNamedArgs(detailedScreen,
-                                            {"heroTag": heroTag}));
+                                        detailedScreen, {"heroTag": heroTag});
                                   },
                                 )
                               : SeeAllButton(
