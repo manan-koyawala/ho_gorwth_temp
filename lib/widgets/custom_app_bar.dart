@@ -41,7 +41,9 @@ class CustomAppBar extends StatelessWidget with text_with_button, utils {
       color: theme.canvasColor,
       child: Row(
         children: [
-          showAppLogo == null || showAppLogo == false ? Container() : AppLogo(),
+          showAppLogo == null || showAppLogo == false
+              ? Container()
+              : AppLogoDark(),
           showBack == null || showBack == false
               ? Container()
               : iconButton(

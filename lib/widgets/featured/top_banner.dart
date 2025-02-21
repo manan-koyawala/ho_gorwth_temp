@@ -1,9 +1,30 @@
+import 'package:dots_indicator/dots_indicator.dart';
+import 'package:carousel_slider/carousel_slider.dart';
 import 'package:udemy_x_ho_growth/utilities/package_export.dart';
-import 'package:udemy_x_ho_growth/utilities/PackageConstants.dart';
-import 'package:udemy_x_ho_growth/controllers/cubit/top_banner_cubit.dart';
 
-class TopBanner extends StatelessWidget with text_with_button, utils {
+class TopBanner extends StatefulWidget {
   const TopBanner({super.key});
+
+  @override
+  State<TopBanner> createState() => _TopBannerState();
+}
+
+class _TopBannerState extends State<TopBanner> with text_with_button, utils {
+  List<String> sliders = [
+    CustomImages.slider1,
+    CustomImages.slider2,
+    CustomImages.slider3,
+    CustomImages.slider4,
+    CustomImages.slider5,
+  ];
+
+  int indicator = 0;
+
+  changeIndicator(int i) {
+    setState(() {
+      indicator = i;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -23,9 +44,7 @@ class TopBanner extends StatelessWidget with text_with_button, utils {
                             Row(
                               children: [
                                 iconButton(
-                                    onTap: () {
-                                      // nothing to work
-                                    },
+                                    onTap: () {},
                                     icon: Icon(Icons.add,
                                         color: CustomColors.primaryColor)),
                                 Expanded(
@@ -62,14 +81,50 @@ class TopBanner extends StatelessWidget with text_with_button, utils {
                     : Container();
               },
             ),
-            // sizeH10(),
-            SizedBox(
-                height: 200,
-                width: getScreenWidth(context),
-                child: Image.asset(
-                  CustomImages.banner,
-                  fit: BoxFit.cover,
-                ))
+            Stack(
+              alignment: Alignment.bottomCenter,
+              children: [
+                CarouselSlider(
+                  disableGesture: true,
+                  options: CarouselOptions(
+                    autoPlayCurve: Curves.decelerate,
+                    autoPlay: true,
+                    autoPlayInterval: Duration(seconds: 3),
+                    autoPlayAnimationDuration: Duration(milliseconds: 800),
+                    enlargeCenterPage: true,
+                    aspectRatio: 16 / 9,
+                    viewportFraction: 1.0,
+                    onPageChanged: (index, reason) {
+                      changeIndicator(index);
+                    },
+                  ),
+                  items: sliders.map((image) {
+                    return Builder(
+                      builder: (BuildContext context) {
+                        return SizedBox(
+                          height: 200,
+                          width: getScreenWidth(context),
+                          child: Image.asset(
+                            image,
+                            fit: BoxFit.cover,
+                          ),
+                        );
+                      },
+                    );
+                  }).toList(),
+                ),
+                CP(
+                  v: 8,
+                  child: DotsIndicator(
+                      dotsCount: sliders.length,
+                      position: indicator,
+                      decorator: DotsDecorator(
+                        color: CustomColors.indicator, // Inactive color
+                        activeColor: white,
+                      )),
+                )
+              ],
+            ),
           ],
         ));
   }

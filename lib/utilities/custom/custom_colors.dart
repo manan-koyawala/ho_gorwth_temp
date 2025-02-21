@@ -13,4 +13,6 @@ class CustomColors {
   static Color red = Colors.red;
   static Color green = Colors.green;
   static Color buttonDisable = Colors.grey.shade300;
+  static Color indicator = Colors.white54;
+  static Color imageBlendColor = const Color.fromARGB(71, 0, 0, 0);
 }

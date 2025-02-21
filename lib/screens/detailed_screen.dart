@@ -118,7 +118,7 @@ class DetailedProductScreen extends StatelessWidget
                                     height: 200,
                                     width: getScreenWidth(context),
                                     decoration: BoxDecoration(
-                                      color: const Color.fromARGB(71, 0, 0, 0),
+                                      color: CustomColors.imageBlendColor,
                                       borderRadius: radius(5),
                                     ),
                                   ),

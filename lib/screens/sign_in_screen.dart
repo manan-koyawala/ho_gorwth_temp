@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:udemy_x_ho_growth/screens/sign_up_screen.dart';
-import 'package:udemy_x_ho_growth/utilities/custom/custom_images.dart';
 import 'package:udemy_x_ho_growth/utilities/package_export.dart';
+import 'package:udemy_x_ho_growth/utilities/custom/custom_images.dart';
 
 class SignInScreen extends StatelessWidget {
   @override
@@ -22,7 +22,7 @@ class SignInScreen extends StatelessWidget {
               const SizedBox(height: 50), // Adjusted space at the top
               Center(
                 child: Image.asset(
-                  CustomImages.app_log, // App logo
+                  CustomImages.app_logo_dark, // App logo
                   height: 50,
                 ),
               ),
