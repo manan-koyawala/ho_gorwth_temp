@@ -1,4 +1,4 @@
-package com.example.udemy_x_ho_growth
+package com.hogrowth.official
 
 import io.flutter.embedding.android.FlutterActivity
 
