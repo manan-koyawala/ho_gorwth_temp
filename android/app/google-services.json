@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1052926576063",
+    "project_id": "hogrowth-43174",
+    "storage_bucket": "hogrowth-43174.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1052926576063:android:6d5d3c9913dc3e99050d0a",
+        "android_client_info": {
+          "package_name": "com.hogrowth.official"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCK1mAni7a6_ZWJ3yvv-7qBt1nnm-aw040"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
