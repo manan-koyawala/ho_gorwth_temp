@@ -45,33 +45,74 @@ class MyLearningProductView extends StatelessWidget
               sizeW(15),
               Expanded(
                 child: Column(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    text(
-                      maxLines: 2,
-                      text: label,
-                      fontSize: 16,
-                      fontWeight: 5,
-                      textColor: theme.cardColor,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    sizeH10(),
-                    text(
-                      maxLines: 2,
-                      text: sub_label,
-                      fontSize: 12,
-                      textColor: theme.focusColor,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    sizeH10(),
-                    text(
-                        text: CustomStrings.start_course,
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      text(
+                        maxLines: 2,
+                        text: label,
                         fontSize: 16,
-                        fontWeight: 7,
-                        textColor: theme.hintColor)
-                  ],
-                ),
+                        fontWeight: 5,
+                        textColor: theme.cardColor,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      sizeH10(),
+                      text(
+                        maxLines: 2,
+                        text: sub_label,
+                        fontSize: 12,
+                        textColor: theme.focusColor,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      heroTag == 'mycourses1'
+                          ? Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                sizeH10(),
+                                LinearProgressIndicator(
+                                  backgroundColor:
+                                      theme.brightness == Brightness.dark
+                                          ? Colors.white24
+                                          : Colors.grey.shade200,
+                                  value: 0.5,
+                                  minHeight: 4,
+                                  borderRadius: radius(10),
+                                  valueColor:
+                                      AlwaysStoppedAnimation(theme.hintColor),
+                                ),
+                                sizeH10(),
+                                text(
+                                  text: "50% complete",
+                                  fontSize: 14,
+                                  textColor: theme.focusColor,
+                                ),
+                              ],
+                            )
+                          : heroTag == 'mycourses2'
+                              ? Column(
+                                  children: [
+                                    sizeH(10),
+                                    ThemeButton(
+                                      h: 40,
+                                      w: 140,
+                                      onTap: onTap,
+                                      label: "Download Certificate",
+                                      fontSize: 12,
+                                      borderRadius: 5,
+                                    )
+                                  ],
+                                )
+                              : Column(
+                                  children: [
+                                    sizeH10(),
+                                    text(
+                                        text: CustomStrings.start_course,
+                                        fontSize: 16,
+                                        fontWeight: 7,
+                                        textColor: theme.hintColor),
+                                  ],
+                                ),
+                    ]),
               )
             ],
           ),
