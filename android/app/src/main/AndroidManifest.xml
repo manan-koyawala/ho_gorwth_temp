@@ -3,7 +3,7 @@
     <uses-permission android:name="android.permission.INTERNET"/>
 
     <application
-        android:label="udemy_x_ho_growth"
+        android:label="HoGrowth"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
