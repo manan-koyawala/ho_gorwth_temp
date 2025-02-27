@@ -1,4 +1,5 @@
 import 'Utils.dart';
+import 'dart:developer';
 import 'Text_Button.dart';
 import 'package:flutter/material.dart';
 import '../service/navigator_key.dart';
@@ -17,9 +18,9 @@ Color textColor1 = const Color(0xFF37474F);
 Color searchColor = const Color(0xff747b84);
 Color searchColor2 = const Color(0xffF4F6F9);
 
-void printDebug(Object? val) {
+void printDebug(String val) {
   if (kDebugMode) {
-    print(val);
+    log(val);
   }
 }
 

@@ -2,6 +2,9 @@ class CustomStrings {
   static String see_more = "See more";
   static String see_less = "See less";
   static String rupee_symbol = "₹";
+  static String no_internet = "No Internet Connection";
+  static String login_success = "Login Successful";
+  static String something_went_wrong = "Something went wrong";
 
   // * categories
   static String categories = "Categories";

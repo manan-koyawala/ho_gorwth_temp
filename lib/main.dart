@@ -1,3 +1,15 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:udemy_x_ho_growth/utilities/theme.dart';
+import 'package:udemy_x_ho_growth/firebase_options.dart';
+import 'package:udemy_x_ho_growth/utilities/providers.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:udemy_x_ho_growth/service/navigator_key.dart';
+import 'package:udemy_x_ho_growth/routes/routes.dart' as route;
+import 'package:udemy_x_ho_growth/controllers/cubit/theme_cubit.dart';
+import 'package:udemy_x_ho_growth/utilities/custom/common_sharedPreferences.dart';
 // import 'package:firebase_core/firebase_core.dart';
 // import 'package:flutter/material.dart';
 // import 'package:flutter/services.dart';
@@ -56,18 +68,6 @@
 //   }
 // }
 
-import 'package:firebase_core/firebase_core.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:udemy_x_ho_growth/controllers/cubit/theme_cubit.dart';
-import 'package:udemy_x_ho_growth/firebase_options.dart';
-import 'package:udemy_x_ho_growth/routes/routes.dart' as route;
-import 'package:udemy_x_ho_growth/service/navigator_key.dart';
-import 'package:udemy_x_ho_growth/utilities/custom/common_sharedPreferences.dart';
-import 'package:udemy_x_ho_growth/utilities/providers.dart';
-import 'package:udemy_x_ho_growth/utilities/theme.dart';
-
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
@@ -100,14 +100,28 @@ class MyApp extends StatelessWidget {
       providers: getProviders(),
       child: BlocBuilder<ThemeCubit, AppTheme>(
         builder: (context, state) {
-          return MaterialApp(
-            themeMode: getThemeMode(state),
-            theme: lightTheme(),
-            darkTheme: darkTheme(),
-            navigatorKey: navigatorKey,
-            debugShowCheckedModeBanner: false,
-            onGenerateRoute: route.contoller,
-            initialRoute: route.splashScreen,
+          return GestureDetector(
+            onTap: () {
+              FocusManager.instance.primaryFocus!.unfocus();
+            },
+            child: MaterialApp(
+              themeMode: getThemeMode(state),
+              theme: lightTheme(),
+              darkTheme: darkTheme(),
+              navigatorKey: navigatorKey,
+              debugShowCheckedModeBanner: false,
+              onGenerateRoute: route.contoller,
+              initialRoute: route.splashScreen,
+              builder: EasyLoading.init(
+                builder: (context, child) {
+                  return MediaQuery(
+                    data: MediaQuery.of(context)
+                        .copyWith(textScaler: const TextScaler.linear(1.0)),
+                    child: child!,
+                  );
+                },
+              ),
+            ),
           );
         },
       ),
