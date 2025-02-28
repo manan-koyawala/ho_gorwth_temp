@@ -314,11 +314,271 @@
 //   }
 // }
 
+//this googlewith signup
+
+// import 'package:firebase_auth/firebase_auth.dart';
+// import 'package:flutter/material.dart';
+// import 'package:google_sign_in/google_sign_in.dart';
+// import 'package:udemy_x_ho_growth/screens/dashboard_screen.dart';
+// import 'package:udemy_x_ho_growth/utilities/custom/custom_images.dart';
+
+// class SignUpScreen extends StatefulWidget {
+//   @override
+//   _SignUpScreenState createState() => _SignUpScreenState();
+// }
+
+// class _SignUpScreenState extends State<SignUpScreen> {
+//   final FirebaseAuth _auth = FirebaseAuth.instance;
+//   bool _isLoading = false;
+//   bool receiveOffers = false; // Checkbox state
+
+//   Future<void> signInWithGoogle() async {
+//     setState(() {
+//       _isLoading = true;
+//     });
+
+//     try {
+//       final GoogleSignIn googleSignIn = GoogleSignIn();
+//       final GoogleSignInAccount? googleUser = await googleSignIn.signIn();
+
+//       if (googleUser == null) {
+//         setState(() {
+//           _isLoading = false;
+//         });
+//         return;
+//       }
+
+//       final GoogleSignInAuthentication googleAuth =
+//           await googleUser.authentication;
+
+//       final AuthCredential credential = GoogleAuthProvider.credential(
+//         accessToken: googleAuth.accessToken,
+//         idToken: googleAuth.idToken,
+//       );
+
+//       await _auth.signInWithCredential(credential);
+
+//       if (mounted) {
+//         ScaffoldMessenger.of(context).showSnackBar(
+//           const SnackBar(content: Text('Google Sign-Up Successful')),
+//         );
+
+//         Navigator.pushReplacement(
+//           context,
+//           MaterialPageRoute(builder: (context) => const DashboardScreen()),
+//         );
+//       }
+//     } catch (e) {
+//       debugPrint("Google Sign-Up Error: ${e.toString()}");
+//       if (mounted) {
+//         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+//           content: Text('Google Sign-In Error: ${e.toString()}'),
+//           backgroundColor: Colors.red,
+//         ));
+//       }
+//     } finally {
+//       if (mounted) {
+//         setState(() {
+//           _isLoading = false;
+//         });
+//       }
+//     }
+//   }
+
+//   @override
+//   Widget build(BuildContext context) {
+//     final theme = Theme.of(context);
+//     final textColor = theme.textTheme.bodyLarge?.color;
+//     final isDarkMode = theme.brightness == Brightness.dark;
+//     final borderColor = isDarkMode ? Colors.white : Colors.grey;
+
+//     return SafeArea(
+//       child: Scaffold(
+//         backgroundColor: theme.canvasColor,
+//         body: SingleChildScrollView(
+//           child: Padding(
+//             padding: const EdgeInsets.symmetric(horizontal: 20),
+//             child: Column(
+//               crossAxisAlignment: CrossAxisAlignment.center,
+//               children: [
+//                 const SizedBox(height: 50),
+//                 Center(
+//                   child: Image.asset(
+//                     CustomImages.app_logo_dark,
+//                     height: 50,
+//                   ),
+//                 ),
+//                 const SizedBox(height: 20),
+//                 Center(
+//                   child: Image.asset(
+//                     CustomImages.login_asset,
+//                     height: 150,
+//                   ),
+//                 ),
+//                 const SizedBox(height: 30),
+//                 buildTextField(
+//                     "Name", "Enter Full Name", false, textColor, borderColor),
+//                 const SizedBox(height: 15),
+//                 buildTextField("Email ID", "Enter Email ID", false, textColor,
+//                     borderColor),
+//                 const SizedBox(height: 15),
+//                 buildTextField("Mobile Number", "Enter Mobile Number", false,
+//                     textColor, borderColor, TextInputType.phone),
+//                 const SizedBox(height: 15),
+//                 buildTextField(
+//                     "Password", "Enter Password", true, textColor, borderColor),
+//                 const SizedBox(height: 15),
+//                 buildTextField("Confirm Password", "Enter Password", true,
+//                     textColor, borderColor),
+//                 const SizedBox(height: 10),
+//                 Row(
+//                   children: [
+//                     Checkbox(
+//                       value: receiveOffers,
+//                       activeColor: Colors.yellow,
+//                       checkColor: Colors.black,
+//                       onChanged: (value) {
+//                         setState(() {
+//                           receiveOffers = value!;
+//                         });
+//                       },
+//                     ),
+//                     Expanded(
+//                       child: Text(
+//                         "Send me special offers and learning tips",
+//                         style: TextStyle(color: textColor),
+//                       ),
+//                     ),
+//                   ],
+//                 ),
+//                 const SizedBox(height: 15),
+//                 ElevatedButton(
+//                   onPressed: () {
+//                     // TODO: Implement sign-up logic
+//                   },
+//                   style: ElevatedButton.styleFrom(
+//                     backgroundColor: const Color(0xFFFFCD00),
+//                     minimumSize: const Size(double.infinity, 50),
+//                     elevation: 12.0,
+//                     padding: const EdgeInsets.symmetric(vertical: 10),
+//                     shape:
+//                         RoundedRectangleBorder(borderRadius: BorderRadius.zero),
+//                     textStyle: const TextStyle(color: Colors.white),
+//                   ),
+//                   child: _isLoading
+//                       ? const CircularProgressIndicator(color: Colors.black)
+//                       : const Text(
+//                           'Sign Up',
+//                           style: TextStyle(
+//                               color: Colors.black, fontWeight: FontWeight.bold),
+//                         ),
+//                 ),
+//                 const SizedBox(height: 20),
+//                 Row(
+//                   children: [
+//                     Expanded(
+//                         child:
+//                             Divider(thickness: 1, color: Colors.grey.shade300)),
+//                     const Padding(
+//                       padding: EdgeInsets.symmetric(horizontal: 10),
+//                       child: Text("Or"),
+//                     ),
+//                     Expanded(
+//                         child:
+//                             Divider(thickness: 1, color: Colors.grey.shade300)),
+//                   ],
+//                 ),
+//                 const SizedBox(height: 20),
+//                 OutlinedButton.icon(
+//                   onPressed: signInWithGoogle,
+//                   icon: Image.asset(
+//                     CustomImages.auth_with_google,
+//                     height: 24,
+//                   ),
+//                   label: Text(
+//                     "Continue with Google",
+//                     style: TextStyle(
+//                       fontSize: 16,
+//                       fontWeight: FontWeight.bold,
+//                       color: isDarkMode ? Colors.white : Colors.black,
+//                     ),
+//                   ),
+//                   style: OutlinedButton.styleFrom(
+//                     side: BorderSide(
+//                         color: isDarkMode ? Colors.white : Colors.black),
+//                     padding: const EdgeInsets.symmetric(vertical: 10),
+//                     shape:
+//                         RoundedRectangleBorder(borderRadius: BorderRadius.zero),
+//                     backgroundColor: Colors.transparent,
+//                     minimumSize: const Size(double.infinity, 50),
+//                   ),
+//                 ),
+//                 const SizedBox(height: 20),
+//                 Row(
+//                   mainAxisAlignment: MainAxisAlignment.center,
+//                   children: [
+//                     const Text("Already have an account? "),
+//                     GestureDetector(
+//                       onTap: () {
+//                         Navigator.pop(context);
+//                       },
+//                       child: Text(
+//                         "Sign In",
+//                         style: TextStyle(
+//                             fontWeight: FontWeight.bold, color: textColor),
+//                       ),
+//                     ),
+//                   ],
+//                 ),
+//                 const SizedBox(height: 20),
+//               ],
+//             ),
+//           ),
+//         ),
+//       ),
+//     );
+//   }
+
+//   Widget buildTextField(String label, String hint, bool isPassword,
+//       Color? textColor, Color borderColor,
+//       [TextInputType keyboardType = TextInputType.text]) {
+//     return Column(
+//       crossAxisAlignment: CrossAxisAlignment.start,
+//       children: [
+//         Text(label, style: const TextStyle(fontWeight: FontWeight.bold)),
+//         const SizedBox(height: 5),
+//         TextField(
+//           obscureText: isPassword,
+//           keyboardType: keyboardType,
+//           decoration: InputDecoration(
+//             hintText: hint,
+//             hintStyle: TextStyle(color: textColor?.withOpacity(0.6)),
+//             border:
+//                 OutlineInputBorder(borderSide: BorderSide(color: borderColor)),
+//             enabledBorder:
+//                 OutlineInputBorder(borderSide: BorderSide(color: borderColor)),
+//             focusedBorder:
+//                 OutlineInputBorder(borderSide: BorderSide(color: borderColor)),
+//             suffixIcon: isPassword ? const Icon(Icons.visibility_off) : null,
+//           ),
+//           style: TextStyle(color: textColor),
+//         ),
+//       ],
+//     );
+//   }
+// }
+
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_sign_in/google_sign_in.dart';
+import 'package:udemy_x_ho_growth/Sign-up/bloc/auth_bloc.dart';
+import 'package:udemy_x_ho_growth/Sign-up/bloc/auth_event.dart';
+import 'package:udemy_x_ho_growth/Sign-up/bloc/auth_state.dart';
+import 'package:udemy_x_ho_growth/screens/OtpVerificationScreen.dart';
 import 'package:udemy_x_ho_growth/screens/dashboard_screen.dart';
-import 'package:udemy_x_ho_growth/utilities/custom/custom_images.dart';
+
+import '../utilities/custom/custom_images.dart';
 
 class SignUpScreen extends StatefulWidget {
   @override
@@ -326,6 +586,12 @@ class SignUpScreen extends StatefulWidget {
 }
 
 class _SignUpScreenState extends State<SignUpScreen> {
+  final TextEditingController nameController = TextEditingController();
+  final TextEditingController emailController = TextEditingController();
+  final TextEditingController mobileController = TextEditingController();
+  final TextEditingController passwordController = TextEditingController();
+  final TextEditingController confirmPasswordController =
+      TextEditingController();
   final FirebaseAuth _auth = FirebaseAuth.instance;
   bool _isLoading = false;
   bool receiveOffers = false; // Checkbox state
@@ -390,143 +656,173 @@ class _SignUpScreenState extends State<SignUpScreen> {
     final isDarkMode = theme.brightness == Brightness.dark;
     final borderColor = isDarkMode ? Colors.white : Colors.grey;
 
-    return SafeArea(
-      child: Scaffold(
-        backgroundColor: theme.canvasColor,
-        body: SingleChildScrollView(
-          child: Padding(
+    return BlocProvider(
+      create: (context) => AuthBloc(),
+      child: SafeArea(
+        child: Scaffold(
+          backgroundColor: theme.canvasColor,
+          body: SingleChildScrollView(
             padding: const EdgeInsets.symmetric(horizontal: 20),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                const SizedBox(height: 50),
-                Center(
-                  child: Image.asset(
-                    CustomImages.app_logo_dark,
-                    height: 50,
-                  ),
-                ),
-                const SizedBox(height: 20),
-                Center(
-                  child: Image.asset(
-                    CustomImages.login_asset,
-                    height: 150,
-                  ),
-                ),
-                const SizedBox(height: 30),
-                buildTextField(
-                    "Name", "Enter Full Name", false, textColor, borderColor),
-                const SizedBox(height: 15),
-                buildTextField("Email ID", "Enter Email ID", false, textColor,
-                    borderColor),
-                const SizedBox(height: 15),
-                buildTextField("Mobile Number", "Enter Mobile Number", false,
-                    textColor, borderColor, TextInputType.phone),
-                const SizedBox(height: 15),
-                buildTextField(
-                    "Password", "Enter Password", true, textColor, borderColor),
-                const SizedBox(height: 10),
-                Row(
-                  children: [
-                    Checkbox(
-                      value: receiveOffers,
-                      activeColor: Colors.yellow,
-                      checkColor: Colors.black,
-                      onChanged: (value) {
-                        setState(() {
-                          receiveOffers = value!;
-                        });
-                      },
-                    ),
-                    Expanded(
-                      child: Text(
-                        "Send me special offers and learning tips",
-                        style: TextStyle(color: textColor),
+            child: BlocConsumer<AuthBloc, AuthState>(
+              // Inside the listener of BlocConsumer in SignUpScreen
+              listener: (context, state) {
+                if (state is AuthSuccess) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                        content: Text(state.message),
+                        backgroundColor: Colors.yellow),
+                  );
+                  Navigator.pushReplacement(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => OTPVerificationScreen(
+                        email:
+                            emailController.text, // Pass email for verification
                       ),
                     ),
-                  ],
-                ),
-                const SizedBox(height: 15),
-                ElevatedButton(
-                  onPressed: () {
-                    // TODO: Implement sign-up logic
-                  },
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFFFFCD00),
-                    minimumSize: const Size(double.infinity, 50),
-                    elevation: 12.0,
-                    padding: const EdgeInsets.symmetric(vertical: 10),
-                    shape:
-                        RoundedRectangleBorder(borderRadius: BorderRadius.zero),
-                    textStyle: const TextStyle(color: Colors.white),
-                  ),
-                  child: _isLoading
-                      ? const CircularProgressIndicator(color: Colors.black)
-                      : const Text(
-                          'Sign Up',
-                          style: TextStyle(
-                              color: Colors.black, fontWeight: FontWeight.bold),
+                  );
+                } else if (state is AuthFailure) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                        content: Text(state.error),
+                        backgroundColor: Colors.red),
+                  );
+                }
+              },
+
+              builder: (context, state) {
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    const SizedBox(height: 50),
+                    Center(
+                        child: Image.asset(CustomImages.app_logo_dark,
+                            height: 50)),
+                    const SizedBox(height: 20),
+                    Center(
+                        child:
+                            Image.asset(CustomImages.login_asset, height: 150)),
+                    const SizedBox(height: 30),
+                    buildTextField(
+                        "Name", nameController, false, textColor, borderColor),
+                    const SizedBox(height: 15),
+                    buildTextField("Email ID", emailController, false,
+                        textColor, borderColor),
+                    const SizedBox(height: 15),
+                    buildTextField("Mobile Number", mobileController, false,
+                        textColor, borderColor, TextInputType.phone),
+                    const SizedBox(height: 15),
+                    buildTextField("Password", passwordController, true,
+                        textColor, borderColor),
+                    const SizedBox(height: 15),
+                    // buildTextField(
+                    //     "Confirm Password",
+                    //     confirmPasswordController,
+                    //     true,
+                    //     textColor,
+                    //     borderColor),
+                    const SizedBox(height: 10),
+                    Row(
+                      children: [
+                        Checkbox(
+                          value: receiveOffers,
+                          activeColor: Colors.yellow,
+                          checkColor: Colors.black,
+                          onChanged: (value) =>
+                              setState(() => receiveOffers = value!),
                         ),
-                ),
-                const SizedBox(height: 20),
-                Row(
-                  children: [
-                    Expanded(
-                        child:
-                            Divider(thickness: 1, color: Colors.grey.shade300)),
-                    const Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 10),
-                      child: Text("Or"),
+                        Expanded(
+                          child: Text(
+                              "Send me special offers and learning tips",
+                              style: TextStyle(color: textColor)),
+                        ),
+                      ],
                     ),
-                    Expanded(
-                        child:
-                            Divider(thickness: 1, color: Colors.grey.shade300)),
-                  ],
-                ),
-                const SizedBox(height: 20),
-                OutlinedButton.icon(
-                  onPressed: signInWithGoogle,
-                  icon: Image.asset(
-                    CustomImages.auth_with_google,
-                    height: 24,
-                  ),
-                  label: Text(
-                    "Continue with Google",
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                      color: isDarkMode ? Colors.white : Colors.black,
-                    ),
-                  ),
-                  style: OutlinedButton.styleFrom(
-                    side: BorderSide(
-                        color: isDarkMode ? Colors.white : Colors.black),
-                    padding: const EdgeInsets.symmetric(vertical: 10),
-                    shape:
-                        RoundedRectangleBorder(borderRadius: BorderRadius.zero),
-                    backgroundColor: Colors.transparent,
-                    minimumSize: const Size(double.infinity, 50),
-                  ),
-                ),
-                const SizedBox(height: 20),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    const Text("Already have an account? "),
-                    GestureDetector(
-                      onTap: () {
-                        Navigator.pop(context);
+                    const SizedBox(height: 15),
+                    ElevatedButton(
+                      onPressed: () {
+                        BlocProvider.of<AuthBloc>(context).add(
+                          SignUpEvent(
+                            name: nameController.text,
+                            email: emailController.text,
+                            mobileNo: mobileController.text,
+                            password: passwordController.text,
+                            confirmPassword: confirmPasswordController.text,
+                          ),
+                        );
                       },
-                      child: Text(
-                        "Sign In",
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: const Color(0xFFFFCD00),
+                        minimumSize: const Size(double.infinity, 50),
+                        elevation: 12.0,
+                        padding: const EdgeInsets.symmetric(vertical: 10),
+                        shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.zero),
+                        textStyle: const TextStyle(color: Colors.white),
+                      ),
+                      child: state is AuthLoading
+                          ? const CircularProgressIndicator(color: Colors.black)
+                          : const Text(
+                              'Sign Up',
+                              style: TextStyle(
+                                  color: Colors.black,
+                                  fontWeight: FontWeight.bold),
+                            ),
+                    ),
+                    const SizedBox(height: 20),
+                    Row(
+                      children: [
+                        Expanded(
+                            child: Divider(
+                                thickness: 1, color: Colors.grey.shade300)),
+                        const Padding(
+                            padding: EdgeInsets.symmetric(horizontal: 10),
+                            child: Text("Or")),
+                        Expanded(
+                            child: Divider(
+                                thickness: 1, color: Colors.grey.shade300)),
+                      ],
+                    ),
+                    OutlinedButton.icon(
+                      onPressed:
+                          signInWithGoogle, // Call Google sign-in function
+                      icon: Image.asset(CustomImages.auth_with_google,
+                          height: 24),
+                      label: Text(
+                        "Continue with Google",
                         style: TextStyle(
-                            fontWeight: FontWeight.bold, color: textColor),
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
+                            color: isDarkMode ? Colors.white : Colors.black),
+                      ),
+                      style: OutlinedButton.styleFrom(
+                        side: BorderSide(
+                            color: isDarkMode ? Colors.white : Colors.black),
+                        padding: const EdgeInsets.symmetric(vertical: 10),
+                        shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.zero),
+                        backgroundColor: Colors.transparent,
+                        minimumSize: const Size(double.infinity, 50),
                       ),
                     ),
+                    const SizedBox(height: 20),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        const Text("Already have an account? "),
+                        GestureDetector(
+                          onTap: () => Navigator.pop(context),
+                          child: Text("Sign In",
+                              style: TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                  color: textColor)),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 20),
                   ],
-                ),
-                const SizedBox(height: 20),
-              ],
+                );
+              },
             ),
           ),
         ),
@@ -534,8 +830,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
     );
   }
 
-  Widget buildTextField(String label, String hint, bool isPassword,
-      Color? textColor, Color borderColor,
+  Widget buildTextField(String label, TextEditingController controller,
+      bool isPassword, Color? textColor, Color borderColor,
       [TextInputType keyboardType = TextInputType.text]) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -543,10 +839,11 @@ class _SignUpScreenState extends State<SignUpScreen> {
         Text(label, style: const TextStyle(fontWeight: FontWeight.bold)),
         const SizedBox(height: 5),
         TextField(
+          controller: controller,
           obscureText: isPassword,
           keyboardType: keyboardType,
           decoration: InputDecoration(
-            hintText: hint,
+            hintText: "Enter $label",
             hintStyle: TextStyle(color: textColor?.withOpacity(0.6)),
             border:
                 OutlineInputBorder(borderSide: BorderSide(color: borderColor)),
