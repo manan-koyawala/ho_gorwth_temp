@@ -1,3 +1,7 @@
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:udemy_x_ho_growth/utilities/package_export.dart';
+import 'package:udemy_x_ho_growth/utilities/custom/common_logic.dart';
+import 'package:udemy_x_ho_growth/controllers/cubit/theme_cubit.dart';
 // import 'package:udemy_x_ho_growth/utilities/package_export.dart';
 // import 'package:udemy_x_ho_growth/controllers/cubit/theme_cubit.dart';
 
@@ -231,10 +235,6 @@
 //   }
 // }
 
-import 'package:firebase_auth/firebase_auth.dart';
-import 'package:udemy_x_ho_growth/utilities/package_export.dart';
-import 'package:udemy_x_ho_growth/controllers/cubit/theme_cubit.dart';
-
 class AccountScreen extends StatelessWidget with text_with_button, utils {
   const AccountScreen({super.key});
 
@@ -257,6 +257,8 @@ class AccountScreen extends StatelessWidget with text_with_button, utils {
               isDarkMode ? Colors.black : Colors.white, // Background color
         ),
       );
+      // * reset the access token
+      CommonLogic.onLogout();
 
       Navigator.pushReplacement(
         context,
@@ -302,7 +304,7 @@ class AccountScreen extends StatelessWidget with text_with_button, utils {
                     ),
                     sizeH25(),
                     text(
-                      text: "Manan Koyawala",
+                      text: CommonSharedPreferences.getUserName(),
                       fontSize: 20,
                       textColor: theme.cardColor,
                       maxLines: 1,
@@ -317,7 +319,7 @@ class AccountScreen extends StatelessWidget with text_with_button, utils {
                         ),
                         sizeW10(),
                         text(
-                          text: "manankoyawala.jainam@gmail.com",
+                          text: CommonSharedPreferences.getUserEmail(),
                           fontSize: 16,
                           textColor: theme.focusColor,
                           overflow: TextOverflow.ellipsis,

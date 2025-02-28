@@ -10,3 +10,7 @@ class Fonts {
 bool getThemeMode(BuildContext context) {
   return Theme.of(context).brightness == Brightness.light;
 }
+
+removeFocus() {
+  FocusManager.instance.primaryFocus!.unfocus();
+}

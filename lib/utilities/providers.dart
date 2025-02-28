@@ -1,6 +1,6 @@
 import 'package:udemy_x_ho_growth/utilities/package_export.dart';
 import 'package:udemy_x_ho_growth/controllers/cubit/theme_cubit.dart';
-import 'package:udemy_x_ho_growth/controllers/cubit/expansion_cubit.dart';
+import 'package:udemy_x_ho_growth/controllers/bloc/user_profile/user_profile_bloc.dart';
 
 getProviders() {
   return [
@@ -13,5 +13,7 @@ getProviders() {
     BlocProvider(create: (_) => SliderCubit()),
     BlocProvider(create: (_) => ExpansionCubit()),
     BlocProvider(create: (_) => ThemeCubit()),
+    BlocProvider(create: (_) => UserLoginBloc()),
+    BlocProvider(create: (_) => UserProfileBloc()),
   ];
 }
