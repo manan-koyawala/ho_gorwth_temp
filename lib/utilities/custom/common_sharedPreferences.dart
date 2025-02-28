@@ -17,4 +17,8 @@ class CommonSharedPreferences {
   static getIntro() {
     return prefs.getBool(introValue) ?? false;
   }
+
+  static getUserToken() {}
+
+  static getUserTempToken() {}
 }
