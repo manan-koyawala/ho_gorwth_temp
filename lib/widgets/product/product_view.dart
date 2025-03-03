@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:udemy_x_ho_growth/utilities/package_export.dart';
 
 class ProductView extends StatelessWidget with text_with_button, utils {
@@ -11,7 +12,8 @@ class ProductView extends StatelessWidget with text_with_button, utils {
       required this.image_url,
       required this.peopleCount,
       required this.onTap,
-      required this.heroTag});
+      required this.heroTag,
+      this.costType});
   final bool? bestSeller;
   final String label;
   final String sub_label;
@@ -21,6 +23,7 @@ class ProductView extends StatelessWidget with text_with_button, utils {
   final int peopleCount;
   final VoidCallback onTap;
   final String heroTag;
+  final String? costType;
 
   @override
   Widget build(BuildContext context) {
@@ -28,24 +31,37 @@ class ProductView extends StatelessWidget with text_with_button, utils {
     return SizedBox(
       height: 300,
       width: getScreenWidth(context) * .6,
-      child: ClickEffect(
-        onTap: onTap,
-        borderRadius: radius(0),
-        child: Container(
-          margin: const EdgeInsets.only(right: 16),
+      child: Padding(
+        padding: const EdgeInsets.only(right: 16),
+        child: ClickEffect(
+          onTap: onTap,
+          borderRadius: radius(10),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Hero(
                 tag: heroTag,
                 child: ClipRRect(
-                  borderRadius: radius(5),
+                  borderRadius: radius(10),
                   child: SizedBox(
                     height: 140,
                     width: getScreenWidth(context) * .6,
-                    child: Image.asset(
-                      image_url,
+                    child: CachedNetworkImage(
+                      imageUrl: image_url,
                       fit: BoxFit.cover,
+                      progressIndicatorBuilder: (context, url, progress) {
+                        return Center(
+                          child: CircularProgressIndicator(),
+                        );
+                      },
+                      errorWidget: (context, url, error) {
+                        return Center(
+                          child: Icon(
+                            Icons.image_not_supported_outlined,
+                            color: theme.cardColor,
+                          ),
+                        );
+                      },
                     ),
                   ),
                 ),
@@ -78,7 +94,12 @@ class ProductView extends StatelessWidget with text_with_button, utils {
               ),
               sizeH(5),
               text(
-                text: "$rupeeSymbol${price.toStringAsFixed(2)}",
+                text: costType == null ||
+                        costType!.isEmpty ||
+                        costType!.toLowerCase() ==
+                            CustomStrings.cost_type_free.toLowerCase()
+                    ? CustomStrings.cost_type_free
+                    : "$rupeeSymbol${price.toStringAsFixed(2)}",
                 fontSize: 18,
                 fontWeight: 7,
                 textColor: theme.cardColor,
