@@ -1,4 +1,3 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:udemy_x_ho_growth/utilities/package_export.dart';
 
 class ProductView extends StatelessWidget with text_with_button, utils {
@@ -44,26 +43,9 @@ class ProductView extends StatelessWidget with text_with_button, utils {
                 child: ClipRRect(
                   borderRadius: radius(10),
                   child: SizedBox(
-                    height: 140,
-                    width: getScreenWidth(context) * .6,
-                    child: CachedNetworkImage(
-                      imageUrl: image_url,
-                      fit: BoxFit.cover,
-                      progressIndicatorBuilder: (context, url, progress) {
-                        return Center(
-                          child: CircularProgressIndicator(),
-                        );
-                      },
-                      errorWidget: (context, url, error) {
-                        return Center(
-                          child: Icon(
-                            Icons.image_not_supported_outlined,
-                            color: theme.cardColor,
-                          ),
-                        );
-                      },
-                    ),
-                  ),
+                      height: 140,
+                      width: getScreenWidth(context) * .6,
+                      child: CachedImageViewer(image_url: image_url)),
                 ),
               ),
               sizeH(5),

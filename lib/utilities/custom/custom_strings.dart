@@ -9,6 +9,7 @@ class CustomStrings {
   // * COURSE TYPES
   static String recorded_course_slug = "recorded-course";
   static String live_course_slug = "live-course";
+  static String webinar_course_slug = "webinar";
   static String live_course_offline_mode = "offline";
   static String live_course_online_mode = "online";
   static String cost_type_free = "Free";
@@ -147,7 +148,12 @@ class CustomStrings {
   static String featured_screen_body = "Skills for you present (and future)";
   static String upcoming_offline_batches = "Upcoming Offline Batches";
   static String upcoming_online_batches = "Upcoming Online Batches";
+  static String course_list = "course_list";
+  static String course_label = "course_label";
+  static String all_courses = "All courses";
+  static String live_batches = "Live Batches";
   static String recorded_batches = "Recorded Batches";
+  static String webinars = "Webinars";
 
   // * Detailed Product view
   static String preview_this_course = "Preview this course";

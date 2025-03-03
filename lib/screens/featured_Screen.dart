@@ -1,6 +1,8 @@
 import 'package:flutter/cupertino.dart';
 import 'package:udemy_x_ho_growth/widgets/app_logo.dart';
+import 'package:udemy_x_ho_growth/widgets/categories.dart';
 import 'package:udemy_x_ho_growth/utilities/package_export.dart';
+import 'package:udemy_x_ho_growth/widgets/categories_shimmer_effect.dart';
 import 'package:udemy_x_ho_growth/controllers/bloc/dashboard_courses/dashboard_course_bloc.dart';
 import 'package:udemy_x_ho_growth/controllers/bloc/dashboard_courses/dashboard_course_state.dart';
 import 'package:udemy_x_ho_growth/controllers/bloc/dashboard_courses/dashboard_course_event.dart';
@@ -14,15 +16,7 @@ class FeaturedScreen extends StatefulWidget {
 
 class _FeaturedScreenState extends State<FeaturedScreen>
     with text_with_button, utils {
-  List<String> tabList = [
-    "Development",
-    "IT & Software",
-    "Business",
-    "Desgin",
-    "Lifestlye",
-    "Marketing",
-    "Music"
-  ];
+  List<String> categoryList = [];
 
   @override
   void initState() {
@@ -32,9 +26,12 @@ class _FeaturedScreenState extends State<FeaturedScreen>
 
   DashboardCoursesModel? model;
 
-  List<Records> offlineList = [];
-  List<Records> onlineList = [];
-  List<Records> recordedList = [];
+  List<Records> allCoursesList = [];
+  List<Records> offlineCoursesList = [];
+  List<Records> onlineCoursesList = [];
+  List<Records> recordedCoursesList = [];
+  List<Records> liveCoursesList = [];
+  List<Records> webinarList = [];
 
   getLists() {
     printDebug(
@@ -46,12 +43,15 @@ class _FeaturedScreenState extends State<FeaturedScreen>
       printDebug(">>> Model or records data is null");
       return;
     } else {
+      setState(() {
+        allCoursesList = model!.getPublicCourses!.records!;
+      });
       for (var course in model!.getPublicCourses!.records!) {
         // * filter recorded courses
         if (course.courseType.slug.trim().toLowerCase() ==
             CustomStrings.recorded_course_slug) {
           setState(() {
-            recordedList.add(course);
+            recordedCoursesList.add(course);
           });
         }
 
@@ -61,7 +61,7 @@ class _FeaturedScreenState extends State<FeaturedScreen>
             course.courseMode?.name.toLowerCase() ==
                 CustomStrings.live_course_online_mode) {
           setState(() {
-            onlineList.add(course);
+            onlineCoursesList.add(course);
           });
         }
 
@@ -71,20 +71,87 @@ class _FeaturedScreenState extends State<FeaturedScreen>
             course.courseMode?.name.toLowerCase() ==
                 CustomStrings.live_course_offline_mode) {
           setState(() {
-            offlineList.add(course);
+            offlineCoursesList.add(course);
           });
         }
+
+        // * fliter live courses
+        if (course.courseType.slug.trim().toLowerCase() ==
+            CustomStrings.live_course_slug) {
+          setState(() {
+            liveCoursesList.add(course);
+          });
+        }
+
+        // * fliter webinar courses
+        if (course.courseType.slug.trim().toLowerCase() ==
+            CustomStrings.webinar_course_slug) {
+          setState(() {
+            webinarList.add(course);
+          });
+        }
+
+        // * filter category list
+        Set<String> uniqueCategory = {};
+        model!.getPublicCourses!.records!.where((e) {
+          return uniqueCategory.add(e.courseType.name);
+        }).toList();
+        setState(() {
+          categoryList = uniqueCategory.toList();
+          categoryList.add(CustomStrings.all);
+          categoryList.sort();
+        });
       }
     }
 
-    printDebug(">>> RECORDED LENGTH ${recordedList.length}");
-    printDebug(">>> ONLINE LENGTH ${onlineList.length}");
-    printDebug(">>> OFFLINE LENGTH ${offlineList.length}");
+    printDebug(">>> RECORDED COURSES LENGTH ${recordedCoursesList.length}");
+    printDebug(">>> ONLINE COURSES LENGTH ${onlineCoursesList.length}");
+    printDebug(">>> OFFLINE COURSES LENGTH ${offlineCoursesList.length}");
+    printDebug(">>> LIVE COURSES LENGTH ${liveCoursesList.length}");
+  }
+
+  onCategoryClicked(value) {
+    switch (value) {
+      // * all courses
+      case 0:
+        Navigation.pushNamedArgs(seeAllCoursesScreen, {
+          CustomStrings.course_list: allCoursesList,
+          CustomStrings.course_label: CustomStrings.all_courses
+        });
+        break;
+      // * live courses
+      case 1:
+        Navigation.pushNamedArgs(seeAllCoursesScreen, {
+          CustomStrings.course_list: liveCoursesList,
+          CustomStrings.course_label: CustomStrings.live_batches
+        });
+        break;
+      // * recorded courses
+      case 2:
+        Navigation.pushNamedArgs(seeAllCoursesScreen, {
+          CustomStrings.course_list: recordedCoursesList,
+          CustomStrings.course_label: CustomStrings.recorded_batches
+        });
+        break;
+      // * webinars
+      case 3:
+        Navigation.pushNamedArgs(seeAllCoursesScreen, {
+          CustomStrings.course_list: webinarList,
+          CustomStrings.course_label: CustomStrings.webinars
+        });
+        break;
+      default:
+        Navigation.pushNamedArgs(seeAllCoursesScreen, {
+          CustomStrings.course_list: allCoursesList,
+          CustomStrings.course_label: CustomStrings.all_courses
+        });
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+
     context.read<ButtonTabCubit>().resetButtonTab();
     return BlocConsumer<DashboardCourseBloc, DashboardCourseState>(
       listener: (context, state) {
@@ -169,27 +236,11 @@ class _FeaturedScreenState extends State<FeaturedScreen>
                             textColor: theme.cardColor,
                             fontWeight: 7),
                         sizeH10(),
-                        BlocBuilder<ButtonTabCubit, int>(
-                          builder: (context, state) {
-                            return ButtonTab(
-                              listValue: tabList,
-                              backgroundColor: theme.canvasColor,
-                              textColorActive: theme.splashColor,
-                              textColorInActive: theme.cardColor,
-                              onIndexChanged: (value) {
-                                context
-                                    .read<ButtonTabCubit>()
-                                    .changeButtonTab(value);
-                              },
-                              inActiveBorderColor: CustomColors.primaryColor,
-                              currentIndex: state,
-                              fontWeight: 5,
-                              textSize: 14,
-                              inActiveBackgroundColor:
-                                  CustomColors.primaryColor,
-                            );
-                          },
-                        ),
+                        categoryList.isEmpty
+                            ? CategoriesShimmer()
+                            : Categories(
+                                listValue: categoryList,
+                                onIndexChanged: onCategoryClicked),
                         sizeH25(),
                         text(
                           text: CustomStrings.upcoming_offline_batches,
@@ -202,7 +253,7 @@ class _FeaturedScreenState extends State<FeaturedScreen>
                         SizedBox(
                           height: 320,
                           width: getScreenWidth(context),
-                          child: offlineList.isEmpty
+                          child: offlineCoursesList.isEmpty
                               ? ListView.builder(
                                   physics: NeverScrollableScrollPhysics(),
                                   scrollDirection: Axis.horizontal,
@@ -214,7 +265,7 @@ class _FeaturedScreenState extends State<FeaturedScreen>
                               : SizedBox(
                                   height: 320,
                                   width: getScreenWidth(context),
-                                  child: onlineList.isEmpty
+                                  child: onlineCoursesList.isEmpty
                                       ? ListView.builder(
                                           physics:
                                               NeverScrollableScrollPhysics(),
@@ -227,12 +278,14 @@ class _FeaturedScreenState extends State<FeaturedScreen>
                                       : ListView.builder(
                                           scrollDirection: Axis.horizontal,
                                           shrinkWrap: true,
-                                          itemCount: offlineList.length <= 5
-                                              ? offlineList.length
-                                              : 6,
+                                          itemCount:
+                                              offlineCoursesList.length <= 5
+                                                  ? offlineCoursesList.length
+                                                  : 6,
                                           itemBuilder: (context, index) {
                                             final heroTag = 'intro$index';
-                                            final course = offlineList[index];
+                                            final course =
+                                                offlineCoursesList[index];
 
                                             if (index < 5) {
                                               return ProductView(
@@ -255,12 +308,18 @@ class _FeaturedScreenState extends State<FeaturedScreen>
                                                 },
                                               );
                                             }
-                                            if (offlineList.length > 5 &&
+                                            if (offlineCoursesList.length > 5 &&
                                                 index == 5) {
                                               return SeeAllButton(
                                                 onTap: () {
-                                                  Navigation.pushNamed(
-                                                      seeAllCoursesScreen);
+                                                  Navigation.pushNamedArgs(
+                                                      seeAllCoursesScreen, {
+                                                    CustomStrings.course_list:
+                                                        offlineCoursesList,
+                                                    CustomStrings.course_label:
+                                                        CustomStrings
+                                                            .upcoming_offline_batches
+                                                  });
                                                 },
                                               );
                                             }
@@ -275,14 +334,14 @@ class _FeaturedScreenState extends State<FeaturedScreen>
                           text: CustomStrings.upcoming_online_batches,
                           fontSize: 25,
                           overflow: TextOverflow.ellipsis,
-                          fontWeight: 5,
+                          fontWeight: 7,
                           textColor: theme.cardColor,
                         ),
                         sizeH10(),
                         SizedBox(
                           height: 320,
                           width: getScreenWidth(context),
-                          child: onlineList.isEmpty
+                          child: onlineCoursesList.isEmpty
                               ? ListView.builder(
                                   physics: NeverScrollableScrollPhysics(),
                                   scrollDirection: Axis.horizontal,
@@ -294,12 +353,12 @@ class _FeaturedScreenState extends State<FeaturedScreen>
                               : ListView.builder(
                                   scrollDirection: Axis.horizontal,
                                   shrinkWrap: true,
-                                  itemCount: onlineList.length <= 5
-                                      ? onlineList.length
+                                  itemCount: onlineCoursesList.length <= 5
+                                      ? onlineCoursesList.length
                                       : 6,
                                   itemBuilder: (context, index) {
                                     final heroTag = 'intro1$index';
-                                    final course = onlineList[index];
+                                    final course = onlineCoursesList[index];
 
                                     if (index < 5) {
                                       return ProductView(
@@ -319,11 +378,18 @@ class _FeaturedScreenState extends State<FeaturedScreen>
                                         },
                                       );
                                     }
-                                    if (onlineList.length > 5 && index == 5) {
+                                    if (onlineCoursesList.length > 5 &&
+                                        index == 5) {
                                       return SeeAllButton(
                                         onTap: () {
-                                          Navigation.pushNamed(
-                                              seeAllCoursesScreen);
+                                          Navigation.pushNamedArgs(
+                                              seeAllCoursesScreen, {
+                                            CustomStrings.course_list:
+                                                onlineCoursesList,
+                                            CustomStrings.course_label:
+                                                CustomStrings
+                                                    .upcoming_online_batches
+                                          });
                                         },
                                       );
                                     }
@@ -337,14 +403,14 @@ class _FeaturedScreenState extends State<FeaturedScreen>
                           text: CustomStrings.recorded_batches,
                           fontSize: 25,
                           overflow: TextOverflow.ellipsis,
-                          fontWeight: 5,
+                          fontWeight: 7,
                           textColor: theme.cardColor,
                         ),
                         sizeH10(),
                         SizedBox(
                           height: 320,
                           width: getScreenWidth(context),
-                          child: recordedList.isEmpty
+                          child: recordedCoursesList.isEmpty
                               ? ListView.builder(
                                   physics: NeverScrollableScrollPhysics(),
                                   scrollDirection: Axis.horizontal,
@@ -356,12 +422,12 @@ class _FeaturedScreenState extends State<FeaturedScreen>
                               : ListView.builder(
                                   scrollDirection: Axis.horizontal,
                                   shrinkWrap: true,
-                                  itemCount: recordedList.length <= 5
-                                      ? recordedList.length
+                                  itemCount: recordedCoursesList.length <= 5
+                                      ? recordedCoursesList.length
                                       : 6,
                                   itemBuilder: (context, index) {
                                     final heroTag = 'intro2$index';
-                                    final course = recordedList[index];
+                                    final course = recordedCoursesList[index];
 
                                     if (index < 5) {
                                       return ProductView(
@@ -381,11 +447,17 @@ class _FeaturedScreenState extends State<FeaturedScreen>
                                         },
                                       );
                                     }
-                                    if (recordedList.length > 5 && index == 5) {
+                                    if (recordedCoursesList.length > 5 &&
+                                        index == 5) {
                                       return SeeAllButton(
                                         onTap: () {
-                                          Navigation.pushNamed(
-                                              seeAllCoursesScreen);
+                                          Navigation.pushNamedArgs(
+                                              seeAllCoursesScreen, {
+                                            CustomStrings.course_list:
+                                                recordedCoursesList,
+                                            CustomStrings.course_label:
+                                                CustomStrings.recorded_batches
+                                          });
                                         },
                                       );
                                     }
