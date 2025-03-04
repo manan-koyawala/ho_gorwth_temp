@@ -75,6 +75,8 @@ class _OTPVerificationScreenState extends State<OTPVerificationScreen> {
   @override
   void dispose() {
     _timer.cancel();
+    otpController
+        .removeListener(_validateOTP); // Remove listener before disposing
     otpController.dispose();
     super.dispose();
   }

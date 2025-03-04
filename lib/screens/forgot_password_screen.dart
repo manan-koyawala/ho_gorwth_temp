@@ -96,6 +96,119 @@
 //             enabledBorder:
 //                 OutlineInputBorder(borderSide: BorderSide(color: borderColor)),
 //             focusedBorder:
+//                 OutlineInputBorder(borderSide: BorderSide(co lor: borderColor)),
+//           ),
+//           style: TextStyle(color: textColor),
+//         ),
+//       ],
+//     );
+//   }
+// }
+
+// import 'package:flutter/material.dart';
+// import 'package:udemy_x_ho_growth/screens/verification_screen.dart';
+// import 'package:udemy_x_ho_growth/utilities/custom/custom_images.dart';
+
+// class ForgotPasswordScreen extends StatelessWidget {
+//   @override
+//   Widget build(BuildContext context) {
+//     final theme = Theme.of(context);
+//     final textColor = theme.textTheme.bodyLarge?.color;
+//     final isDarkMode = theme.brightness == Brightness.dark;
+//     final borderColor = isDarkMode ? Colors.white : Colors.black;
+
+//     return SafeArea(
+//       child: Scaffold(
+//         appBar: AppBar(
+//           title: Text("Forgot Password"),
+//           backgroundColor: theme.canvasColor,
+//         ),
+//         backgroundColor: theme.canvasColor,
+//         body: SingleChildScrollView(
+//           padding: EdgeInsets.all(20),
+//           child: Column(
+//             crossAxisAlignment: CrossAxisAlignment.center,
+//             children: [
+//               Center(
+//                 child: Image.asset(
+//                   CustomImages.forgetpassword_asset,
+//                   height: 150,
+//                   errorBuilder: (context, error, stackTrace) {
+//                     return Text("Image not found",
+//                         style: TextStyle(color: Colors.red));
+//                   },
+//                 ),
+//               ),
+//               SizedBox(height: 20),
+//               Text(
+//                 "Enter the email address associated with your HoGrowth account",
+//                 style: TextStyle(fontSize: 16, color: textColor),
+//                 textAlign: TextAlign.center,
+//               ),
+//               SizedBox(height: 20),
+//               buildTextField(
+//                   "Email ID", "Enter Email ID", false, textColor, borderColor),
+//               SizedBox(height: 20),
+//               Row(
+//                 children: [
+//                   Expanded(
+//                     child: OutlinedButton(
+//                       onPressed: () => Navigator.pop(context),
+//                       style: OutlinedButton.styleFrom(
+//                         padding: EdgeInsets.symmetric(vertical: 10),
+//                         side: BorderSide(color: borderColor),
+//                         foregroundColor: borderColor,
+//                         shape: RoundedRectangleBorder(
+//                             borderRadius: BorderRadius.zero),
+//                       ),
+//                       child: Text("Cancel"),
+//                     ),
+//                   ),
+//                   SizedBox(width: 10),
+//                   Expanded(
+//                     child: ElevatedButton(
+//                       onPressed: () {
+//                         Navigator.push(
+//                           context,
+//                           MaterialPageRoute(
+//                               builder: (context) => VerificationScreen()),
+//                         );
+//                       },
+//                       style: ElevatedButton.styleFrom(
+//                         backgroundColor: Color(0xFFFFCD00),
+//                         foregroundColor: Colors.black,
+//                         shape: RoundedRectangleBorder(
+//                             borderRadius: BorderRadius.zero),
+//                       ),
+//                       child: Text("Continue"),
+//                     ),
+//                   ),
+//                 ],
+//               ),
+//             ],
+//           ),
+//         ),
+//       ),
+//     );
+//   }
+
+//   Widget buildTextField(String label, String hint, bool isPassword,
+//       Color? textColor, Color borderColor) {
+//     return Column(
+//       crossAxisAlignment: CrossAxisAlignment.start,
+//       children: [
+//         Text(label, style: TextStyle(fontWeight: FontWeight.bold)),
+//         SizedBox(height: 5),
+//         TextField(
+//           obscureText: isPassword,
+//           decoration: InputDecoration(
+//             hintText: hint,
+//             hintStyle: TextStyle(color: textColor?.withOpacity(0.6)),
+//             border:
+//                 OutlineInputBorder(borderSide: BorderSide(color: borderColor)),
+//             enabledBorder:
+//                 OutlineInputBorder(borderSide: BorderSide(color: borderColor)),
+//             focusedBorder:
 //                 OutlineInputBorder(borderSide: BorderSide(color: borderColor)),
 //           ),
 //           style: TextStyle(color: textColor),
@@ -105,14 +218,24 @@
 //   }
 // }
 
-
-
-
 import 'package:flutter/material.dart';
-import 'package:udemy_x_ho_growth/screens/verification_screen.dart';
-import 'package:udemy_x_ho_growth/utilities/custom/custom_images.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:graphql_flutter/graphql_flutter.dart';
+import 'package:udemy_x_ho_growth/screens/forgotpassword/bloc/auth_repository.dart';
 
-class ForgotPasswordScreen extends StatelessWidget {
+import 'package:udemy_x_ho_growth/screens/forgotpassword/bloc/forgot_password_bloc.dart';
+import 'package:udemy_x_ho_growth/screens/verification/bloc/verification_bloc.dart';
+import 'package:udemy_x_ho_growth/utilities/custom/custom_images.dart';
+import 'package:udemy_x_ho_growth/screens/verification_screen.dart';
+
+class ForgotPasswordScreen extends StatefulWidget {
+  @override
+  _ForgotPasswordScreenState createState() => _ForgotPasswordScreenState();
+}
+
+class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
+  final TextEditingController emailController = TextEditingController();
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -121,7 +244,7 @@ class ForgotPasswordScreen extends StatelessWidget {
     final borderColor = isDarkMode ? Colors.white : Colors.black;
 
     return SafeArea(
-      child: Scaffold(  
+      child: Scaffold(
         appBar: AppBar(
           title: Text("Forgot Password"),
           backgroundColor: theme.canvasColor,
@@ -137,51 +260,86 @@ class ForgotPasswordScreen extends StatelessWidget {
                   CustomImages.forgetpassword_asset,
                   height: 150,
                   errorBuilder: (context, error, stackTrace) {
-                    return Text("Image not found", style: TextStyle(color: Colors.red));
+                    return Text("Image not found",
+                        style: TextStyle(color: Colors.red));
                   },
                 ),
               ),
               SizedBox(height: 20),
               Text(
-                "Enter the email address associated with your HoGrowth account",
+                "Enter the email address associated with your account",
                 style: TextStyle(fontSize: 16, color: textColor),
                 textAlign: TextAlign.center,
               ),
               SizedBox(height: 20),
-              buildTextField("Email ID", "Enter Email ID", false, textColor, borderColor),
+              buildTextField("Email ID", "Enter Email ID", emailController,
+                  textColor, borderColor),
               SizedBox(height: 20),
-              Row(
-                children: [
-                  Expanded(
-                    child: OutlinedButton(
-                      onPressed: () => Navigator.pop(context),
-                      style: OutlinedButton.styleFrom(
-                        padding: EdgeInsets.symmetric(vertical: 10),
-                        side: BorderSide(color: borderColor),
-                        foregroundColor: borderColor,
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.zero),
+              BlocConsumer<ForgotPasswordBloc, ForgotPasswordState>(
+                listener: (context, state) {
+                  if (state is ForgotPasswordSuccess) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(content: Text(state.message)),
+                    );
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => BlocProvider.value(
+                          value: context.read<
+                              VerificationBloc>(), // Ensuring Bloc is passed
+                          child: VerificationScreen(),
+                        ),
                       ),
-                      child: Text("Cancel"),
-                    ),
-                  ),
-                  SizedBox(width: 10),
-                  Expanded(
-                    child: ElevatedButton(
-                      onPressed: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(builder: (context) => VerificationScreen()),
-                        );
-                      },
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Color(0xFFFFCD00),
-                        foregroundColor: Colors.black,
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.zero),
+                    );
+                  } else if (state is ForgotPasswordFailure) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(content: Text(state.error)),
+                    );
+                  }
+                },
+                builder: (context, state) {
+                  return Row(
+                    children: [
+                      Expanded(
+                        child: OutlinedButton(
+                          onPressed: () => Navigator.pop(context),
+                          style: OutlinedButton.styleFrom(
+                            padding: EdgeInsets.symmetric(vertical: 10),
+                            side: BorderSide(color: borderColor),
+                            foregroundColor: borderColor,
+                            shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.zero),
+                          ),
+                          child: Text("Cancel"),
+                        ),
                       ),
-                      child: Text("Continue"),
-                    ),
-                  ),
-                ],
+                      SizedBox(width: 10),
+                      Expanded(
+                        child: ElevatedButton(
+                          onPressed: state is ForgotPasswordLoading
+                              ? null
+                              : () {
+                                  final email = emailController.text.trim();
+                                  if (email.isNotEmpty) {
+                                    context
+                                        .read<ForgotPasswordBloc>()
+                                        .add(ForgotPasswordRequested(email));
+                                  }
+                                },
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: Color(0xFFFFCD00),
+                            foregroundColor: Colors.black,
+                            shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.zero),
+                          ),
+                          child: state is ForgotPasswordLoading
+                              ? CircularProgressIndicator(color: Colors.black)
+                              : Text("Continue"),
+                        ),
+                      ),
+                    ],
+                  );
+                },
               ),
             ],
           ),
@@ -190,20 +348,25 @@ class ForgotPasswordScreen extends StatelessWidget {
     );
   }
 
-  Widget buildTextField(String label, String hint, bool isPassword, Color? textColor, Color borderColor) {
+  Widget buildTextField(String label, String hint,
+      TextEditingController controller, Color? textColor, Color borderColor) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(label, style: TextStyle(fontWeight: FontWeight.bold)),
         SizedBox(height: 5),
         TextField(
-          obscureText: isPassword,
+          controller: controller,
+          keyboardType: TextInputType.emailAddress,
           decoration: InputDecoration(
             hintText: hint,
             hintStyle: TextStyle(color: textColor?.withOpacity(0.6)),
-            border: OutlineInputBorder(borderSide: BorderSide(color: borderColor)),
-            enabledBorder: OutlineInputBorder(borderSide: BorderSide(color: borderColor)),
-            focusedBorder: OutlineInputBorder(borderSide: BorderSide(color: borderColor)),
+            border:
+                OutlineInputBorder(borderSide: BorderSide(color: borderColor)),
+            enabledBorder:
+                OutlineInputBorder(borderSide: BorderSide(color: borderColor)),
+            focusedBorder:
+                OutlineInputBorder(borderSide: BorderSide(color: borderColor)),
           ),
           style: TextStyle(color: textColor),
         ),
