@@ -85,3 +85,6 @@ export 'package:udemy_x_ho_growth/controllers/bloc/user_login/user_login_event.d
 export 'package:udemy_x_ho_growth/controllers/bloc/user_login/user_login_state.dart';
 export 'package:udemy_x_ho_growth/controllers/bloc/user_login/user_login_bloc.dart';
 export 'package:udemy_x_ho_growth/models/user_profile_model.dart';
+export 'package:udemy_x_ho_growth/models/dashboard_course_model.dart';
+export 'package:udemy_x_ho_growth/widgets/product/product_shimmer_view.dart';
+export 'package:udemy_x_ho_growth/widgets/cached_image_viewer.dart';

@@ -6,6 +6,7 @@ class DashboardScreen extends StatelessWidget with text_with_button, utils {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    context.read<DashboardCubit>().resetIndicator(0);
     return SafeArea(
       child: Scaffold(
         backgroundColor: theme.canvasColor,

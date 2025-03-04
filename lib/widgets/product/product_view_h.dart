@@ -17,7 +17,7 @@ class ProductViewHorizontal extends StatelessWidget
   final String label;
   final String sub_label;
   final double rating;
-  final double price;
+  final String price;
   final String image_url;
   final int peopleCount;
   final VoidCallback onTap;
@@ -45,10 +45,7 @@ class ProductViewHorizontal extends StatelessWidget
                   child: SizedBox(
                     height: 70,
                     width: 70,
-                    child: Image.asset(
-                      image_url,
-                      fit: BoxFit.cover,
-                    ),
+                    child: CachedImageViewer(image_url: image_url),
                   ),
                 ),
               ),
@@ -89,7 +86,7 @@ class ProductViewHorizontal extends StatelessWidget
                     ),
                     sizeH10(),
                     text(
-                      text: "$rupeeSymbol${price.toStringAsFixed(2)}",
+                      text: price,
                       fontSize: 18,
                       fontWeight: 7,
                       textColor: theme.cardColor,

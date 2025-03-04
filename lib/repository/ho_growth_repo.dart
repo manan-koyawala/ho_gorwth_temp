@@ -13,6 +13,7 @@ class Repository {
       : httpLink;
 
   static GraphQLClient client = GraphQLClient(
+      queryRequestTimeout: Duration(seconds: 100),
       link: link,
       cache: GraphQLCache(),
       defaultPolicies: DefaultPolicies(
@@ -44,6 +45,7 @@ class Repository {
     client = GraphQLClient(
         link: link,
         cache: GraphQLCache(),
+        queryRequestTimeout: Duration(seconds: 100),
         defaultPolicies: DefaultPolicies(
           query: Policies(
               cacheReread: CacheRereadPolicy.ignoreAll,
