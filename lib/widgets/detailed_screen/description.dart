@@ -1,7 +1,10 @@
 import '../../utilities/package_export.dart';
+import 'package:flutter_html/flutter_html.dart';
 
 class Description extends StatelessWidget with text_with_button, utils {
-  const Description({super.key});
+  const Description({super.key, required this.description});
+
+  final String description;
 
   @override
   Widget build(BuildContext context) {
@@ -16,12 +19,14 @@ class Description extends StatelessWidget with text_with_button, utils {
           textColor: theme.cardColor,
           softWrap: true,
         ),
-        sizeH(5),
-        text(
-          text: "The description will be shown here",
-          fontSize: 14,
-          textColor: theme.focusColor,
-        ),
+        // text(
+        //   text: description,
+        //   fontSize: 14,
+        //   textColor: theme.focusColor,
+        // ),
+        Html(
+          data: description,
+        )
       ],
     );
   }

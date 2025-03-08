@@ -35,9 +35,11 @@ class DashboardCourseBloc
             printDebug(">>> ${model.getPublicCourses?.records?.length}");
           }
         } catch (e) {
+          emit(DashboardCoursesErrorState(
+              errorMessage: CustomStrings.something_went_wrong));
           printDebug(">>> DASHBOARD COURSE EXCEPTION : ${e.toString()}");
-          printDebug(
-              ">>> DASHBOARD COURSE EXCEPTION : ${result.exception!.graphqlErrors[0].message.toString()}");
+          // printDebug(
+          //     ">>> DASHBOARD COURSE EXCEPTION : ${result.exception!.graphqlErrors[0].message.toString()}");
         }
       } else {
         emit(DashboardCourseNoInternetState());

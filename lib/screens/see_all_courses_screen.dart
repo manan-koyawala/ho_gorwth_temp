@@ -8,6 +8,11 @@ class SeeAllCoursesScreen extends StatelessWidget {
   final List<Records> courseList;
   final String top_label;
 
+  onProductViewClick(String course_id, String heroTag) {
+    Navigation.pushNamedArgs(
+        detailedScreen, {"heroTag": heroTag, "courseId": course_id});
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -47,8 +52,7 @@ class SeeAllCoursesScreen extends StatelessWidget {
                           image_url: course.images[0].original,
                           peopleCount: 348483,
                           onTap: () {
-                            Navigation.pushNamedArgs(
-                                detailedScreen, {"heroTag": heroTag});
+                            onProductViewClick(course.id, heroTag);
                           },
                           bestSeller: true,
                           heroTag: heroTag);

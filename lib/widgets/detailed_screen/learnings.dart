@@ -1,8 +1,9 @@
 import '../../utilities/package_export.dart';
+import 'package:udemy_x_ho_growth/models/course_details_model.dart';
 
 class Learnings extends StatelessWidget with utils, text_with_button {
   const Learnings({super.key, required this.learnings});
-  final List<String> learnings;
+  final List<Highlights> learnings;
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -16,43 +17,41 @@ class Learnings extends StatelessWidget with utils, text_with_button {
           fontWeight: 7,
         ),
         sizeH10(),
-        SizedBox(
-          height: 100,
-          width: getScreenWidth(context),
-          child: ListView.builder(
-            physics: NeverScrollableScrollPhysics(),
-            itemCount: learnings.length,
-            itemBuilder: (context, index) {
-              return Column(
-                children: [
-                  Row(
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Icon(
-                        Icons.check,
-                        color: theme.focusColor,
-                        size: 20,
-                      ),
-                      sizeW10(),
-                      Expanded(
-                        child: SizedBox(
-                          width: getScreenWidth(context),
-                          child: text(
-                            text: learnings[index],
-                            fontSize: 14,
-                            textColor: theme.focusColor,
-                            overflow: TextOverflow.visible,
-                            softWrap: true,
-                          ),
+        ListView.builder(
+          padding: const EdgeInsets.all(0),
+          physics: NeverScrollableScrollPhysics(),
+          shrinkWrap: true,
+          itemCount: learnings.length,
+          itemBuilder: (context, index) {
+            return Column(
+              children: [
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Icon(
+                      Icons.check,
+                      color: theme.focusColor,
+                      size: 20,
+                    ),
+                    sizeW10(),
+                    Expanded(
+                      child: SizedBox(
+                        width: getScreenWidth(context),
+                        child: text(
+                          text: learnings[index].highlightText,
+                          fontSize: 14,
+                          textColor: theme.focusColor,
+                          overflow: TextOverflow.visible,
+                          softWrap: true,
                         ),
                       ),
-                    ],
-                  ),
-                ],
-              );
-            },
-          ),
+                    ),
+                  ],
+                ),
+              ],
+            );
+          },
         ),
       ],
     );

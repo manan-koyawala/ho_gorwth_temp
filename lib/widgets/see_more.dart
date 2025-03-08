@@ -4,7 +4,9 @@ import 'package:udemy_x_ho_growth/utilities/package_export.dart';
 class SeeMoreText extends StatelessWidget with text_with_button, utils {
   final IconData icon;
   final String label;
-  const SeeMoreText({super.key, required this.icon, required this.label});
+  final double? iconSize;
+  const SeeMoreText(
+      {super.key, required this.icon, required this.label, this.iconSize});
 
   @override
   Widget build(BuildContext context) {
@@ -14,7 +16,7 @@ class SeeMoreText extends StatelessWidget with text_with_button, utils {
         Icon(
           icon,
           color: theme.focusColor,
-          size: 18,
+          size: iconSize ?? 18,
         ),
         sizeW(5),
         Expanded(
@@ -23,7 +25,7 @@ class SeeMoreText extends StatelessWidget with text_with_button, utils {
             trimMode: TrimMode.Length,
             trimLength: 7,
             style: TextStyle(
-              fontSize: 12,
+              fontSize: 13,
               color: theme.focusColor,
             ),
             colorClickableText: theme.primaryColor,

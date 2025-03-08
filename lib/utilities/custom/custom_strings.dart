@@ -171,6 +171,7 @@ class CustomStrings {
   static String header_curriculum = "Curriculum";
   static String header_course_include = "This course includes";
   static String header_requirement = "Requirements";
+  static String header_skills_covered = "Skills Covered";
   static String header_description = "Description";
   static String header_student_feedback = "Student Feedback";
 

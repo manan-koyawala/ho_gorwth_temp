@@ -20,7 +20,7 @@ mixin text_with_button {
       text,
       softWrap: softWrap ?? true,
       maxLines: maxLines,
-      overflow: overflow,
+      overflow: TextOverflow.ellipsis,
       textAlign: textAlign,
       style: TextStyle(
           fontSize: fontSize,

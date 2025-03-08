@@ -148,6 +148,11 @@ class _FeaturedScreenState extends State<FeaturedScreen>
     }
   }
 
+  onProductViewClick(String course_id, String heroTag) {
+    Navigation.pushNamedArgs(
+        detailedScreen, {"heroTag": heroTag, "courseId": course_id});
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -302,9 +307,8 @@ class _FeaturedScreenState extends State<FeaturedScreen>
                                                 heroTag: heroTag,
                                                 costType: course.costType,
                                                 onTap: () {
-                                                  Navigation.pushNamedArgs(
-                                                      detailedScreen,
-                                                      {"heroTag": heroTag});
+                                                  onProductViewClick(
+                                                      course.id, heroTag);
                                                 },
                                               );
                                             }
@@ -372,9 +376,8 @@ class _FeaturedScreenState extends State<FeaturedScreen>
                                         heroTag: heroTag,
                                         costType: course.costType,
                                         onTap: () {
-                                          Navigation.pushNamedArgs(
-                                              detailedScreen,
-                                              {"heroTag": heroTag});
+                                          onProductViewClick(
+                                              course.id, heroTag);
                                         },
                                       );
                                     }
@@ -441,9 +444,8 @@ class _FeaturedScreenState extends State<FeaturedScreen>
                                         heroTag: heroTag,
                                         costType: course.costType,
                                         onTap: () {
-                                          Navigation.pushNamedArgs(
-                                              detailedScreen,
-                                              {"heroTag": heroTag});
+                                          onProductViewClick(
+                                              course.id, heroTag);
                                         },
                                       );
                                     }
