@@ -68,7 +68,7 @@ MaterialPageRoute<dynamic> contoller(RouteSettings routes) {
     case curriculumScreen:
       final args = routes.arguments as Map?;
       return Navigation.route(CurriculumScreen(
-        sections: args!["sections"],
+        section: args!["sections"],
         length: args["length"],
       ));
     case seeAllCoursesScreen:

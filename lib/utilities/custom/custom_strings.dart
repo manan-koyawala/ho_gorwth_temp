@@ -5,6 +5,9 @@ class CustomStrings {
   static String no_internet = "No Internet Connection";
   static String login_success = "Login Successful";
   static String something_went_wrong = "Something went wrong";
+  static String certificate_of_complete = "Certificate of Completion";
+  static String full_lifetime_access = "Full lifetime access";
+  static String article = "Article";
 
   // * COURSE TYPES
   static String recorded_course_slug = "recorded-course";
@@ -156,6 +159,7 @@ class CustomStrings {
   static String webinars = "Webinars";
 
   // * Detailed Product view
+  static String section = "Section";
   static String preview_this_course = "Preview this course";
   static String sections = "sections";
   static String lectures = "lectures";

@@ -58,14 +58,15 @@ class _ShowSectionsState extends State<ShowSections>
                           children: [
                             Expanded(
                               child: Text(
-                                s.name,
+                                "${CustomStrings.section} ${currentIndex + 1} - ${s.name}",
                                 style: TextStyle(
-                                  fontSize: 18,
+                                  fontSize: 16,
                                   fontWeight: FontWeight.normal,
                                   color: theme.cardColor,
                                 ),
                               ),
                             ),
+                            sizeW10(),
                             Icon(
                               sectionIndex == currentIndex
                                   ? Icons.remove
@@ -81,24 +82,22 @@ class _ShowSectionsState extends State<ShowSections>
                       Column(
                         children: s.lessons.map((lecture) {
                           if (lecture.type.toLowerCase() == "video") {
-                            return _buildLectureVideoItem(
-                                int.parse(lecture.sortNumber),
-                                lecture.name,
-                                lecture.duration.toString(),
-                                (val) {});
+                            return VideoSection(
+                                number: int.parse(lecture.sortNumber),
+                                title: lecture.name,
+                                onTap: (val) {},
+                                duration: lecture.duration.toString());
                           } else if (lecture.type.toLowerCase() == "docs") {
-                            return _buildLectureDocumentItem(
-                              int.parse(lecture.sortNumber),
-                              lecture.name,
-                              lecture.duration.toString(),
-                              (val) {},
-                            );
+                            return ArticleSection(
+                                number: int.parse(lecture.sortNumber),
+                                title: lecture.name,
+                                onTap: (val) {},
+                                duration: lecture.duration.toString());
                           } else if (lecture.type.toLowerCase() == "quiz") {
-                            return _buildLectureQuizItem(
-                              int.parse(lecture.sortNumber),
-                              lecture.name,
-                              (val) {},
-                            );
+                            return QuizSection(
+                                number: int.parse(lecture.sortNumber),
+                                title: lecture.name,
+                                onTap: (val) {});
                           } else {
                             return SizedBox.shrink();
                           }
@@ -114,7 +113,7 @@ class _ShowSectionsState extends State<ShowSections>
                       child: AddToCart(
                         onTap: () {
                           Navigation.pushNamedArgs(curriculumScreen, {
-                            "sections": sections,
+                            "sections": widget.section,
                             "length": "length",
                           });
                         },
@@ -125,97 +124,5 @@ class _ShowSectionsState extends State<ShowSections>
                   : Container()
             ],
           );
-  }
-
-  Widget _buildLectureVideoItem(
-      int number, String title, String duration, Function(int) onTap) {
-    final theme = Theme.of(context);
-
-    return inkWell(
-      onTap: () => onTap(number),
-      child: Padding(
-        padding: const EdgeInsets.only(left: 16),
-        child: ListTile(
-          contentPadding: const EdgeInsets.all(0),
-          leading: Text(
-            "$number",
-            style: TextStyle(
-              color: theme.cardColor,
-              fontSize: 18,
-            ),
-          ),
-          title: Text(
-            title,
-            style: TextStyle(color: theme.cardColor),
-          ),
-          subtitle: Text(
-            "Video - $duration mins",
-            style: TextStyle(color: theme.focusColor),
-          ),
-          trailing: Icon(Icons.play_circle_outline, color: theme.hintColor),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildLectureQuizItem(int number, String title, Function(int) onTap) {
-    final theme = Theme.of(context);
-
-    return inkWell(
-      onTap: () => onTap(number),
-      child: Padding(
-        padding: const EdgeInsets.only(left: 16),
-        child: ListTile(
-          contentPadding: const EdgeInsets.all(0),
-          leading: Text(
-            "$number",
-            style: TextStyle(
-              color: theme.cardColor,
-              fontSize: 18,
-            ),
-          ),
-          title: Text(
-            title,
-            style: TextStyle(color: theme.cardColor),
-          ),
-          subtitle: Text(
-            "Quiz - 5 questions",
-            style: TextStyle(color: theme.focusColor),
-          ),
-          trailing: Icon(Icons.quiz, color: theme.hintColor),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildLectureDocumentItem(
-      int number, String title, String duration, Function(int) onTap) {
-    final theme = Theme.of(context);
-
-    return inkWell(
-      onTap: () => onTap(number),
-      child: Padding(
-        padding: const EdgeInsets.only(left: 16),
-        child: ListTile(
-          contentPadding: const EdgeInsets.all(0),
-          leading: Text(
-            "$number",
-            style: TextStyle(
-              color: theme.cardColor,
-              fontSize: 18,
-            ),
-          ),
-          title: Text(
-            title,
-            style: TextStyle(color: theme.cardColor),
-          ),
-          subtitle: Text(
-            "Article",
-            style: TextStyle(color: theme.focusColor),
-          ),
-          trailing: Icon(Icons.description, color: theme.hintColor),
-        ),
-      ),
-    );
   }
 }

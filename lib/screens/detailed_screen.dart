@@ -53,7 +53,6 @@ class _DetailedProductScreenState extends State<DetailedProductScreen>
     return PopScope(
         canPop: true,
         onPopInvokedWithResult: (didPop, result) async {
-          printDebug(">>> didPOP ${didPop}");
           if (didPop) {
             context.read<ScrollCubit>().resetVisibility();
             flickManager.dispose();
@@ -93,13 +92,34 @@ class _DetailedProductScreenState extends State<DetailedProductScreen>
                       instructors = course.mentor;
                       courseRating = course.averageStarCount;
                       learnings = course.highlights;
+                      bool authorSeemore = course.mentor.length == 1;
+                      int authorSize = course.mentor[0].fullName.length;
+                      bool languageSeemore = course.courseLanguages.length == 1;
+                      int languageSize = course.courseLanguages[0].name.length;
+
+                      int quizCount = course.section
+                          .expand((section) => section.lessons)
+                          .where(
+                              (lesson) => lesson.type.toLowerCase() == 'quiz')
+                          .length;
+
+                      int articleCount = course.section
+                          .expand((section) => section.lessons)
+                          .where(
+                              (lesson) => lesson.type.toLowerCase() == 'docs')
+                          .length;
+
+                      printDebug(">>>ARTICLES $articleCount");
+                      printDebug(">>> QUIZ $quizCount");
 
                       flickManager = FlickManager(
                         videoPlayerController: VideoPlayerController.networkUrl(
                             Uri.parse(course.previewVideo)),
                         autoPlay: false,
                       );
+
                       shareCourse = true;
+
                       String getPrice = course.costType == null ||
                               course.costType.isEmpty ||
                               course.costType.toLowerCase() ==
@@ -173,7 +193,20 @@ class _DetailedProductScreenState extends State<DetailedProductScreen>
                                                                           TextStyle(
                                                                               fontSize: 8),
                                                                       controls:
-                                                                          FlickPortraitControls(),
+                                                                          FlickPortraitControls(
+                                                                        fontSize:
+                                                                            0,
+                                                                        iconSize:
+                                                                            0,
+                                                                        progressBarSettings: FlickProgressBarSettings(
+                                                                            height:
+                                                                                0,
+                                                                            playedColor:
+                                                                                Colors.transparent,
+                                                                            bufferedColor: Colors.transparent,
+                                                                            backgroundColor: Colors.transparent,
+                                                                            handleColor: Colors.transparent),
+                                                                      ),
                                                                     ),
                                                                     flickVideoWithControlsFullscreen:
                                                                         FlickVideoWithControls(
@@ -187,37 +220,6 @@ class _DetailedProductScreenState extends State<DetailedProductScreen>
                                                           ),
                                                         ),
                                                       ),
-                                                      // Container(
-                                                      //   height: 200,
-                                                      //   width: getScreenWidth(context),
-                                                      //   decoration: BoxDecoration(
-                                                      //     color: CustomColors
-                                                      //         .imageBlendColor,
-                                                      //     borderRadius: radius(5),
-                                                      //   ),
-                                                      // ),
-                                                      // Align(
-                                                      //   alignment: Alignment.center,
-                                                      //   child: Icon(
-                                                      //     CupertinoIcons.play_fill,
-                                                      //     color: white,
-                                                      //     size: 100,
-                                                      //   ),
-                                                      // ),
-                                                      // CP(
-                                                      //   v: 16,
-                                                      //   child: Align(
-                                                      //     alignment:
-                                                      //         Alignment.bottomCenter,
-                                                      //     child: text(
-                                                      //       text: CustomStrings
-                                                      //           .preview_this_course,
-                                                      //       fontSize: 16,
-                                                      //       textColor: white,
-                                                      //       fontWeight: 7,
-                                                      //     ),
-                                                      //   ),
-                                                      // )
                                                     ],
                                                   ),
                                                 ),
@@ -262,6 +264,8 @@ class _DetailedProductScreenState extends State<DetailedProductScreen>
                                                 ),
                                                 Expanded(
                                                   child: SeeMoreText(
+                                                      oneItem: authorSeemore,
+                                                      trimLength: authorSize,
                                                       icon: Icons.language,
                                                       iconSize: 0,
                                                       label: authors),
@@ -269,30 +273,11 @@ class _DetailedProductScreenState extends State<DetailedProductScreen>
                                               ],
                                             ),
                                             sizeH10(),
-                                            // Row(
-                                            //   children: [
-                                            //     Icon(
-                                            //       Icons.info,
-                                            //       color: theme.focusColor,
-                                            //       size: 18,
-                                            //     ),
-                                            //     sizeW(5),
-                                            //     text(
-                                            //         text:
-                                            //             "${CustomStrings.last_updated} 10/2014",
-                                            //         fontSize: 12,
-                                            //         textColor: theme.focusColor)
-                                            //   ],
-                                            // ),
-                                            // sizeH10(),
                                             SeeMoreText(
+                                                oneItem: languageSeemore,
+                                                trimLength: languageSize,
                                                 icon: Icons.language,
                                                 label: getLanguages),
-                                            // * Subtitles
-                                            // sizeH10(),
-                                            // SeeMoreText(
-                                            //     icon: Icons.subtitles_sharp,
-                                            //     label: "English, Hindi, Gujarati"),
                                             sizeH25(),
                                             text(
                                               text: getPrice,
@@ -330,7 +315,12 @@ class _DetailedProductScreenState extends State<DetailedProductScreen>
                                             ShowSections(
                                                 section: course.section),
                                             sizeH(15),
-                                            CourseIncludes(),
+                                            CourseIncludes(
+                                              articles: articleCount,
+                                              hasCertificate:
+                                                  course.hasCertificate,
+                                              quizs: quizCount,
+                                            ),
                                             sizeH25(),
                                             Requirements(
                                               requirements: course.requirements,
