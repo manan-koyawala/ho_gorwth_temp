@@ -220,20 +220,16 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:graphql_flutter/graphql_flutter.dart';
-import 'package:udemy_x_ho_growth/screens/forgotpassword/bloc/auth_repository.dart';
-
-import 'package:udemy_x_ho_growth/screens/forgotpassword/bloc/forgot_password_bloc.dart';
-import 'package:udemy_x_ho_growth/screens/verification/bloc/verification_bloc.dart';
-import 'package:udemy_x_ho_growth/utilities/custom/custom_images.dart';
+import 'package:udemy_x_ho_growth/controllers/bloc/forgotpassword/forgot_password_bloc.dart';
+import 'package:udemy_x_ho_growth/controllers/bloc/forgotpassword/forgot_password_event.dart';
+import 'package:udemy_x_ho_growth/controllers/bloc/forgotpassword/forgot_password_state.dart';
 import 'package:udemy_x_ho_growth/screens/verification_screen.dart';
+import 'package:udemy_x_ho_growth/utilities/custom/common_loader.dart';
+import 'package:udemy_x_ho_growth/utilities/custom/custom_images.dart';
+import 'package:udemy_x_ho_growth/utilities/custom/common_logic.dart';
+import 'package:udemy_x_ho_growth/utilities/package_export.dart';
 
-class ForgotPasswordScreen extends StatefulWidget {
-  @override
-  _ForgotPasswordScreenState createState() => _ForgotPasswordScreenState();
-}
-
-class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
+class ForgotPasswordScreen extends StatelessWidget {
   final TextEditingController emailController = TextEditingController();
 
   @override
@@ -243,62 +239,70 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
     final isDarkMode = theme.brightness == Brightness.dark;
     final borderColor = isDarkMode ? Colors.white : Colors.black;
 
-    return SafeArea(
-      child: Scaffold(
-        appBar: AppBar(
-          title: Text("Forgot Password"),
-          backgroundColor: theme.canvasColor,
-        ),
-        backgroundColor: theme.canvasColor,
-        body: SingleChildScrollView(
-          padding: EdgeInsets.all(20),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Center(
-                child: Image.asset(
-                  CustomImages.forgetpassword_asset,
-                  height: 150,
-                  errorBuilder: (context, error, stackTrace) {
-                    return Text("Image not found",
-                        style: TextStyle(color: Colors.red));
-                  },
-                ),
-              ),
-              SizedBox(height: 20),
-              Text(
-                "Enter the email address associated with your account",
-                style: TextStyle(fontSize: 16, color: textColor),
-                textAlign: TextAlign.center,
-              ),
-              SizedBox(height: 20),
-              buildTextField("Email ID", "Enter Email ID", emailController,
-                  textColor, borderColor),
-              SizedBox(height: 20),
-              BlocConsumer<ForgotPasswordBloc, ForgotPasswordState>(
-                listener: (context, state) {
-                  if (state is ForgotPasswordSuccess) {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(content: Text(state.message)),
-                    );
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => BlocProvider.value(
-                          value: context.read<
-                              VerificationBloc>(), // Ensuring Bloc is passed
-                          child: VerificationScreen(),
-                        ),
-                      ),
-                    );
-                  } else if (state is ForgotPasswordFailure) {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(content: Text(state.error)),
-                    );
-                  }
-                },
-                builder: (context, state) {
-                  return Row(
+    return BlocConsumer<ForgetPasswordBloc, ForgetPasswordState>(
+      listener: (context, state) {
+        if (state is ForgetPasswordLoadingState) {
+          CommonLoader.showLoader();
+          printDebug(">>> LOADING...");
+        } else if (state is ForgetPasswordErrorState) {
+          CommonLoader.dismissLoader();
+          toast(state.errorMessage);
+        } else if (state is ForgetPasswordSuccessState) {
+          CommonLoader.dismissLoader();
+
+          // Check if accessToken is null before setting it
+          if (state.forgetPasswordModel.resetPasswordToken != null) {
+            CommonSharedPreferences.setUserToken(
+                state.forgetPasswordModel.resetPasswordToken!);
+            printDebug(">>> TOKEN ${CommonSharedPreferences.getUserToken()}");
+            Repository.updateData();
+
+            CommonLoader.dismissLoader();
+
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => VerificationScreen()),
+            );
+          } else {
+            toast("Failed to retrieve access token.");
+            printDebug(">>> FORGET PASSWORD ERROR: Access token is null.");
+          }
+        }
+      },
+      builder: (context, state) {
+        return SafeArea(
+          child: Scaffold(
+            appBar: AppBar(
+              title: Text("Forgot Password"),
+              backgroundColor: theme.canvasColor,
+            ),
+            backgroundColor: theme.canvasColor,
+            body: SingleChildScrollView(
+              padding: EdgeInsets.all(20),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Center(
+                    child: Image.asset(
+                      CustomImages.forgetpassword_asset,
+                      height: 150,
+                      errorBuilder: (context, error, stackTrace) {
+                        return Text("Image not found",
+                            style: TextStyle(color: Colors.red));
+                      },
+                    ),
+                  ),
+                  SizedBox(height: 20),
+                  Text(
+                    "Enter the email address associated with your HoGrowth account",
+                    style: TextStyle(fontSize: 16, color: textColor),
+                    textAlign: TextAlign.center,
+                  ),
+                  SizedBox(height: 20),
+                  buildTextField("Email ID", "Enter Email ID", emailController,
+                      textColor, borderColor),
+                  SizedBox(height: 20),
+                  Row(
                     children: [
                       Expanded(
                         child: OutlinedButton(
@@ -316,35 +320,33 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                       SizedBox(width: 10),
                       Expanded(
                         child: ElevatedButton(
-                          onPressed: state is ForgotPasswordLoading
-                              ? null
-                              : () {
-                                  final email = emailController.text.trim();
-                                  if (email.isNotEmpty) {
-                                    context
-                                        .read<ForgotPasswordBloc>()
-                                        .add(ForgotPasswordRequested(email));
-                                  }
-                                },
+                          onPressed: () {
+                            final email = emailController.text.trim();
+                            if (email.isNotEmpty) {
+                              context
+                                  .read<ForgetPasswordBloc>()
+                                  .add(ForgetPasswordSubmitEvent(email: email));
+                            } else {
+                              toast("Please enter a valid email address.");
+                            }
+                          },
                           style: ElevatedButton.styleFrom(
                             backgroundColor: Color(0xFFFFCD00),
                             foregroundColor: Colors.black,
                             shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.zero),
                           ),
-                          child: state is ForgotPasswordLoading
-                              ? CircularProgressIndicator(color: Colors.black)
-                              : Text("Continue"),
+                          child: Text("Continue"),
                         ),
                       ),
                     ],
-                  );
-                },
+                  ),
+                ],
               ),
-            ],
+            ),
           ),
-        ),
-      ),
+        );
+      },
     );
   }
 
@@ -357,7 +359,6 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
         SizedBox(height: 5),
         TextField(
           controller: controller,
-          keyboardType: TextInputType.emailAddress,
           decoration: InputDecoration(
             hintText: hint,
             hintStyle: TextStyle(color: textColor?.withOpacity(0.6)),

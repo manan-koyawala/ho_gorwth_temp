@@ -23,8 +23,7 @@ class Repository {
             cacheReread: CacheRereadPolicy.ignoreAll,
             fetch: FetchPolicy.noCache),
       ));
-
-  static updateData({bool useTempToken = false}) {
+  static updateData({bool useTempToken = true}) {
     if (useTempToken) {
       authLink = AuthLink(
           getToken: () async =>
