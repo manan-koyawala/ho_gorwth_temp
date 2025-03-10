@@ -21,6 +21,7 @@ const String myLearningScreen = "my_learning_screen";
 const String wishlistScreen = "mylist_screen";
 const String accountScreen = "account_screen";
 const String detailedScreen = "detailed_screen";
+
 const String curriculumScreen = "curriculum_screen";
 const String seeAllCoursesScreen = "see_all_courses_screen";
 const String myLearningDetailedScreen = "my_learning_detailed_screen";
@@ -61,11 +62,13 @@ MaterialPageRoute<dynamic> contoller(RouteSettings routes) {
       final args = routes.arguments as Map?;
       return Navigation.route(DetailedProductScreen(
         heroTag: args!["heroTag"],
+        courseId: args["courseId"],
       ));
+
     case curriculumScreen:
       final args = routes.arguments as Map?;
       return Navigation.route(CurriculumScreen(
-        sections: args!["sections"],
+        section: args!["sections"],
         length: args["length"],
       ));
     case seeAllCoursesScreen:

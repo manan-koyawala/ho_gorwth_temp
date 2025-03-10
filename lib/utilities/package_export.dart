@@ -88,3 +88,7 @@ export 'package:udemy_x_ho_growth/models/user_profile_model.dart';
 export 'package:udemy_x_ho_growth/models/dashboard_course_model.dart';
 export 'package:udemy_x_ho_growth/widgets/product/product_shimmer_view.dart';
 export 'package:udemy_x_ho_growth/widgets/cached_image_viewer.dart';
+export 'package:udemy_x_ho_growth/utilities/custom/common_logic.dart';
+export 'package:udemy_x_ho_growth/widgets/section/quiz_section.dart';
+export 'package:udemy_x_ho_growth/widgets/section/video_section.dart';
+export 'package:udemy_x_ho_growth/widgets/section/article_section.dart';

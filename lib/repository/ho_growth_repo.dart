@@ -24,7 +24,6 @@ class Repository {
             cacheReread: CacheRereadPolicy.ignoreAll,
             fetch: FetchPolicy.noCache),
       ));
-
   static updateData({bool useTempToken = false}) {
     if (useTempToken) {
       authLink = AuthLink(

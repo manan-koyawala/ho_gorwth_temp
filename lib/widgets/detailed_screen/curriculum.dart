@@ -1,9 +1,16 @@
-import 'course_content.dart';
 import 'package:flutter/cupertino.dart';
 import '../../utilities/package_export.dart';
 
 class CourseIncludes extends StatelessWidget with text_with_button, utils {
-  const CourseIncludes({super.key});
+  const CourseIncludes(
+      {super.key,
+      required this.hasCertificate,
+      required this.articles,
+      required this.quizs});
+
+  final bool hasCertificate;
+  final int articles;
+  final int quizs;
 
   @override
   Widget build(BuildContext context) {
@@ -21,17 +28,20 @@ class CourseIncludes extends StatelessWidget with text_with_button, utils {
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            if (quizs > 0)
+              CourseContent(
+                  icon: Icons.quiz, label: "$quizs ${CustomStrings.quiz}"),
+            if (articles > 0)
+              CourseContent(
+                  icon: Icons.description,
+                  label: "$articles ${CustomStrings.article}"),
             CourseContent(
-                icon: CupertinoIcons.play_rectangle,
-                label: "3 total hours on-demand video"),
-            CourseContent(icon: CupertinoIcons.doc, label: "Support Files"),
-            CourseContent(icon: Icons.article, label: "9 Articles"),
-            CourseContent(
-                icon: CupertinoIcons.infinite, label: "Full lifetime access"),
-            CourseContent(
-                icon: Icons.tv, label: "Access on mobile, desktop, and TV"),
-            CourseContent(
-                icon: Icons.present_to_all, label: "Certificate of Completion"),
+                icon: CupertinoIcons.infinite,
+                label: CustomStrings.full_lifetime_access),
+            if (hasCertificate)
+              CourseContent(
+                  icon: Icons.present_to_all,
+                  label: CustomStrings.certificate_of_complete),
           ],
         ),
       ],

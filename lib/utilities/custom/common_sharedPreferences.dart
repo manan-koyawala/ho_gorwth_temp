@@ -137,4 +137,6 @@ class CommonSharedPreferences {
     prefs.clear();
     CommonSharedPreferences.setIntro(true);
   }
+
+  static setTemToken(String temToken) {}
 }

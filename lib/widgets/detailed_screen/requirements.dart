@@ -1,8 +1,10 @@
-import 'course_content.dart';
 import '../../utilities/package_export.dart';
+import 'package:flutter_html/flutter_html.dart';
 
 class Requirements extends StatelessWidget with text_with_button, utils {
-  const Requirements({super.key});
+  const Requirements({super.key, required this.requirements});
+
+  final String requirements;
 
   @override
   Widget build(BuildContext context) {
@@ -13,18 +15,11 @@ class Requirements extends StatelessWidget with text_with_button, utils {
         text(
           text: CustomStrings.header_requirement,
           fontSize: 20,
-          fontWeight: 5,
+          fontWeight: 7,
           textColor: theme.cardColor,
         ),
         sizeH10(),
-        CourseContent(
-            icon: Icons.circle,
-            iconSize: 10,
-            label: "Some language skills in language other than English"),
-        CourseContent(
-            icon: Icons.circle,
-            iconSize: 10,
-            label: "Some language skills in language other than English"),
+        Html(data: requirements)
       ],
     );
   }

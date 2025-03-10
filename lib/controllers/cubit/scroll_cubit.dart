@@ -11,6 +11,10 @@ class ScrollCubit extends Cubit<ScrollVisibilityState> {
       emit(ScrollVisibilityState(false)); // FAB hidden
     }
   }
+
+  void resetVisibility() {
+    emit(ScrollVisibilityState(false));
+  }
 }
 
 // State for scroll visibility
