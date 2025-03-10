@@ -1,8 +1,12 @@
 import 'package:udemy_x_ho_growth/utilities/package_export.dart';
 import 'package:udemy_x_ho_growth/controllers/cubit/theme_cubit.dart';
+import 'package:udemy_x_ho_growth/controllers/bloc/user_sign_up/user_signup_bloc.dart';
 import 'package:udemy_x_ho_growth/controllers/bloc/user_profile/user_profile_bloc.dart';
 import 'package:udemy_x_ho_growth/controllers/bloc/course_detail/course_details_bloc.dart';
+import 'package:udemy_x_ho_growth/controllers/bloc/forgotpassword/forgot_password_bloc.dart';
+import 'package:udemy_x_ho_growth/controllers/bloc/verify%20password/verify_password_bloc.dart';
 import 'package:udemy_x_ho_growth/controllers/bloc/dashboard_courses/dashboard_course_bloc.dart';
+import 'package:udemy_x_ho_growth/controllers/bloc/otp_verification.dart/otp_verification_bloc.dart';
 
 getProviders() {
   return [
@@ -19,5 +23,10 @@ getProviders() {
     BlocProvider(create: (_) => UserProfileBloc()),
     BlocProvider(create: (_) => DashboardCourseBloc()),
     BlocProvider(create: (_) => CourseDetailsBloc()),
+    BlocProvider(create: (_) => UserSignupBloc()),
+    BlocProvider(create: (_) => OtpVerificationBloc()),
+    BlocProvider(create: (_) => OtpVerificationBloc()),
+    BlocProvider(create: (_) => ForgetPasswordBloc()),
+    BlocProvider(create: (_) => VerifyPasswordBloc()),
   ];
 }
