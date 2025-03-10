@@ -675,7 +675,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
               state.userSignupModel.signupUser!.access_token);
           printDebug(">>> TOKEN ${CommonSharedPreferences.getUserTempToken()}");
 
-          Repository.updateData();
+          Repository.updateData(useTempToken: true);
 
           CommonLoader.dismissLoader();
           Navigator.pushReplacement(

@@ -255,7 +255,7 @@ class ForgotPasswordScreen extends StatelessWidget {
             CommonSharedPreferences.setUserToken(
                 state.forgetPasswordModel.resetPasswordToken!);
             printDebug(">>> TOKEN ${CommonSharedPreferences.getUserToken()}");
-            Repository.updateData();
+            Repository.updateData(useTempToken: true);
 
             CommonLoader.dismissLoader();
 
