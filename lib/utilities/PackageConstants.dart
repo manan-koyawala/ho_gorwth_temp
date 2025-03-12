@@ -278,10 +278,10 @@ class Navigation {
   }
 }
 
-toast(String msg, {ToastGravity? gravity}) {
+toast(String msg, {ToastGravity? gravity, Toast? toastLength}) {
   Fluttertoast.showToast(
     msg: msg,
-    toastLength: Toast.LENGTH_SHORT,
+    toastLength: toastLength ?? Toast.LENGTH_SHORT,
     gravity: gravity ?? ToastGravity.BOTTOM,
     timeInSecForIosWeb: 1,
     backgroundColor: Colors.black54,

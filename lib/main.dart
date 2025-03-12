@@ -98,7 +98,8 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: getProviders(),
-      child: BlocBuilder<ThemeCubit, AppTheme>(
+      child: BlocConsumer<ThemeCubit, AppTheme>(
+        listener: (context, state) {},
         builder: (context, state) {
           return GestureDetector(
             onTap: () {

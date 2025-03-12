@@ -235,6 +235,7 @@ class _DetailedProductScreenState extends State<DetailedProductScreen>
                                             sizeH10(),
                                             text(
                                                 text: course.shortDescription,
+                                                maxLines: 2,
                                                 fontSize: 18,
                                                 textColor: theme.focusColor),
                                             sizeH10(),

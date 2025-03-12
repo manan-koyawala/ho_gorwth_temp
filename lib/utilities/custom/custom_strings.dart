@@ -1,6 +1,10 @@
 class CustomStrings {
+  static String certificate_download_path =
+      "/storage/emulated/0/HoGrowth Certificate/";
   static String see_more = "See more";
   static String see_less = "See less";
+  static String certificate_downloaded = "Certificated downloaded";
+  static String err_certificate_download = "Failed to download certificate";
   static String rupee_symbol = "₹";
   static String no_internet = "No Internet Connection";
   static String login_success = "Login Successful";
@@ -8,6 +12,9 @@ class CustomStrings {
   static String certificate_of_complete = "Certificate of Completion";
   static String full_lifetime_access = "Full lifetime access";
   static String article = "Article";
+  static String no_course_here = "No course here";
+  static String no_course_here_sublabel =
+      "We Will notify you once you have been \nadded to a Course";
 
   // * COURSE TYPES
   static String recorded_course_slug = "recorded-course";
@@ -139,10 +146,17 @@ class CustomStrings {
   static String all = "All";
   static String live = "Live";
   static String recorded = "Recorded";
+  static String ongoing = "Ongoing";
+  static String completed = "Completed";
   static String start_course = "Start Course";
   static String get_started = "Get started";
   static String lecturesL = "Lectures";
   static String more = "More";
+  static String mycourse_state_in_progress = "IN_PROGRESS";
+  static String mycourse_state_completed = "COMPLETED";
+  static String mycourse_state_enrolled = "ENROLLED";
+  static String download_certificate = "Download Certificate";
+  static String course_completed = "Course completed";
 
   // * Featured
   static String bannerTitle = "Int'l Day of Education Sale ends today!";
