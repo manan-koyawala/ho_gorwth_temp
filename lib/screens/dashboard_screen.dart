@@ -1,12 +1,22 @@
 import 'package:udemy_x_ho_growth/utilities/package_export.dart';
 
-class DashboardScreen extends StatelessWidget with text_with_button, utils {
+class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key});
+
+  @override
+  State<DashboardScreen> createState() => _DashboardScreenState();
+}
+
+class _DashboardScreenState extends State<DashboardScreen> {
+  @override
+  void initState() {
+    context.read<DashboardCubit>().resetIndicator(0);
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    context.read<DashboardCubit>().resetIndicator(0);
     return SafeArea(
       child: Scaffold(
         backgroundColor: theme.canvasColor,

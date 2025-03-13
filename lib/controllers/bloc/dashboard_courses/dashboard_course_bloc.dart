@@ -1,6 +1,5 @@
 import 'package:graphql_flutter/graphql_flutter.dart';
 import 'package:udemy_x_ho_growth/utilities/package_export.dart';
-import 'package:udemy_x_ho_growth/utilities/custom/common_logic.dart';
 import 'package:udemy_x_ho_growth/graphql_queries/dashboard_course_query.dart';
 import 'package:udemy_x_ho_growth/controllers/bloc/dashboard_courses/dashboard_course_event.dart';
 import 'package:udemy_x_ho_growth/controllers/bloc/dashboard_courses/dashboard_course_state.dart';

@@ -8,12 +8,24 @@ class MyLearningProductView extends StatelessWidget
       required this.sub_label,
       required this.onTap,
       required this.heroTag,
-      required this.image_url});
+      required this.image_url,
+      required this.onCertificateClick,
+      required this.showCertificateButton,
+      required this.showProgress,
+      required this.progress,
+      required this.showEntrolled,
+      required this.allowCertificateDownload});
   final String label;
   final String image_url;
   final String sub_label;
   final VoidCallback onTap;
+  final VoidCallback onCertificateClick;
   final String heroTag;
+  final bool showCertificateButton;
+  final bool showProgress;
+  final bool showEntrolled;
+  final double progress;
+  final bool allowCertificateDownload;
 
   @override
   Widget build(BuildContext context) {
@@ -35,10 +47,7 @@ class MyLearningProductView extends StatelessWidget
                   child: SizedBox(
                     height: 70,
                     width: 70,
-                    child: Image.asset(
-                      image_url,
-                      fit: BoxFit.cover,
-                    ),
+                    child: CachedImageViewer(image_url: image_url),
                   ),
                 ),
               ),
@@ -64,54 +73,61 @@ class MyLearningProductView extends StatelessWidget
                         textColor: theme.focusColor,
                         overflow: TextOverflow.ellipsis,
                       ),
-                      heroTag == 'mycourses1'
-                          ? Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                sizeH10(),
-                                LinearProgressIndicator(
-                                  backgroundColor:
-                                      theme.brightness == Brightness.dark
-                                          ? Colors.white24
-                                          : Colors.grey.shade200,
-                                  value: 0.5,
-                                  minHeight: 4,
-                                  borderRadius: radius(10),
-                                  valueColor:
-                                      AlwaysStoppedAnimation(theme.hintColor),
-                                ),
-                                sizeH10(),
-                                text(
-                                  text: "50% complete",
-                                  fontSize: 14,
-                                  textColor: theme.focusColor,
-                                ),
-                              ],
-                            )
-                          : heroTag == 'mycourses2'
-                              ? Column(
-                                  children: [
-                                    sizeH(10),
-                                    ThemeButton(
-                                      h: 40,
-                                      w: 140,
-                                      onTap: onTap,
-                                      label: "Download Certificate",
-                                      fontSize: 12,
-                                      borderRadius: 5,
-                                    )
-                                  ],
-                                )
-                              : Column(
-                                  children: [
-                                    sizeH10(),
-                                    text(
-                                        text: CustomStrings.start_course,
-                                        fontSize: 16,
-                                        fontWeight: 7,
-                                        textColor: theme.hintColor),
-                                  ],
-                                ),
+                      if (showEntrolled)
+                        Column(
+                          children: [
+                            sizeH10(),
+                            text(
+                                text: CustomStrings.start_course,
+                                fontSize: 16,
+                                fontWeight: 7,
+                                textColor: theme.hintColor),
+                          ],
+                        ),
+                      if (showProgress)
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            sizeH10(),
+                            LinearProgressIndicator(
+                              backgroundColor:
+                                  theme.brightness == Brightness.dark
+                                      ? Colors.white24
+                                      : Colors.grey.shade200,
+                              value: progress / 100.toInt(),
+                              minHeight: 4,
+                              borderRadius: radius(10),
+                              valueColor:
+                                  AlwaysStoppedAnimation(theme.hintColor),
+                            ),
+                            sizeH10(),
+                            text(
+                              text: "${progress.toInt()}% complete",
+                              fontSize: 14,
+                              textColor: theme.focusColor,
+                            ),
+                          ],
+                        ),
+                      if (showCertificateButton)
+                        Column(
+                          children: [
+                            sizeH(10),
+                            allowCertificateDownload
+                                ? ThemeButton(
+                                    h: 40,
+                                    w: 140,
+                                    onTap: onCertificateClick,
+                                    label: CustomStrings.download_certificate,
+                                    fontSize: 12,
+                                    borderRadius: 5,
+                                  )
+                                : text(
+                                    text: CustomStrings.course_completed,
+                                    fontSize: 16,
+                                    fontWeight: 7,
+                                    textColor: theme.hintColor),
+                          ],
+                        )
                     ]),
               )
             ],

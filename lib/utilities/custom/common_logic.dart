@@ -12,4 +12,6 @@ class CommonLogic {
     CommonSharedPreferences.setUserToken("");
     CommonSharedPreferences.clearAllPref();
   }
+
+  static void print_(String s) {}
 }
