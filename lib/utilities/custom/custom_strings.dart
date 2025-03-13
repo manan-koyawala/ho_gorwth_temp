@@ -222,4 +222,6 @@ class CustomStrings {
   static String pageTitle3 = "Got at Your Own Pace";
   static String pageBody3 =
       "Lifetime access to purchased courses, \n anytime, anywhere";
+
+  static var errorMsg;
 }

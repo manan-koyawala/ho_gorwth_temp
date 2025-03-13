@@ -1,6 +1,12 @@
 import 'package:intl/intl.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
+import 'package:udemy_x_ho_growth/controllers/bloc/Ho-Growth-Profile/ho_growth_profile_bloc.dart';
+import 'package:udemy_x_ho_growth/controllers/bloc/Ho-Growth-Profile/ho_growth_profile_event.dart';
+import 'package:udemy_x_ho_growth/controllers/bloc/social-Login/socail_login_state.dart';
+import 'package:udemy_x_ho_growth/controllers/bloc/social-Login/social_login_bloc.dart';
+import 'package:udemy_x_ho_growth/controllers/bloc/social-Login/social_login_event.dart';
+import 'package:udemy_x_ho_growth/models/GoogleSignInModel.dart';
 import 'package:udemy_x_ho_growth/utilities/package_export.dart';
 import 'package:udemy_x_ho_growth/utilities/custom/common_logic.dart';
 import 'package:udemy_x_ho_growth/utilities/custom/common_loader.dart';
@@ -45,6 +51,15 @@ class _SignInScreenState extends State<SignInScreen> {
       );
 
       await _auth.signInWithCredential(credential);
+
+      //Dispatch Bloc Event instead of direct navigation
+      context.read<SocialLoginBloc>().add(
+            SendGoogleApiData(
+              emailId: googleUser.email,
+              name: googleUser.displayName?.trim() ?? "Unknown User",
+              signInType: "GOOGLE",
+            ),
+          );
 
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -172,6 +187,42 @@ class _SignInScreenState extends State<SignInScreen> {
             }
           },
           builder: (context, state) {
+            return const SizedBox.shrink();
+          },
+        ),
+        //social-login
+        BlocConsumer<SocialLoginBloc, SocialLoginState>(
+          listener: (context, state) {
+            debugPrint("Bloc State Changed: $state");
+
+            if (state is SocialLoginLoading) {
+              debugPrint(">>>Social Login is in progress...");
+            } else if (state is SocialLoginError) {
+              debugPrint(">>>Social Login Failed: ${state.errorMessage}");
+
+              toast(state.errorMessage);
+            } else if (state is SocialLoginSuccess) {
+              debugPrint(">>>Social Login Successful!");
+
+              CommonSharedPreferences.setUserToken(
+                  state.googleSignInModel.googleUser!.accessToken);
+              debugPrint(">>> TOKEN ${CommonSharedPreferences.getUserToken()}");
+
+              Repository.updateData();
+
+              // context
+              //     .read<HoGrowthProfileBloc>()
+              //     .add(HoGrowthProfileLoadEvent());
+
+              // Navigate to Dashboard on success
+              Navigator.pushReplacement(
+                context,
+                MaterialPageRoute(builder: (context) => DashboardScreen()),
+              );
+            }
+          },
+          builder: (context, state) {
+            debugPrint("Current Bloc State: $state");
             return const SizedBox.shrink();
           },
         ),
