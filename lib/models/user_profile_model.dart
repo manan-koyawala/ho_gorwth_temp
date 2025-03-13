@@ -62,6 +62,8 @@ class GetMe {
             : [],
       );
 
+  get token => null;
+
   Map<String, dynamic> toJson() => {
         "id": id,
         "username": username,

@@ -1,3 +1,4 @@
+import 'package:udemy_x_ho_growth/controllers/bloc/social-Login/social_login_bloc.dart';
 import 'package:udemy_x_ho_growth/utilities/package_export.dart';
 import 'package:udemy_x_ho_growth/controllers/cubit/theme_cubit.dart';
 import 'package:udemy_x_ho_growth/controllers/bloc/user_sign_up/user_signup_bloc.dart';
@@ -28,5 +29,6 @@ getProviders() {
     BlocProvider(create: (_) => OtpVerificationBloc()),
     BlocProvider(create: (_) => ForgetPasswordBloc()),
     BlocProvider(create: (_) => VerifyPasswordBloc()),
+    BlocProvider(create: (_) => SocialLoginBloc()),
   ];
 }

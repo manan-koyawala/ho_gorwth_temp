@@ -139,4 +139,12 @@ class CommonSharedPreferences {
   }
 
   static setTemToken(String temToken) {}
+
+  static void setAccessToken(String accessToken) {}
+
+  static getToken() {}
+
+  static void clearUserData() {}
+
+  static getAuthToken() {}
 }

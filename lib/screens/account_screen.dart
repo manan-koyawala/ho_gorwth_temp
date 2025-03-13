@@ -235,9 +235,15 @@ import 'package:udemy_x_ho_growth/controllers/cubit/theme_cubit.dart';
 //   }
 // }
 
-class AccountScreen extends StatelessWidget with text_with_button, utils {
+class AccountScreen extends StatefulWidget with text_with_button, utils {
   const AccountScreen({super.key});
 
+  @override
+  State<AccountScreen> createState() => _AccountScreenState();
+}
+
+class _AccountScreenState extends State<AccountScreen>
+    with text_with_button, utils {
   /// Function to sign out the user from Firebase Auth
   Future<void> _signOut(BuildContext context) async {
     try {
@@ -276,6 +282,12 @@ class AccountScreen extends StatelessWidget with text_with_button, utils {
         ),
       );
     }
+  }
+
+  @override
+  void initState() {
+    printDebug(">>> ${CommonSharedPreferences.getUserGender()}");
+    super.initState();
   }
 
   @override
