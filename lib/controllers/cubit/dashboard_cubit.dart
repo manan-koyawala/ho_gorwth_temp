@@ -4,5 +4,5 @@ class DashboardCubit extends Cubit<int> {
   DashboardCubit() : super(0);
 
   void changeIndicator(int val) => emit(val);
-  void resetIndicator(int val) => emit(0);
+  void resetIndicator() => emit(0);
 }

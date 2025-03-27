@@ -1,13 +1,17 @@
-import 'package:udemy_x_ho_growth/controllers/bloc/social-Login/social_login_bloc.dart';
 import 'package:udemy_x_ho_growth/utilities/package_export.dart';
 import 'package:udemy_x_ho_growth/controllers/cubit/theme_cubit.dart';
 import 'package:udemy_x_ho_growth/controllers/bloc/my_course/my_course_bloc.dart';
 import 'package:udemy_x_ho_growth/controllers/bloc/user_sign_up/user_signup_bloc.dart';
+import 'package:udemy_x_ho_growth/controllers/bloc/verify_order/verify_order_bloc.dart';
+import 'package:udemy_x_ho_growth/controllers/bloc/get_order_id/get_order_id_bloc.dart';
+import 'package:udemy_x_ho_growth/controllers/bloc/social-Login/social_login_bloc.dart';
 import 'package:udemy_x_ho_growth/controllers/bloc/user_profile/user_profile_bloc.dart';
+import 'package:udemy_x_ho_growth/controllers/bloc/get_countries/get_countries_bloc.dart';
 import 'package:udemy_x_ho_growth/controllers/bloc/course_detail/course_details_bloc.dart';
 import 'package:udemy_x_ho_growth/controllers/bloc/forgotpassword/forgot_password_bloc.dart';
 import 'package:udemy_x_ho_growth/controllers/bloc/verify%20password/verify_password_bloc.dart';
 import 'package:udemy_x_ho_growth/controllers/bloc/dashboard_courses/dashboard_course_bloc.dart';
+import 'package:udemy_x_ho_growth/controllers/bloc/enroll_free_course/enroll_free_course_bloc.dart';
 import 'package:udemy_x_ho_growth/controllers/bloc/otp_verification.dart/otp_verification_bloc.dart';
 import 'package:udemy_x_ho_growth/controllers/bloc/download_certificate/download_certificate_bloc.dart';
 
@@ -29,6 +33,10 @@ getProviders() {
     BlocProvider(create: (_) => CourseDetailsBloc()),
     BlocProvider(create: (_) => MyCourseBloc()),
     BlocProvider(create: (_) => DownloadCertificateBloc()),
+    BlocProvider(create: (_) => GetCountriesBloc()),
+    BlocProvider(create: (_) => GetOrderIdBloc()),
+    BlocProvider(create: (_) => EnrollFreeCourseBloc()),
+    BlocProvider(create: (_) => VerifyOrderBloc()),
     // * Harshila
     BlocProvider(create: (_) => UserSignupBloc()),
     BlocProvider(create: (_) => OtpVerificationBloc()),

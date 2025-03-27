@@ -10,13 +10,25 @@ class DashboardScreen extends StatefulWidget {
 class _DashboardScreenState extends State<DashboardScreen> {
   @override
   void initState() {
-    context.read<DashboardCubit>().resetIndicator(0);
+    setUpDashboard();
     super.initState();
+  }
+
+  // It will only show the My Learnings screen whenever the condition to show the My Learnings screen is true
+  setUpDashboard() {
+    bool mbool = CommonSharedPreferences.getShowMyLearning();
+    printDebug(">>> BOOL $mbool");
+    if (mbool) {
+      context.read<DashboardCubit>().changeIndicator(2);
+    } else {
+      context.read<DashboardCubit>().changeIndicator(0);
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+
     return SafeArea(
       child: Scaffold(
         backgroundColor: theme.canvasColor,

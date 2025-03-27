@@ -9,6 +9,8 @@ class Instructor extends StatelessWidget with text_with_button, utils {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    printDebug(">>> INSTRUCTOR LENGTH ${instructors.length}");
+    // printDebug(">>> INSTRUCTOR LENGTH ${instructors.}");
     return ListView(
       padding: const EdgeInsets.all(0),
       physics: NeverScrollableScrollPhysics(),
@@ -49,7 +51,9 @@ class Instructor extends StatelessWidget with text_with_button, utils {
                     child: ClipRRect(
                       borderRadius: radius(80),
                       child: CachedImageViewer(
-                          image_url: instructor.userProfile[0].image_url),
+                          image_url: instructor.userProfile.isEmpty
+                              ? ""
+                              : instructor.userProfile[0].image_url),
                     ),
                   ),
                   sizeW(15),
@@ -84,7 +88,9 @@ class Instructor extends StatelessWidget with text_with_button, utils {
               ),
               sizeH(15),
               text(
-                  text: instructor.userProfile[0].description,
+                  text: instructor.userProfile.isEmpty
+                      ? ""
+                      : instructor.userProfile[0].description,
                   fontSize: 14,
                   textColor: theme.cardColor),
             ],

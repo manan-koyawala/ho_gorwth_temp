@@ -55,6 +55,7 @@ class _MyLearningsScreenState extends State<MyLearningsScreen>
     allMyCourses.clear();
     ongoingMyCourses.clear();
     completedMyCourses.clear();
+    CommonSharedPreferences.setShowMyLearning(false);
     super.initState();
   }
 
@@ -187,9 +188,7 @@ class _MyLearningsScreenState extends State<MyLearningsScreen>
                             sizeH(20),
                             ThemeButton(
                               onTap: () {
-                                context
-                                    .read<DashboardCubit>()
-                                    .resetIndicator(0);
+                                context.read<DashboardCubit>().resetIndicator();
                               },
                               label: "Explore courses",
                               w: getScreenWidth(context) / 2,

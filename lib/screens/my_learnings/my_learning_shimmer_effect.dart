@@ -66,7 +66,7 @@ class MyLearningScreenShimmerEffect extends StatelessWidget with utils {
                             width: 70,
                             decoration: BoxDecoration(
                               color: itemColor,
-                              borderRadius: radius(70),
+                              borderRadius: radius(10),
                             ),
                           ),
                           sizeW10(),
@@ -74,7 +74,6 @@ class MyLearningScreenShimmerEffect extends StatelessWidget with utils {
                             child: Column(
                               mainAxisAlignment: MainAxisAlignment.start,
                               children: [
-                                sizeH10(),
                                 Container(
                                   height: 15,
                                   color: itemColor,

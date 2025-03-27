@@ -9,6 +9,7 @@ class CustomStrings {
   static String no_internet = "No Internet Connection";
   static String login_success = "Login Successful";
   static String something_went_wrong = "Something went wrong";
+  static String unable_to_make_payment = "Unable to make payment";
   static String certificate_of_complete = "Certificate of Completion";
   static String full_lifetime_access = "Full lifetime access";
   static String article = "Article";
@@ -85,8 +86,19 @@ class CustomStrings {
   static String play_store = "HoGrowth in the Play Store";
   static String online_courses = "HoGrowth - Online Courses";
 
+  // * Course enroll success screen
+  static String enroll_success = "Congratulations!";
+  static String enroll_success_message =
+      "You have successfully enrolled into the";
+
   // * About This Course
   static String about_this_course = "About This course";
+
+  // * Payment screen
+  static String err_select_country = "Please select country";
+  static String err_select_state = "Please select state";
+  static String proceed_to_enroll = "Proceed to Enroll";
+  static String course_enrolled = "Course enrolled successfully";
 
   // * Payment history
   static String success = "Success";
