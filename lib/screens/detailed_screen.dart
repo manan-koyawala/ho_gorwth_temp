@@ -288,22 +288,21 @@ class _DetailedProductScreenState extends State<DetailedProductScreen>
                                             ),
                                             sizeH(10),
                                             ThemeButton(
-                                              label: course.costType
-                                                          .toLowerCase() ==
-                                                      CustomStrings
-                                                          .cost_type_free
-                                                          .toLowerCase()
-                                                  ? " Enroll now"
-                                                  : null,
-                                              onTap: () {
-                                                Navigator.push(
-                                                  context,
-                                                  MaterialPageRoute(
-                                                      builder: (context) =>
-                                                          PaymentScreen()),
-                                                );
-                                              },
-                                            ),
+                                                label: course.costType
+                                                            .toLowerCase() ==
+                                                        CustomStrings
+                                                            .cost_type_free
+                                                            .toLowerCase()
+                                                    ? " Enroll now"
+                                                    : null,
+                                                onTap: () {
+                                                  Navigator.push(
+                                                    context,
+                                                    MaterialPageRoute(
+                                                        builder: (context) =>
+                                                            PaymentScreen()),
+                                                  );
+                                                }),
                                             sizeH25(),
                                             AddToCart(
                                               onTap: () {},

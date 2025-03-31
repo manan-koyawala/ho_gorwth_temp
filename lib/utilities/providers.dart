@@ -1,4 +1,8 @@
+import 'package:udemy_x_ho_growth/controllers/bloc/my-profile-picture/my_profile_picture_bloc.dart';
+import 'package:udemy_x_ho_growth/controllers/bloc/myprofile/my_profile_bloc.dart';
+import 'package:udemy_x_ho_growth/controllers/bloc/send-Email-Otp/send_email_otp_bloc.dart';
 import 'package:udemy_x_ho_growth/controllers/bloc/social-Login/social_login_bloc.dart';
+import 'package:udemy_x_ho_growth/controllers/bloc/user-change-password/change_password_bloc.dart';
 import 'package:udemy_x_ho_growth/utilities/package_export.dart';
 import 'package:udemy_x_ho_growth/controllers/cubit/theme_cubit.dart';
 import 'package:udemy_x_ho_growth/controllers/bloc/my_course/my_course_bloc.dart';
@@ -36,5 +40,9 @@ getProviders() {
     BlocProvider(create: (_) => ForgetPasswordBloc()),
     BlocProvider(create: (_) => VerifyPasswordBloc()),
     BlocProvider(create: (_) => SocialLoginBloc()),
+    BlocProvider(create: (_) => MyProfileBloc()),
+    BlocProvider(create: (_) => MyProfilePictureBloc()),
+    BlocProvider(create: (_) => SendEmailOtpBloc()),
+    BlocProvider(create: (_) => ChangePasswordBloc()),
   ];
 }

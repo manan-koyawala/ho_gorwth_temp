@@ -1419,7 +1419,8 @@ class _VerificationScreenState extends State<VerificationScreen> {
               Navigator.push(
                 context,
                 MaterialPageRoute(builder: (context) => SignInScreen()),
-              ); // Navigate to sign-in screen
+              );
+              // Navigate to sign-in screen
             }
           },
           builder: (context, state) {

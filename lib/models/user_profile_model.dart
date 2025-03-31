@@ -10,6 +10,8 @@ class UserProfileModel {
         getMe: GetMe.fromJson(json["getMe"]),
       );
 
+  get profileUser => null;
+
   Map<String, dynamic> toJson() => {
         "getMe": getMe.toJson(),
       };
@@ -62,6 +64,8 @@ class GetMe {
             : [],
       );
 
+  String? get profileImage => null;
+
   Map<String, dynamic> toJson() => {
         "id": id,
         "username": username,
@@ -96,6 +100,10 @@ class UserAddress {
         state: json["state"] ?? "",
         zipCode: json["zipCode"] ?? "",
       );
+
+  get country => null;
+
+  get pincode => null;
 
   Map<String, dynamic> toJson() => {
         "address": address,
@@ -145,6 +153,12 @@ class UserProfile {
         country: json["country"],
         dob: DateTime.tryParse(json["dob"] ?? ""),
       );
+
+  get profileImageUrl => null;
+
+  get profileImage => null;
+
+  get profilePictureUrl => null;
 
   Map<String, dynamic> toJson() => {
         "id": id,

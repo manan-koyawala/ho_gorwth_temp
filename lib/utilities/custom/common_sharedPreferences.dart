@@ -147,4 +147,14 @@ class CommonSharedPreferences {
   static void clearUserData() {}
 
   static getAuthToken() {}
+
+  static void setUserCountry(String text) {}
+
+  static void setUserState(String text) {}
+
+  static void setUserCity(String text) {}
+
+  static void setUserPincode(String text) {}
+
+  static setUserProfileImage(String profileImageUrl) {}
 }

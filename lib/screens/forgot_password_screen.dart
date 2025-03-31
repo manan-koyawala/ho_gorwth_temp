@@ -226,7 +226,7 @@ import 'package:udemy_x_ho_growth/controllers/bloc/forgotpassword/forgot_passwor
 import 'package:udemy_x_ho_growth/screens/verification_screen.dart';
 import 'package:udemy_x_ho_growth/utilities/custom/common_loader.dart';
 import 'package:udemy_x_ho_growth/utilities/custom/custom_images.dart';
-import 'package:udemy_x_ho_growth/utilities/custom/common_logic.dart';
+
 import 'package:udemy_x_ho_growth/utilities/package_export.dart';
 
 class ForgotPasswordScreen extends StatelessWidget {

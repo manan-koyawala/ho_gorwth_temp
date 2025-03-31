@@ -1,16 +1,17 @@
 import 'package:udemy_x_ho_growth/utilities/package_export.dart';
 
 class ThemeButton extends StatelessWidget with text_with_button, utils {
-  const ThemeButton(
-      {super.key,
-      required this.onTap,
-      this.label,
-      this.h,
-      this.w,
-      this.fontSize,
-      this.borderRadius,
-      this.disableColor,
-      this.onDisable});
+  const ThemeButton({
+    super.key,
+    required this.onTap,
+    this.label,
+    this.h,
+    this.w,
+    this.fontSize,
+    this.borderRadius,
+    this.disableColor,
+    this.onDisable,
+  });
   final VoidCallback onTap;
   final String? label;
   final double? h;

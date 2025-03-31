@@ -54,4 +54,6 @@ class Repository {
               fetch: FetchPolicy.noCache),
         ));
   }
+
+  static setProfileImgUrl(imageUrl) {}
 }
