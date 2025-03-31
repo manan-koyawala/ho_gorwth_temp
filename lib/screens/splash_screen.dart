@@ -1,9 +1,9 @@
 import 'package:intl/intl.dart';
+import 'package:udemy_x_ho_growth/utilities/package_export.dart';
+import 'package:udemy_x_ho_growth/utilities/custom/common_loader.dart';
 import 'package:udemy_x_ho_growth/controllers/bloc/user_profile/user_profile_bloc.dart';
 import 'package:udemy_x_ho_growth/controllers/bloc/user_profile/user_profile_event.dart';
 import 'package:udemy_x_ho_growth/controllers/bloc/user_profile/user_profile_state.dart';
-import 'package:udemy_x_ho_growth/utilities/custom/common_loader.dart';
-import 'package:udemy_x_ho_growth/utilities/package_export.dart';
 
 class SplashScreen extends StatelessWidget with utils {
   const SplashScreen({super.key});

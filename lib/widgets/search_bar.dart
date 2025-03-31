@@ -44,6 +44,7 @@ class CustomSearchBar extends StatelessWidget
               fontSize: 16,
             ),
             isborder: theme.brightness == Brightness.dark ? false : true,
+            initialValue: '',
           )),
           showCart == null || showCart == false
               ? Container()

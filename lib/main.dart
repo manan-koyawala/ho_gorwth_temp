@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:udemy_x_ho_growth/utilities/theme.dart';
 import 'package:udemy_x_ho_growth/firebase_options.dart';
 import 'package:udemy_x_ho_growth/utilities/providers.dart';
@@ -70,6 +71,7 @@ import 'package:udemy_x_ho_growth/utilities/custom/common_sharedPreferences.dart
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await dotenv.load(fileName: ".env");
 
   try {
     // Initialize Firebase
@@ -113,6 +115,7 @@ class MyApp extends StatelessWidget {
               debugShowCheckedModeBanner: false,
               onGenerateRoute: route.contoller,
               initialRoute: route.splashScreen,
+              // home: CourseEnrollSuccessScreen(courseName: "dasdfd"),
               builder: EasyLoading.init(
                 builder: (context, child) {
                   return MediaQuery(

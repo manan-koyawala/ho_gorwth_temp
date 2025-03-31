@@ -7,6 +7,7 @@ import 'package:udemy_x_ho_growth/screens/my_profile_screen.dart';
 import 'package:udemy_x_ho_growth/screens/quiz/quiz_questions.dart';
 import 'package:udemy_x_ho_growth/screens/payment_history_screen.dart';
 import 'package:udemy_x_ho_growth/screens/change_password_screen.dart';
+import 'package:udemy_x_ho_growth/screens/course_enroll_success_screen.dart';
 import 'package:udemy_x_ho_growth/screens/my_learnings/my_learning_detailed_screen.dart';
 
 // * Route names
@@ -34,6 +35,7 @@ const String webView = "web_view";
 const String quizRulesScreen = "quiz_rules_screen";
 const String quizQuestionScreen = "quiz_questions_screen";
 const String quizResultScreen = "quiz_result_screen";
+const String courseEnrollSuccessScreen = "course_enroll_success_screen";
 
 // * Contoller
 MaterialPageRoute<dynamic> contoller(RouteSettings routes) {
@@ -105,7 +107,11 @@ MaterialPageRoute<dynamic> contoller(RouteSettings routes) {
       return Navigation.route(QuizResultScreen(
         questions: args![CustomStrings.questions.toLowerCase()],
       ));
-
+    case courseEnrollSuccessScreen:
+      final args = routes.arguments as Map?;
+      return Navigation.route(CourseEnrollSuccessScreen(
+        courseName: args!["courseName"],
+      ));
     default:
       throw ("${routes.name} route doesn't exist");
   }

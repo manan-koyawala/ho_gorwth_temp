@@ -287,27 +287,63 @@ class _DetailedProductScreenState extends State<DetailedProductScreen>
                                               textColor: theme.cardColor,
                                             ),
                                             sizeH(10),
-                                            ThemeButton(
-                                              label: course.costType
-                                                          .toLowerCase() ==
-                                                      CustomStrings
-                                                          .cost_type_free
-                                                          .toLowerCase()
-                                                  ? " Enroll now"
-                                                  : null,
-                                              onTap: () {
-                                                Navigator.push(
-                                                  context,
-                                                  MaterialPageRoute(
-                                                      builder: (context) =>
-                                                          PaymentScreen()),
-                                                );
-                                              },
-                                            ),
-                                            sizeH25(),
-                                            AddToCart(
-                                              onTap: () {},
-                                            ),
+                                            course.enrollmentStatus
+                                                ? ThemeButton(
+                                                    onTap: () {
+                                                      CommonSharedPreferences
+                                                          .setShowMyLearning(
+                                                              true);
+                                                      Navigation
+                                                          .pushNamedAndRemoveUntil(
+                                                              dashboardScreen);
+                                                      printDebug(
+                                                          ">>> ${CommonSharedPreferences.getShowMyLearning()}");
+                                                    },
+                                                    label: CustomStrings
+                                                        .continue_learning,
+                                                  )
+                                                : Column(
+                                                    children: [
+                                                      ThemeButton(
+                                                        label: course.costType
+                                                                    .toLowerCase() ==
+                                                                CustomStrings
+                                                                    .cost_type_free
+                                                                    .toLowerCase()
+                                                            ? " Enroll now"
+                                                            : null,
+                                                        onTap: () {
+                                                          Navigator.push(
+                                                            context,
+                                                            MaterialPageRoute(
+                                                                builder:
+                                                                    (context) =>
+                                                                        PaymentScreen(
+                                                                          image_url: course
+                                                                              .images[0]
+                                                                              .original,
+                                                                          amount:
+                                                                              course.amount,
+                                                                          courseAuthors:
+                                                                              authors,
+                                                                          courseName:
+                                                                              course.name,
+                                                                          sellPrice:
+                                                                              course.sellPrice,
+                                                                          courseType:
+                                                                              course.costType,
+                                                                          courseId:
+                                                                              course.id,
+                                                                        )),
+                                                          );
+                                                        },
+                                                      ),
+                                                      sizeH25(),
+                                                      AddToCart(
+                                                        onTap: () {},
+                                                      ),
+                                                    ],
+                                                  ),
                                             sizeH25(),
                                             Learnings(
                                               learnings: learnings,
@@ -379,23 +415,46 @@ class _DetailedProductScreenState extends State<DetailedProductScreen>
                                                       ),
                                                       sizeW(15),
                                                       Expanded(
-                                                          child: ThemeButton(
-                                                        label: course.costType
-                                                                    .toLowerCase() ==
-                                                                CustomStrings
-                                                                    .cost_type_free
-                                                                    .toLowerCase()
-                                                            ? " Enroll now"
-                                                            : null,
-                                                        onTap: () {
-                                                          Navigator.push(
-                                                              context,
-                                                              MaterialPageRoute(
-                                                                  builder:
-                                                                      (context) =>
-                                                                          PaymentScreen()));
-                                                        },
-                                                      ))
+                                                          child: course
+                                                                  .enrollmentStatus
+                                                              ? ThemeButton(
+                                                                  onTap: () {
+                                                                    CommonSharedPreferences
+                                                                        .setShowMyLearning(
+                                                                            true);
+                                                                    Navigation
+                                                                        .pushNamedAndRemoveUntil(
+                                                                            dashboardScreen);
+                                                                    printDebug(
+                                                                        ">>> ${CommonSharedPreferences.getShowMyLearning()}");
+                                                                  },
+                                                                  label: CustomStrings
+                                                                      .continue_learning,
+                                                                )
+                                                              : ThemeButton(
+                                                                  label: course
+                                                                              .costType
+                                                                              .toLowerCase() ==
+                                                                          CustomStrings
+                                                                              .cost_type_free
+                                                                              .toLowerCase()
+                                                                      ? " Enroll now"
+                                                                      : null,
+                                                                  onTap: () {
+                                                                    Navigator.push(
+                                                                        context,
+                                                                        MaterialPageRoute(
+                                                                            builder: (context) => PaymentScreen(
+                                                                                  image_url: course.images[0].original,
+                                                                                  amount: course.amount,
+                                                                                  courseAuthors: authors,
+                                                                                  courseName: course.name,
+                                                                                  sellPrice: course.sellPrice,
+                                                                                  courseType: course.costType,
+                                                                                  courseId: course.id,
+                                                                                )));
+                                                                  },
+                                                                ))
                                                     ],
                                                   ),
                                                 ),

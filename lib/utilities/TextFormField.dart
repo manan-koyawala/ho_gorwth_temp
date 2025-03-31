@@ -33,6 +33,7 @@ mixin formField {
     double? borderWidth,
     VoidCallback? onTap,
     Color? backgroundColor,
+    required String initialValue,
   }) {
     double bottomInsets = MediaQuery.of(context).viewInsets.bottom;
     return TextFormField(

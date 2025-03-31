@@ -19,6 +19,7 @@ class CommonSharedPreferences {
   static String emailVerified = "emailVerified";
   static String imageUrl = "image_url_key";
   static String imageName = "image_name_key";
+  static String showMyLearning = "show_mylearning_key";
 
   static Future<void> preference() async {
     prefs = await SharedPreferences.getInstance();
@@ -138,13 +139,12 @@ class CommonSharedPreferences {
     CommonSharedPreferences.setIntro(true);
   }
 
-  static setTemToken(String temToken) {}
+  // * to show my learning screen
+  static setShowMyLearning(bool showMyLearningBool) async {
+    return await prefs.setBool(showMyLearning, showMyLearningBool);
+  }
 
-  static void setAccessToken(String accessToken) {}
-
-  static getToken() {}
-
-  static void clearUserData() {}
-
-  static getAuthToken() {}
+  static getShowMyLearning() {
+    return prefs.getBool(showMyLearning) ?? false;
+  }
 }

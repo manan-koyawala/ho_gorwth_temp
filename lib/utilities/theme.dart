@@ -20,6 +20,7 @@ ThemeData lightTheme() {
     hoverColor: Colors
         .black, // used whenever in light theme thing will black but in dark theme it will theme color
     // highlightColor: primaryColor,
+    splashFactory: NoSplash.splashFactory,
   );
 }
 
@@ -42,5 +43,6 @@ ThemeData darkTheme() {
     hoverColor: CustomColors
         .primaryColor, // used whenever in light theme thing will black but in dark theme it will theme color
     // highlightColor: Colors.black,
+    splashFactory: NoSplash.splashFactory,
   );
 }
