@@ -1,9 +1,7 @@
 import 'package:intl/intl.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
-import 'package:udemy_x_ho_growth/models/GoogleSignInModel.dart';
 import 'package:udemy_x_ho_growth/utilities/package_export.dart';
-import 'package:udemy_x_ho_growth/utilities/custom/common_logic.dart';
 import 'package:udemy_x_ho_growth/utilities/custom/common_loader.dart';
 import 'package:udemy_x_ho_growth/controllers/bloc/social-Login/social_login_bloc.dart';
 import 'package:udemy_x_ho_growth/controllers/bloc/user_profile/user_profile_bloc.dart';
@@ -11,8 +9,6 @@ import 'package:udemy_x_ho_growth/controllers/bloc/social-Login/socail_login_sta
 import 'package:udemy_x_ho_growth/controllers/bloc/social-Login/social_login_event.dart';
 import 'package:udemy_x_ho_growth/controllers/bloc/user_profile/user_profile_event.dart';
 import 'package:udemy_x_ho_growth/controllers/bloc/user_profile/user_profile_state.dart';
-import 'package:udemy_x_ho_growth/controllers/bloc/Ho-Growth-Profile/ho_growth_profile_bloc.dart';
-import 'package:udemy_x_ho_growth/controllers/bloc/Ho-Growth-Profile/ho_growth_profile_event.dart';
 
 class SignInScreen extends StatefulWidget {
   const SignInScreen({super.key});

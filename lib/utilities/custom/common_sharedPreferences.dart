@@ -147,14 +147,4 @@ class CommonSharedPreferences {
   static getShowMyLearning() {
     return prefs.getBool(showMyLearning) ?? false;
   }
-
-  static setTemToken(String temToken) {}
-
-  static void setAccessToken(String accessToken) {}
-
-  static getToken() {}
-
-  static void clearUserData() {}
-
-  static getAuthToken() {}
 }
