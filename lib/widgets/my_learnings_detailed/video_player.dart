@@ -53,8 +53,6 @@ class _VideoPlayerWidgetState extends State<VideoPlayerWidget>
 
         // Back button
         Positioned(
-          top: 10,
-          left: 10,
           child: iconButton(
             onTap: () {
               Navigation.pop();

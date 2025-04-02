@@ -17,6 +17,7 @@ import 'package:udemy_x_ho_growth/controllers/bloc/user-change-password/change_p
 import 'package:udemy_x_ho_growth/controllers/bloc/my-profile-picture/my_profile_picture_bloc.dart';
 import 'package:udemy_x_ho_growth/controllers/bloc/enroll_free_course/enroll_free_course_bloc.dart';
 import 'package:udemy_x_ho_growth/controllers/bloc/otp_verification.dart/otp_verification_bloc.dart';
+import 'package:udemy_x_ho_growth/controllers/bloc/my_learning_details/my_learning_details_bloc.dart';
 import 'package:udemy_x_ho_growth/controllers/bloc/download_certificate/download_certificate_bloc.dart';
 
 getProviders() {
@@ -41,6 +42,9 @@ getProviders() {
     BlocProvider(create: (_) => GetOrderIdBloc()),
     BlocProvider(create: (_) => EnrollFreeCourseBloc()),
     BlocProvider(create: (_) => VerifyOrderBloc()),
+    BlocProvider(
+        create: (_) =>
+            MyCourseDetailsBloc()), // inside my learning page details
     // * Harshila
     BlocProvider(create: (_) => UserSignupBloc()),
     BlocProvider(create: (_) => OtpVerificationBloc()),

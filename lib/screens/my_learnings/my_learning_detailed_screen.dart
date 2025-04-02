@@ -1,9 +1,9 @@
 import 'package:flutter/rendering.dart';
-import 'package:udemy_x_ho_growth/screens/my_learnings/about_this_course_screen.dart';
-import 'package:udemy_x_ho_growth/screens/my_learnings/course_certificate_screen.dart';
 import 'package:udemy_x_ho_growth/utilities/package_export.dart';
 import 'package:udemy_x_ho_growth/widgets/my_learnings_detailed/quiz_viewer.dart';
+import 'package:udemy_x_ho_growth/screens/my_learnings/about_this_course_screen.dart';
 import 'package:udemy_x_ho_growth/widgets/my_learnings_detailed/document_viewer.dart';
+import 'package:udemy_x_ho_growth/screens/my_learnings/course_certificate_screen.dart';
 
 class MyLearningDetailedScreen extends StatefulWidget {
   const MyLearningDetailedScreen({super.key});
@@ -354,7 +354,10 @@ class _MyLearningDetailedScreenState extends State<MyLearningDetailedScreen>
                   : type == ContentType.document
                       ? DocumentViewer()
                       : QuizViwer(),
-              Headers(),
+              Headers(
+                courseAuthors: "",
+                courseName: "",
+              ),
               TabBar(
                 labelStyle:
                     TextStyle(fontSize: 16, fontWeight: FontWeight.w700),

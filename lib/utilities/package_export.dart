@@ -92,3 +92,8 @@ export 'package:udemy_x_ho_growth/utilities/custom/common_logic.dart';
 export 'package:udemy_x_ho_growth/widgets/section/quiz_section.dart';
 export 'package:udemy_x_ho_growth/widgets/section/video_section.dart';
 export 'package:udemy_x_ho_growth/widgets/section/article_section.dart';
+export 'package:udemy_x_ho_growth/widgets/my_learnings_detailed/quiz_viewer.dart';
+export 'package:udemy_x_ho_growth/screens/my_learnings/about_this_course_screen.dart';
+export 'package:udemy_x_ho_growth/widgets/my_learnings_detailed/document_viewer.dart';
+export 'package:udemy_x_ho_growth/screens/my_learnings/course_certificate_screen.dart';
+export 'package:udemy_x_ho_growth/utilities/custom/common_loader.dart';

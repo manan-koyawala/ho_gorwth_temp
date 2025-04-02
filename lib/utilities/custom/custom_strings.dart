@@ -16,6 +16,11 @@ class CustomStrings {
   static String no_course_here = "No course here";
   static String no_course_here_sublabel =
       "We Will notify you once you have been \nadded to a Course";
+  static String no_lessons_found =
+      "There are currently no lessons \nin this course";
+  static String permission_desined = "Storage Permission denied";
+  static String document_downloaded = "Document downloaded";
+  static String err_document_downloaded = "Failed to download document";
 
   // * COURSE TYPES
   static String recorded_course_slug = "recorded-course";
@@ -169,6 +174,9 @@ class CustomStrings {
   static String mycourse_state_enrolled = "ENROLLED";
   static String download_certificate = "Download Certificate";
   static String course_completed = "Course completed";
+  static String lesson_type_video = "VIDEO";
+  static String lesson_type_quiz = "QUIZ";
+  static String lesson_type_docs = "DOCS";
 
   // * Featured
   static String bannerTitle = "Int'l Day of Education Sale ends today!";

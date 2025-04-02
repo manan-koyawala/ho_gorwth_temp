@@ -1,3 +1,4 @@
+import 'package:udemy_x_ho_growth/screens/test.dart';
 import 'package:udemy_x_ho_growth/screens/webview.dart';
 import 'package:udemy_x_ho_growth/screens/quiz/quiz_rules.dart';
 import 'package:udemy_x_ho_growth/screens/about_ho_growth.dart';
@@ -5,10 +6,12 @@ import 'package:udemy_x_ho_growth/screens/quiz/quiz_result.dart';
 import 'package:udemy_x_ho_growth/utilities/package_export.dart';
 import 'package:udemy_x_ho_growth/screens/my_profile_screen.dart';
 import 'package:udemy_x_ho_growth/screens/quiz/quiz_questions.dart';
+import 'package:udemy_x_ho_growth/screens/read_document_screen.dart';
 import 'package:udemy_x_ho_growth/screens/payment_history_screen.dart';
 import 'package:udemy_x_ho_growth/screens/change_password_screen.dart';
 import 'package:udemy_x_ho_growth/screens/course_enroll_success_screen.dart';
 import 'package:udemy_x_ho_growth/screens/my_learnings/my_learning_detailed_screen.dart';
+import 'package:udemy_x_ho_growth/screens/my_learnings/my_learning_detailed_screen_temp.dart';
 
 // * Route names
 const String splashScreen = "splash_screen";
@@ -26,6 +29,7 @@ const String detailedScreen = "detailed_screen";
 const String curriculumScreen = "curriculum_screen";
 const String seeAllCoursesScreen = "see_all_courses_screen";
 const String myLearningDetailedScreen = "my_learning_detailed_screen";
+const String myLearningDetailedScreenTemp = "my_learning_detailed_screen_temp";
 const String notificationScreen = "notification_screen";
 const String myProfileScreen = "my_profile_screen";
 const String changePasswordScreen = "change_password_screen";
@@ -36,6 +40,8 @@ const String quizRulesScreen = "quiz_rules_screen";
 const String quizQuestionScreen = "quiz_questions_screen";
 const String quizResultScreen = "quiz_result_screen";
 const String courseEnrollSuccessScreen = "course_enroll_success_screen";
+const String readDocumentScreen = "read_document_screen";
+const String test = "test";
 
 // * Contoller
 MaterialPageRoute<dynamic> contoller(RouteSettings routes) {
@@ -81,6 +87,13 @@ MaterialPageRoute<dynamic> contoller(RouteSettings routes) {
       ));
     case myLearningDetailedScreen:
       return Navigation.route(MyLearningDetailedScreen());
+    case myLearningDetailedScreenTemp:
+      final args = routes.arguments as Map?;
+      return Navigation.route(MyLearningDetailedScreenTemp(
+        course_id: args!["courseId"],
+        courseName: args["courseName"],
+        courseAuthor: args["courseAuthor"],
+      ));
     case notificationScreen:
       return Navigation.route(NotificationScreen());
     case myProfileScreen:
@@ -111,6 +124,21 @@ MaterialPageRoute<dynamic> contoller(RouteSettings routes) {
       final args = routes.arguments as Map?;
       return Navigation.route(CourseEnrollSuccessScreen(
         courseName: args!["courseName"],
+      ));
+    case readDocumentScreen:
+      final args = routes.arguments as Map?;
+      return Navigation.route(ReadDocumentScreen(
+        courseName: args!["courseName"],
+        contentUrl: args["contentUrl"],
+        lessonName: args["lessonName"],
+      ));
+    case test:
+      final args = routes.arguments as Map?;
+
+      return Navigation.route(Test(
+        courseName: args!["courseName"],
+        contentUrl: args["courseUrl"],
+        lessonName: args["lessonName"],
       ));
     default:
       throw ("${routes.name} route doesn't exist");

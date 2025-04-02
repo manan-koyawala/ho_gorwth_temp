@@ -17,6 +17,7 @@ class CustomAppBar extends StatelessWidget with text_with_button, utils {
     this.title,
     this.onBack,
     this.fontWeight,
+    this.downloadDocument,
   });
   final bool? showBack;
   final bool? showNotification;
@@ -30,6 +31,7 @@ class CustomAppBar extends StatelessWidget with text_with_button, utils {
   final VoidCallback? onCartClick;
   final VoidCallback? onBack;
   final int? fontWeight;
+  final VoidCallback? downloadDocument;
 
   @override
   Widget build(BuildContext context) {
@@ -106,6 +108,17 @@ class CustomAppBar extends StatelessWidget with text_with_button, utils {
                               color: theme.cardColor,
                             )),
                       ],
+                    ),
+              downloadDocument == null
+                  ? Container()
+                  : CP(
+                      h: 16,
+                      child: inkWell(
+                          onTap: downloadDocument!,
+                          child: Icon(
+                            Icons.download,
+                            color: theme.cardColor,
+                          )),
                     ),
             ],
           ))

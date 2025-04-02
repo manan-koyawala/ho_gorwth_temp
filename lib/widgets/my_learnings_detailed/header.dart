@@ -1,7 +1,11 @@
 import 'package:udemy_x_ho_growth/utilities/package_export.dart';
 
 class Headers extends StatelessWidget with text_with_button, utils {
-  const Headers({super.key});
+  const Headers(
+      {super.key, required this.courseName, required this.courseAuthors});
+
+  final String courseName;
+  final String courseAuthors;
 
   @override
   Widget build(BuildContext context) {
@@ -13,7 +17,7 @@ class Headers extends StatelessWidget with text_with_button, utils {
         children: [
           sizeH(15),
           text(
-            text: "How to Create an Online Course: The Official Udemy Course",
+            text: courseName,
             fontSize: 20,
             maxLines: 2,
             textColor: theme.cardColor,
@@ -21,9 +25,9 @@ class Headers extends StatelessWidget with text_with_button, utils {
           ),
           sizeH(5),
           text(
-            text: "Udemy Instructor Team",
+            text: courseAuthors,
             fontSize: 16,
-            maxLines: 1,
+            maxLines: 2,
             textColor: theme.cardColor,
             overflow: TextOverflow.ellipsis,
           ),

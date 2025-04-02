@@ -64,7 +64,7 @@ class _MyLearningsScreenState extends State<MyLearningsScreen>
         await Permission.manageExternalStorage.request();
     if (!permission.isGranted) {
       printDebug(">>> Permission denied");
-      toast("Storage Permission denied", toastLength: Toast.LENGTH_LONG);
+      toast(CustomStrings.permission_desined, toastLength: Toast.LENGTH_LONG);
       return;
     } else {
       changeCourseName(course_name);
@@ -99,6 +99,15 @@ class _MyLearningsScreenState extends State<MyLearningsScreen>
           toastLength: Toast.LENGTH_LONG);
       printDebug(">>> Error saving PDF: $e");
     }
+  }
+
+  onCourseCliked(String courseId, String courseName, String courseAuthor) {
+    printDebug(">>> Ontap called courseid $courseId");
+    Navigation.pushNamedArgs(myLearningDetailedScreenTemp, {
+      "courseId": courseId,
+      "courseName": courseName,
+      "courseAuthor": courseAuthor,
+    });
   }
 
   @override
@@ -166,6 +175,7 @@ class _MyLearningsScreenState extends State<MyLearningsScreen>
                           ">>>COMPLETED COURSES ${completedMyCourses.length}");
                     }
 
+                    // * No courses
                     if (myCourse == null || myCourse.isEmpty) {
                       return Center(
                         child: Column(
@@ -283,8 +293,12 @@ class _MyLearningsScreenState extends State<MyLearningsScreen>
                                                 progress: course.courseDetails
                                                     .progressPercentage,
                                                 onTap: () {
-                                                  Navigation.pushNamed(
-                                                      myLearningDetailedScreen);
+                                                  onCourseCliked(
+                                                      course.courseId,
+                                                      myCourse[index]
+                                                          .courseDetails
+                                                          .name,
+                                                      authors);
                                                 },
                                                 heroTag: 'mycourses$index');
                                           },
@@ -355,8 +369,12 @@ class _MyLearningsScreenState extends State<MyLearningsScreen>
                                                         .courseDetails
                                                         .progressPercentage,
                                                     onTap: () {
-                                                      Navigation.pushNamed(
-                                                          myLearningDetailedScreen);
+                                                      onCourseCliked(
+                                                          course.courseId,
+                                                          myCourse[index]
+                                                              .courseDetails
+                                                              .name,
+                                                          authors);
                                                     },
                                                     heroTag: 'mycourses$index');
                                               },
@@ -426,8 +444,12 @@ class _MyLearningsScreenState extends State<MyLearningsScreen>
                                                         .courseDetails
                                                         .progressPercentage,
                                                     onTap: () {
-                                                      Navigation.pushNamed(
-                                                          myLearningDetailedScreen);
+                                                      onCourseCliked(
+                                                          course.courseId,
+                                                          myCourse[index]
+                                                              .courseDetails
+                                                              .name,
+                                                          authors);
                                                     },
                                                     heroTag: 'mycourses$index');
                                               },

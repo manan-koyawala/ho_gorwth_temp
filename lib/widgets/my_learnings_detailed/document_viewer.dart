@@ -1,7 +1,9 @@
 import 'package:udemy_x_ho_growth/utilities/package_export.dart';
 
 class DocumentViewer extends StatelessWidget with text_with_button, utils {
-  const DocumentViewer({super.key});
+  const DocumentViewer({super.key, this.onTap});
+
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -11,7 +13,6 @@ class DocumentViewer extends StatelessWidget with text_with_button, utils {
         SizedBox(
           height: getScreenHeight(context) / 4,
           width: getScreenWidth(context),
-          // color: Colors.amber,
           child: Image.asset(
             CustomImages.item1,
             fit: BoxFit.cover,
@@ -46,7 +47,7 @@ class DocumentViewer extends StatelessWidget with text_with_button, utils {
                   height: 45,
                   width: getScreenWidth(context) / 3,
                   backgroundColor: theme.hintColor,
-                  onTap: () {},
+                  onTap: onTap ?? () {},
                   borderRadius: 50,
                   title: text(
                     text: "Open",

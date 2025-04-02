@@ -1,0 +1,289 @@
+import 'package:udemy_x_ho_growth/models/course_details_model.dart';
+
+class MyCourseDetailsModel {
+  final List<MyCourseDetailsRecords> getStudentCourses;
+
+  MyCourseDetailsModel({required this.getStudentCourses});
+
+  factory MyCourseDetailsModel.fromJson(Map<String, dynamic> json) {
+    return MyCourseDetailsModel(
+      getStudentCourses: json["getStudentCourses"] == null
+          ? []
+          : List<MyCourseDetailsRecords>.from(json["getStudentCourses"]
+                  ["records"]
+              .map((x) => MyCourseDetailsRecords.fromJson(x))),
+    );
+  }
+}
+
+class MyCourseDetailsRecords {
+  final String id;
+  final String userId;
+  final String courseId;
+  final String status;
+  final String orderId;
+  final String? certificateId;
+  final bool allowCertificateDownload;
+  final MyCourseDetailsOtherDetails courseDetails;
+
+  MyCourseDetailsRecords({
+    required this.courseDetails,
+    required this.id,
+    required this.userId,
+    required this.courseId,
+    required this.status,
+    required this.orderId,
+    this.certificateId,
+    required this.allowCertificateDownload,
+  });
+
+  factory MyCourseDetailsRecords.fromJson(Map<String, dynamic> json) {
+    return MyCourseDetailsRecords(
+      id: json["id"] ?? "",
+      userId: json["userId"] ?? "",
+      courseId: json["courseId"] ?? "",
+      status: json["status"] ?? "",
+      orderId: json["orderId"] ?? "",
+      certificateId: json["certificateId"],
+      allowCertificateDownload: json["allow_certificate_download"] ?? false,
+      courseDetails: MyCourseDetailsOtherDetails.fromJson(json["course"]),
+    );
+  }
+}
+
+class MyCourseDetailsOtherDetails {
+  final String name;
+  final bool hasCertificate;
+  final double progressPercentage;
+  final List<Images> images;
+  final List<MyCourseDetailsSection> sections;
+
+  MyCourseDetailsOtherDetails({
+    required this.hasCertificate,
+    required this.sections,
+    required this.name,
+    required this.progressPercentage,
+    required this.images,
+  });
+
+  factory MyCourseDetailsOtherDetails.fromJson(Map<String, dynamic> json) {
+    var imagesList = json['images'] as List;
+    var sectionsList = json['sections'] as List;
+
+    List<Images> images =
+        imagesList.map((imageJson) => Images.fromJson(imageJson)).toList();
+
+    List<MyCourseDetailsSection> sections = sectionsList
+        .map((imageJson) => MyCourseDetailsSection.fromJson(imageJson))
+        .toList();
+
+    return MyCourseDetailsOtherDetails(
+      name: json["name"] ?? "",
+      progressPercentage: (json["progressPercentage"] ?? 0.0).toDouble(),
+      images: images,
+      hasCertificate: json["hasCertificate"] ?? false,
+      sections: sections,
+    );
+  }
+}
+
+class MyCourseDetailsSection {
+  final bool completed;
+  final String name;
+  final String id;
+  final String introduction;
+  final String sortNumber;
+  final List<MyCourseDetailsLesson> lessons;
+
+  MyCourseDetailsSection({
+    required this.completed,
+    required this.name,
+    required this.id,
+    required this.introduction,
+    required this.sortNumber,
+    required this.lessons,
+  });
+
+  factory MyCourseDetailsSection.fromJson(Map<String, dynamic> json) {
+    var lessonsList = json["lessons"] as List;
+    List<MyCourseDetailsLesson> myDetailsLessons = lessonsList
+        .map((lesson) => MyCourseDetailsLesson.fromJson(lesson))
+        .toList();
+
+    return MyCourseDetailsSection(
+      id: json["id"] ?? "",
+      introduction: json["introduction"] ?? "",
+      name: json["name"] ?? "",
+      sortNumber: json["sortNumber"] ?? "",
+      completed: json["completed"] ?? false,
+      lessons: myDetailsLessons,
+    );
+  }
+
+  Map<String, dynamic> toJson() => {
+        "id": id,
+        "introduction": introduction,
+        "name": name,
+        "sortNumber": sortNumber,
+      };
+}
+
+class MyCourseDetailsLesson {
+  final String description;
+  final double duration;
+  final String id;
+  final String introduction;
+  final String name;
+  final String type;
+  final String sortNumber;
+  final bool completed;
+  final String contentUrl;
+  final bool isLock;
+  final String meetingUrl;
+  final MyCourseDetailsQuiz? quiz;
+
+  MyCourseDetailsLesson({
+    required this.completed,
+    required this.contentUrl,
+    required this.isLock,
+    required this.meetingUrl,
+    required this.description,
+    required this.duration,
+    required this.id,
+    required this.introduction,
+    required this.name,
+    required this.type,
+    required this.sortNumber,
+    required this.quiz,
+  });
+
+  factory MyCourseDetailsLesson.fromJson(Map<String, dynamic> json) {
+    return MyCourseDetailsLesson(
+      description: json["description"] ?? "",
+      duration: json["duration"] == null ? 0.0 : json["duration"].toDouble(),
+      id: json["id"] ?? "",
+      introduction: json["introduction"] ?? "",
+      name: json["name"] ?? "",
+      type: json["type"] ?? "",
+      sortNumber: json["sortNumber"].toString(),
+      completed: json["completed"] ?? false,
+      contentUrl: json["contentUrl"] ?? "",
+      isLock: json["isLock"] ?? false,
+      meetingUrl: json["meetingUrl"] ?? "",
+      quiz: json["quiz"] != null
+          ? MyCourseDetailsQuiz.fromJson(json["quiz"])
+          : null,
+    );
+  }
+
+  Map<String, dynamic> toJson() => {
+        "description": description,
+        "duration": duration,
+        "id": id,
+        "introduction": introduction,
+        "name": name,
+        "type": type,
+        "sortNumber": sortNumber,
+      };
+}
+
+class MyCourseDetailsQuiz {
+  final double duration;
+  final bool hasTimeLimit;
+  final String id;
+  final int reattemptLimit;
+  final String status;
+  final String title;
+  final double totalMarks;
+  final String type;
+  final List<MyCourseDetailsQuestions> questions;
+
+  MyCourseDetailsQuiz({
+    required this.duration,
+    required this.hasTimeLimit,
+    required this.id,
+    required this.reattemptLimit,
+    required this.status,
+    required this.title,
+    required this.totalMarks,
+    required this.type,
+    required this.questions,
+  });
+
+  factory MyCourseDetailsQuiz.fromJson(Map<String, dynamic> json) {
+    var questionsList = json["questions"] as List;
+    List<MyCourseDetailsQuestions> questions = questionsList
+        .map((lesson) => MyCourseDetailsQuestions.fromJson(lesson))
+        .toList();
+    return MyCourseDetailsQuiz(
+      duration: json["duration"] == null ? 0.0 : json["duration"].toDouble(),
+      hasTimeLimit: json["hasTimeLimit"] ?? false,
+      id: json["id"] ?? "",
+      reattemptLimit: json["reattemptLimit"] ?? 0,
+      status: json["status"] ?? "",
+      title: json["title"] ?? "",
+      totalMarks: json["totalMarks"].toDouble() ?? 0.0,
+      type: json["type"] ?? "",
+      questions: questions,
+    );
+  }
+}
+
+class MyCourseDetailsQuestions {
+  final List<String> answers;
+  final double duration;
+  final bool hasMultipleAnswers;
+  final String quizId;
+  final List<String> questionImages;
+  final String question;
+  final int questionOrder;
+  final int mark;
+  final String id;
+  final List<MyCourseDetailsOptions> options;
+
+  MyCourseDetailsQuestions(
+      {required this.answers,
+      required this.duration,
+      required this.hasMultipleAnswers,
+      required this.quizId,
+      required this.questionImages,
+      required this.question,
+      required this.questionOrder,
+      required this.mark,
+      required this.id,
+      required this.options});
+
+  factory MyCourseDetailsQuestions.fromJson(Map<String, dynamic> json) {
+    var optionsList = json["options"] as List;
+    List<MyCourseDetailsOptions> optionssList = optionsList
+        .map((lesson) => MyCourseDetailsOptions.fromJson(lesson))
+        .toList();
+
+    return MyCourseDetailsQuestions(
+      answers: List<String>.from(json['answers']),
+      duration: json["duration"] == null ? 0.0 : json["duration"].toDouble(),
+      hasMultipleAnswers: json["hasMultipleAnswers"] ?? false,
+      quizId: json["quizId"] ?? "",
+      questionImages: List<String>.from(json['questionImages']),
+      question: json["question"] ?? "",
+      questionOrder: json["questionOrder"] ?? 0,
+      mark: json["mark"] ?? 0,
+      id: json["id"] ?? "",
+      options: optionssList,
+    );
+  }
+}
+
+class MyCourseDetailsOptions {
+  final String optionImage;
+  final String optionText;
+
+  MyCourseDetailsOptions({required this.optionImage, required this.optionText});
+
+  factory MyCourseDetailsOptions.fromJson(Map<String, dynamic> json) {
+    return MyCourseDetailsOptions(
+      optionImage: json["optionImage"] ?? "",
+      optionText: json["optionText"] ?? "",
+    );
+  }
+}
