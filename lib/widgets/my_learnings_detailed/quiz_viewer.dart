@@ -11,7 +11,6 @@ class QuizViwer extends StatelessWidget with text_with_button, utils {
         SizedBox(
           height: getScreenHeight(context) / 4,
           width: getScreenWidth(context),
-          // color: Colors.amber,
           child: Image.asset(
             CustomImages.item1,
             fit: BoxFit.cover,

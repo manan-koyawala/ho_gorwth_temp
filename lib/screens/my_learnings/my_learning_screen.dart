@@ -101,12 +101,14 @@ class _MyLearningsScreenState extends State<MyLearningsScreen>
     }
   }
 
-  onCourseCliked(String courseId, String courseName, String courseAuthor) {
+  onCourseCliked(String courseId, String courseName, String courseAuthor,
+      String imageUrl) {
     printDebug(">>> Ontap called courseid $courseId");
     Navigation.pushNamedArgs(myLearningDetailedScreenTemp, {
       "courseId": courseId,
       "courseName": courseName,
       "courseAuthor": courseAuthor,
+      "imageUrl": imageUrl,
     });
   }
 
@@ -298,7 +300,9 @@ class _MyLearningsScreenState extends State<MyLearningsScreen>
                                                       myCourse[index]
                                                           .courseDetails
                                                           .name,
-                                                      authors);
+                                                      authors,
+                                                      course.courseDetails
+                                                          .images[0].original);
                                                 },
                                                 heroTag: 'mycourses$index');
                                           },
@@ -370,11 +374,14 @@ class _MyLearningsScreenState extends State<MyLearningsScreen>
                                                         .progressPercentage,
                                                     onTap: () {
                                                       onCourseCliked(
-                                                          course.courseId,
-                                                          myCourse[index]
-                                                              .courseDetails
-                                                              .name,
-                                                          authors);
+                                                        course.courseId,
+                                                        myCourse[index]
+                                                            .courseDetails
+                                                            .name,
+                                                        authors,
+                                                        course.courseDetails
+                                                            .images[0].original,
+                                                      );
                                                     },
                                                     heroTag: 'mycourses$index');
                                               },
@@ -445,11 +452,14 @@ class _MyLearningsScreenState extends State<MyLearningsScreen>
                                                         .progressPercentage,
                                                     onTap: () {
                                                       onCourseCliked(
-                                                          course.courseId,
-                                                          myCourse[index]
-                                                              .courseDetails
-                                                              .name,
-                                                          authors);
+                                                        course.courseId,
+                                                        myCourse[index]
+                                                            .courseDetails
+                                                            .name,
+                                                        authors,
+                                                        course.courseDetails
+                                                            .images[0].original,
+                                                      );
                                                     },
                                                     heroTag: 'mycourses$index');
                                               },

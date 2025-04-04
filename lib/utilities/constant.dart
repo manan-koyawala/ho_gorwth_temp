@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:udemy_x_ho_growth/utilities/PackageConstants.dart';
-import 'package:udemy_x_ho_growth/utilities/custom/custom_strings.dart';
+import 'package:udemy_x_ho_growth/utilities/custom/custom_colors.dart';
 
 String rupeeSymbol = "₹";
 
@@ -15,4 +14,29 @@ bool getThemeMode(BuildContext context) {
 
 removeFocus() {
   FocusManager.instance.primaryFocus!.unfocus();
+}
+
+String formatTime(int seconds) {
+  int minutes = seconds ~/ 60;
+  int remainingSeconds = seconds % 60;
+
+  String minutesStr = minutes.toString().padLeft(2, '0');
+  String secondsStr = remainingSeconds.toString().padLeft(2, '0');
+
+  return '$minutesStr:$secondsStr';
+}
+
+String formatQuizTime(int seconds) {
+  int minutes = seconds ~/ 60;
+  int remainingSeconds = seconds % 60;
+
+  if (remainingSeconds == 0) {
+    return '$minutes'; // Only minutes if seconds are 0
+  } else {
+    return '$minutes:${remainingSeconds.toString().padLeft(2, '0')}';
+  }
+}
+
+Color getLessonSelectedColor(bool isLightMode) {
+  return isLightMode ? CustomColors.lessonSelected : CustomColors.greyDark;
 }

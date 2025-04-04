@@ -1,5 +1,11 @@
 import 'package:udemy_x_ho_growth/utilities/package_export.dart';
 import 'package:udemy_x_ho_growth/models/my_course_details_model.dart';
+import 'package:udemy_x_ho_growth/widgets/my_learnings_detailed/quiz_section.dart';
+import 'package:udemy_x_ho_growth/widgets/my_learnings_detailed/video_section.dart';
+import 'package:udemy_x_ho_growth/widgets/my_learnings_detailed/article_section.dart';
+import 'package:udemy_x_ho_growth/widgets/my_learnings_detailed/quiz_viewer_temp.dart';
+import 'package:udemy_x_ho_growth/widgets/my_learnings_detailed/document_viewer_temp.dart';
+import 'package:udemy_x_ho_growth/screens/my_learnings/my_learning_detailed_shimmer_effect.dart';
 import 'package:udemy_x_ho_growth/controllers/bloc/my_learning_details/my_learning_details_bloc.dart';
 import 'package:udemy_x_ho_growth/controllers/bloc/my_learning_details/my_learning_details_event.dart';
 import 'package:udemy_x_ho_growth/controllers/bloc/my_learning_details/my_learning_details_state.dart';
@@ -9,11 +15,13 @@ class MyLearningDetailedScreenTemp extends StatefulWidget {
       {super.key,
       required this.course_id,
       required this.courseName,
-      required this.courseAuthor});
+      required this.courseAuthor,
+      required this.imageUrl});
 
   final String course_id;
   final String courseName;
   final String courseAuthor;
+  final String imageUrl;
 
   @override
   State<MyLearningDetailedScreenTemp> createState() =>
@@ -34,10 +42,25 @@ class _MyLearningDetailedScreenState extends State<MyLearningDetailedScreenTemp>
   }
 
   ContentType type = ContentType.video;
+  MyCourseDetailsQuiz? quizDetails;
 
   // * Document download
   String contentUrl = "";
   String lessonName = "";
+
+  // * select lesson
+  String selectLesson = "";
+
+  onSectionSelect(String sN, String lN) {
+    setState(() {
+      selectLesson = "${sN}_$lN";
+    });
+  }
+
+  // * gives section_name_lesson_name equals
+  bool getLessonSelected(String sN, String lN) {
+    return selectLesson == "${sN}_$lN";
+  }
 
   onDocumentDownload() {
     Navigation.pushNamedArgs(readDocumentScreen, {
@@ -49,12 +72,15 @@ class _MyLearningDetailedScreenState extends State<MyLearningDetailedScreenTemp>
         ">>> Document download details Url $contentUrl lessonName $lessonName");
   }
 
-  onLessonClicked(int val, MyCourseDetailsLesson lesson) {
+  onLessonClicked(
+      int val, MyCourseDetailsSection s, MyCourseDetailsLesson lesson) {
+    onSectionSelect(s.name, lesson.name);
     ContentType newType;
     if (lesson.type == CustomStrings.lesson_type_video) {
       newType = ContentType.video;
     } else if (lesson.type == CustomStrings.lesson_type_quiz) {
       newType = ContentType.quiz;
+      changeQuizDetails(lesson);
     } else if (lesson.type == CustomStrings.lesson_type_docs) {
       changeDocumentDetails(lesson);
       newType = ContentType.document;
@@ -63,6 +89,12 @@ class _MyLearningDetailedScreenState extends State<MyLearningDetailedScreenTemp>
     }
     setState(() {
       type = newType;
+    });
+  }
+
+  changeQuizDetails(MyCourseDetailsLesson lesson) {
+    setState(() {
+      quizDetails = lesson.quiz;
     });
   }
 
@@ -98,12 +130,7 @@ class _MyLearningDetailedScreenState extends State<MyLearningDetailedScreenTemp>
                 builder: (context, state) {
                   if (state is MyCourseDetailsLoadingState) {
                     printDebug(">>> Loading... My course details");
-                    return Center(
-                      child: text(
-                          text: "loading...",
-                          fontSize: 20,
-                          textColor: theme.cardColor),
-                    );
+                    return MyLearningDetailsScreenShimmerEffect();
                   } else if (state is MyCourseDetailsLoadedState) {
                     printDebug(">>> GOT THE DATA");
                     List<MyCourseDetailsRecords> myCourseDetailsModel =
@@ -125,10 +152,19 @@ class _MyLearningDetailedScreenState extends State<MyLearningDetailedScreenTemp>
                         type == ContentType.video
                             ? VideoPlayerWidget()
                             : type == ContentType.document
-                                ? DocumentViewer(
+                                ? DocumentViewerTemp(
                                     onTap: () => onDocumentDownload(),
+                                    url: widget.imageUrl,
                                   )
-                                : QuizViwer(),
+                                : QuizViwerTemp(
+                                    url: widget.imageUrl,
+                                    onTap: () {
+                                      Navigation.pushNamedArgs(
+                                          quizRulesScreenTemp, {
+                                        "quiz": quizDetails,
+                                      });
+                                    },
+                                  ),
                         Headers(
                           courseName: widget.courseName,
                           courseAuthors: widget.courseAuthor,
@@ -154,121 +190,133 @@ class _MyLearningDetailedScreenState extends State<MyLearningDetailedScreenTemp>
                           child: TabBarView(
                             children: [
                               // * course sections
-                              CP(
-                                h: 16,
-                                child: ListView(
-                                  children: [
-                                    if (courseSections.isEmpty)
-                                      CP(
-                                        v: 50,
-                                        child: text(
-                                            maxLines: 2,
-                                            text:
-                                                CustomStrings.no_lessons_found,
-                                            fontSize: 20,
-                                            textAlign: TextAlign.center,
-                                            fontWeight: 7,
-                                            textColor: theme.cardColor),
-                                      )
-                                    else
-                                      ...courseSections.map((s) {
-                                        int currentIndex =
-                                            courseSections.indexOf(s);
+                              ListView(
+                                children: [
+                                  if (courseSections.isEmpty)
+                                    CP(
+                                      v: 50,
+                                      child: text(
+                                          maxLines: 2,
+                                          text: CustomStrings.no_lessons_found,
+                                          fontSize: 20,
+                                          textAlign: TextAlign.center,
+                                          fontWeight: 7,
+                                          textColor: theme.cardColor),
+                                    )
+                                  else
+                                    ...courseSections.map((s) {
+                                      int currentIndex =
+                                          courseSections.indexOf(s);
 
-                                        return Column(
-                                          children: [
-                                            inkWell(
-                                              onTap: () {
-                                                setState(() {
-                                                  if (sectionIndex ==
-                                                      currentIndex) {
-                                                    sectionIndex = null;
-                                                  } else {
-                                                    sectionIndex = currentIndex;
-                                                  }
-                                                });
-                                              },
-                                              child: CP(
-                                                v: 8,
-                                                child: Row(
-                                                  children: [
-                                                    Expanded(
-                                                      child: Text(
-                                                        "${CustomStrings.section} ${currentIndex + 1} - ${s.name}",
-                                                        style: TextStyle(
-                                                          fontSize: 16,
-                                                          fontWeight:
-                                                              FontWeight.normal,
-                                                          color:
-                                                              theme.cardColor,
-                                                        ),
+                                      return Column(
+                                        children: [
+                                          inkWell(
+                                            onTap: () {
+                                              setState(() {
+                                                if (sectionIndex ==
+                                                    currentIndex) {
+                                                  sectionIndex = null;
+                                                } else {
+                                                  sectionIndex = currentIndex;
+                                                }
+                                              });
+                                            },
+                                            child: CP(
+                                              v: 8,
+                                              h: 16,
+                                              child: Row(
+                                                children: [
+                                                  Expanded(
+                                                    child: Text(
+                                                      "${CustomStrings.section} ${currentIndex + 1} - ${s.name}",
+                                                      style: TextStyle(
+                                                        fontSize: 16,
+                                                        fontWeight:
+                                                            FontWeight.normal,
+                                                        color: theme.cardColor,
                                                       ),
                                                     ),
-                                                    sizeW10(),
-                                                    Icon(
-                                                      sectionIndex ==
-                                                              currentIndex
-                                                          ? Icons.remove
-                                                          : Icons.add,
-                                                      color: theme.hintColor,
-                                                      size: 24,
-                                                    ),
-                                                  ],
-                                                ),
+                                                  ),
+                                                  sizeW10(),
+                                                  Icon(
+                                                    sectionIndex == currentIndex
+                                                        ? Icons.remove
+                                                        : Icons.add,
+                                                    color: theme.hintColor,
+                                                    size: 24,
+                                                  ),
+                                                ],
                                               ),
                                             ),
-                                            if (sectionIndex ==
-                                                currentIndex) ...[
-                                              Column(
-                                                children:
-                                                    s.lessons.map((lesson) {
-                                                  if (lesson.type
-                                                          .toLowerCase() ==
-                                                      "video") {
-                                                    return VideoSection(
-                                                        number: int.parse(
-                                                            lesson.sortNumber),
-                                                        title: lesson.name,
-                                                        onTap: (val) =>
-                                                            onLessonClicked(
-                                                                val, lesson),
-                                                        duration: lesson
-                                                            .duration
-                                                            .toString());
-                                                  } else if (lesson.type
-                                                          .toLowerCase() ==
-                                                      "docs") {
-                                                    return ArticleSection(
-                                                        number: int.parse(
-                                                            lesson.sortNumber),
-                                                        title: lesson.name,
-                                                        onTap: (val) =>
-                                                            onLessonClicked(
-                                                                val, lesson),
-                                                        duration: lesson
-                                                            .duration
-                                                            .toString());
-                                                  } else if (lesson.type
-                                                          .toLowerCase() ==
-                                                      "quiz") {
-                                                    return QuizSection(
-                                                        number: int.parse(
-                                                            lesson.sortNumber),
-                                                        title: lesson.name,
-                                                        onTap: (val) =>
-                                                            onLessonClicked(
-                                                                val, lesson));
-                                                  } else {
-                                                    return SizedBox.shrink();
-                                                  }
-                                                }).toList(),
-                                              ),
-                                            ],
+                                          ),
+                                          if (sectionIndex == currentIndex) ...[
+                                            Column(
+                                              children: s.lessons.map((lesson) {
+                                                if (lesson.type.toLowerCase() ==
+                                                    "video") {
+                                                  return DetailsVideoSection(
+                                                    isSelected:
+                                                        getLessonSelected(
+                                                            s.name,
+                                                            lesson.name),
+                                                    isCompleted:
+                                                        lesson.completed,
+                                                    number: int.parse(
+                                                        lesson.sortNumber),
+                                                    title: lesson.name,
+                                                    onTap: (val) =>
+                                                        onLessonClicked(
+                                                            val, s, lesson),
+                                                    duration:
+                                                        lesson.duration.toInt(),
+                                                  );
+                                                } else if (lesson.type
+                                                        .toLowerCase() ==
+                                                    "docs") {
+                                                  return DetailsArticleSection(
+                                                      isSelected:
+                                                          getLessonSelected(
+                                                              s.name,
+                                                              lesson.name),
+                                                      isCompleted:
+                                                          lesson.completed,
+                                                      number: int.parse(
+                                                          lesson.sortNumber),
+                                                      title: lesson.name,
+                                                      onTap: (val) =>
+                                                          onLessonClicked(
+                                                              val, s, lesson),
+                                                      duration: lesson.duration
+                                                          .toString());
+                                                } else if (lesson.type
+                                                        .toLowerCase() ==
+                                                    "quiz") {
+                                                  return DetailsQuizSection(
+                                                      isSelected: getLessonSelected(
+                                                          s.name, lesson.name),
+                                                      hasTimeLimit: lesson
+                                                          .quiz!.hasTimeLimit,
+                                                      duration: lesson
+                                                          .quiz!.duration
+                                                          .toInt(),
+                                                      isCompleted:
+                                                          lesson.completed,
+                                                      number: int.parse(
+                                                          lesson.sortNumber),
+                                                      title: lesson.name,
+                                                      onTap: (val) =>
+                                                          onLessonClicked(
+                                                              val, s, lesson));
+                                                } else {
+                                                  return SizedBox.shrink();
+                                                }
+                                              }).toList(),
+                                            ),
                                           ],
-                                        );
-                                      }),
-                                  ],
-                                ),
+                                        ],
+                                      );
+                                    }),
+                                ],
                               ),
                               // * course details
                               Container(
@@ -297,7 +345,7 @@ class _MyLearningDetailedScreenState extends State<MyLearningDetailedScreenTemp>
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
                         text(
-                            text: "Failed to load data",
+                            text: CustomStrings.err_course_details_load,
                             fontSize: 20,
                             textColor: theme.cardColor),
                         sizeH25(),

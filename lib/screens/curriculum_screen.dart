@@ -86,6 +86,7 @@ class _CurriculumScreenState extends State<CurriculumScreen>
                               children: s.lessons.map((lecture) {
                                 if (lecture.type.toLowerCase() == "video") {
                                   return VideoSection(
+                                      isCompleted: false,
                                       number: int.parse(lecture.sortNumber),
                                       title: lecture.name,
                                       onTap: (val) {},
@@ -93,6 +94,7 @@ class _CurriculumScreenState extends State<CurriculumScreen>
                                 } else if (lecture.type.toLowerCase() ==
                                     "docs") {
                                   return ArticleSection(
+                                      isCompleted: false,
                                       number: int.parse(lecture.sortNumber),
                                       title: lecture.name,
                                       onTap: (val) {},
@@ -100,6 +102,7 @@ class _CurriculumScreenState extends State<CurriculumScreen>
                                 } else if (lecture.type.toLowerCase() ==
                                     "quiz") {
                                   return QuizSection(
+                                      isCompleted: false,
                                       number: int.parse(lecture.sortNumber),
                                       title: lecture.name,
                                       onTap: (val) {});

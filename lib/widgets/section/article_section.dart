@@ -1,17 +1,19 @@
 import 'package:udemy_x_ho_growth/utilities/package_export.dart';
 
-class ArticleSection extends StatelessWidget with text_with_button {
+class ArticleSection extends StatelessWidget with text_with_button, utils {
   const ArticleSection(
       {super.key,
       required this.number,
       required this.title,
       required this.onTap,
-      required this.duration});
+      required this.duration,
+      required this.isCompleted});
 
   final int number;
   final String title;
   final Function(int) onTap;
   final String duration;
+  final bool isCompleted;
 
   @override
   Widget build(BuildContext context) {
@@ -30,9 +32,26 @@ class ArticleSection extends StatelessWidget with text_with_button {
               fontSize: 18,
             ),
           ),
-          title: Text(
-            title,
-            style: TextStyle(color: theme.cardColor),
+          title: Row(
+            children: [
+              isCompleted
+                  ? Padding(
+                      padding: const EdgeInsets.only(right: 5),
+                      child: Icon(
+                        Icons.check_circle_outline_outlined,
+                        color: CustomColors.primaryColor,
+                        size: 20,
+                      ),
+                    )
+                  : Container(),
+              Expanded(
+                  child: text(
+                text: title,
+                maxLines: 2,
+                fontSize: 16,
+                textColor: theme.cardColor,
+              ))
+            ],
           ),
           subtitle: Text(
             "Article",

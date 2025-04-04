@@ -243,6 +243,12 @@ class Navigation {
     return Navigator.pushReplacementNamed(navigatorContext, routeName);
   }
 
+  // provide arguments
+  static pushNamedReplacementArgs(String routeName, Object? arguments) {
+    return Navigator.pushReplacementNamed(navigatorContext, routeName,
+        arguments: arguments);
+  }
+
   static pushNamedAndRemoveUntil(String routeName) {
     return Navigator.pushNamedAndRemoveUntil(
         navigatorContext, routeName, (Route<dynamic> route) => false);

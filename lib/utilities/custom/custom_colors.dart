@@ -15,4 +15,5 @@ class CustomColors {
   static Color buttonDisable = Colors.grey.shade300;
   static Color indicator = Colors.white54;
   static Color imageBlendColor = const Color.fromARGB(71, 0, 0, 0);
+  static Color lessonSelected = Color(0xFFfff9e3);
 }

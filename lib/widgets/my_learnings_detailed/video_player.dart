@@ -19,8 +19,8 @@ class _VideoPlayerWidgetState extends State<VideoPlayerWidget>
     super.initState();
 
     flickManager = FlickManager(
-      videoPlayerController:
-          VideoPlayerController.asset('assets/video/sample.mp4'),
+      videoPlayerController: VideoPlayerController.networkUrl(Uri.parse(
+          'https://videos.pexels.com/video-files/3209298/3209298-uhd_2560_1440_25fps.mp4')),
       autoPlay: false,
     );
   }

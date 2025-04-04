@@ -21,6 +21,8 @@ class CustomStrings {
   static String permission_desined = "Storage Permission denied";
   static String document_downloaded = "Document downloaded";
   static String err_document_downloaded = "Failed to download document";
+  static String err_course_details_load = "Failed to course details";
+  static String view_quiz = "Quick Quiz: Test Your Knowledge!";
 
   // * COURSE TYPES
   static String recorded_course_slug = "recorded-course";

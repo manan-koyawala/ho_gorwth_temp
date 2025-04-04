@@ -745,7 +745,11 @@ class _SignUpScreenState extends State<SignUpScreen> {
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 const SizedBox(height: 50),
-                Image.asset(CustomImages.app_logo_dark, height: 50),
+                Image.asset(
+                    theme.brightness == Brightness.light
+                        ? CustomImages.app_logo_dark
+                        : CustomImages.app_logo_light,
+                    height: 50),
                 const SizedBox(height: 20),
                 Image.asset(CustomImages.login_asset, height: 150),
                 const SizedBox(height: 30),

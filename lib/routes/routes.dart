@@ -6,9 +6,12 @@ import 'package:udemy_x_ho_growth/screens/quiz/quiz_result.dart';
 import 'package:udemy_x_ho_growth/utilities/package_export.dart';
 import 'package:udemy_x_ho_growth/screens/my_profile_screen.dart';
 import 'package:udemy_x_ho_growth/screens/quiz/quiz_questions.dart';
+import 'package:udemy_x_ho_growth/screens/quiz/quiz_rules_temp.dart';
 import 'package:udemy_x_ho_growth/screens/read_document_screen.dart';
+import 'package:udemy_x_ho_growth/screens/quiz/quiz_result_temp.dart';
 import 'package:udemy_x_ho_growth/screens/payment_history_screen.dart';
 import 'package:udemy_x_ho_growth/screens/change_password_screen.dart';
+import 'package:udemy_x_ho_growth/screens/quiz/quiz_questions_temp.dart';
 import 'package:udemy_x_ho_growth/screens/course_enroll_success_screen.dart';
 import 'package:udemy_x_ho_growth/screens/my_learnings/my_learning_detailed_screen.dart';
 import 'package:udemy_x_ho_growth/screens/my_learnings/my_learning_detailed_screen_temp.dart';
@@ -37,8 +40,11 @@ const String paymentHistoryScreen = "payment_history_screen";
 const String aboutHoGrowthScreen = "about_hogrowth_screen";
 const String webView = "web_view";
 const String quizRulesScreen = "quiz_rules_screen";
+const String quizRulesScreenTemp = "quiz_rules_screen_temp";
 const String quizQuestionScreen = "quiz_questions_screen";
+const String quizQuestionScreenTemp = "quiz_questions_screen_temp";
 const String quizResultScreen = "quiz_result_screen";
+const String quizResultScreenTemp = "quiz_result_screen_temp";
 const String courseEnrollSuccessScreen = "course_enroll_success_screen";
 const String readDocumentScreen = "read_document_screen";
 const String test = "test";
@@ -93,6 +99,7 @@ MaterialPageRoute<dynamic> contoller(RouteSettings routes) {
         course_id: args!["courseId"],
         courseName: args["courseName"],
         courseAuthor: args["courseAuthor"],
+        imageUrl: args["imageUrl"],
       ));
     case notificationScreen:
       return Navigation.route(NotificationScreen());
@@ -113,12 +120,32 @@ MaterialPageRoute<dynamic> contoller(RouteSettings routes) {
       ));
     case quizRulesScreen:
       return Navigation.route(QuizRulesScreen());
+    case quizRulesScreenTemp:
+      final args = routes.arguments as Map?;
+      return Navigation.route(
+        QuizRulesScreenTemp(
+          quizDetails: args!["quiz"],
+        ),
+      );
+
     case quizQuestionScreen:
       return Navigation.route(QuizQuestionsScreen());
+    case quizQuestionScreenTemp:
+      final args = routes.arguments as Map?;
+
+      return Navigation.route(QuizQuestionsScreenTemp(
+        quizDetails: args!["quizDetails"],
+      ));
     case quizResultScreen:
       final args = routes.arguments as Map?;
       return Navigation.route(QuizResultScreen(
         questions: args![CustomStrings.questions.toLowerCase()],
+      ));
+    case quizResultScreenTemp:
+      final args = routes.arguments as Map?;
+      return Navigation.route(QuizResultScreenTemp(
+        questions: args![CustomStrings.questions.toLowerCase()],
+        quizDetails: args["quizDetails"],
       ));
     case courseEnrollSuccessScreen:
       final args = routes.arguments as Map?;

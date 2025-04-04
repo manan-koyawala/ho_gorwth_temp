@@ -239,10 +239,12 @@ class MyCourseDetailsQuestions {
   final int questionOrder;
   final int mark;
   final String id;
+  final String selectedAnswer;
   final List<MyCourseDetailsOptions> options;
 
   MyCourseDetailsQuestions(
       {required this.answers,
+      required this.selectedAnswer,
       required this.duration,
       required this.hasMultipleAnswers,
       required this.quizId,
@@ -260,6 +262,7 @@ class MyCourseDetailsQuestions {
         .toList();
 
     return MyCourseDetailsQuestions(
+      selectedAnswer: "",
       answers: List<String>.from(json['answers']),
       duration: json["duration"] == null ? 0.0 : json["duration"].toDouble(),
       hasMultipleAnswers: json["hasMultipleAnswers"] ?? false,
@@ -270,6 +273,34 @@ class MyCourseDetailsQuestions {
       mark: json["mark"] ?? 0,
       id: json["id"] ?? "",
       options: optionssList,
+    );
+  }
+
+  MyCourseDetailsQuestions copyWith({
+    List<String>? answers,
+    double? duration,
+    bool? hasMultipleAnswers,
+    String? quizId,
+    List<String>? questionImages,
+    String? question,
+    int? questionOrder,
+    int? mark,
+    String? id,
+    List<MyCourseDetailsOptions>? options,
+    String? selectedAnswer,
+  }) {
+    return MyCourseDetailsQuestions(
+      selectedAnswer: selectedAnswer ?? this.selectedAnswer,
+      answers: answers ?? this.answers,
+      duration: duration ?? this.duration,
+      hasMultipleAnswers: hasMultipleAnswers ?? this.hasMultipleAnswers,
+      quizId: quizId ?? this.quizId,
+      questionImages: questionImages ?? this.questionImages,
+      question: question ?? this.question,
+      questionOrder: questionOrder ?? this.questionOrder,
+      mark: mark ?? this.mark,
+      id: id ?? this.id,
+      options: options ?? this.options,
     );
   }
 }

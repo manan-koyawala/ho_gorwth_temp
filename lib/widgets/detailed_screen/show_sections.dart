@@ -86,15 +86,18 @@ class _ShowSectionsState extends State<ShowSections>
                                 number: int.parse(lecture.sortNumber),
                                 title: lecture.name,
                                 onTap: (val) {},
+                                isCompleted: false,
                                 duration: lecture.duration.toString());
                           } else if (lecture.type.toLowerCase() == "docs") {
                             return ArticleSection(
                                 number: int.parse(lecture.sortNumber),
                                 title: lecture.name,
                                 onTap: (val) {},
+                                isCompleted: false,
                                 duration: lecture.duration.toString());
                           } else if (lecture.type.toLowerCase() == "quiz") {
                             return QuizSection(
+                                isCompleted: false,
                                 number: int.parse(lecture.sortNumber),
                                 title: lecture.name,
                                 onTap: (val) {});

@@ -55,6 +55,13 @@ dependencies:
   syncfusion_flutter_pdfviewer: ^28.2.12
   syncfusion_flutter_core: ^28.2.12
   dio: ^5.8.0+1
+  flutter_launcher_icons: ^0.14.3
+
+flutter_launcher_icons:
+  android: "launcher_icon"
+  ios: true
+  image_path: "assets/icons/app_icon.png"
+  min_sdk_android: 16 # android min sdk min:16, default 21
 
 dev_dependencies:
   flutter_test:
