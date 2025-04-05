@@ -1,10 +1,15 @@
 import 'package:udemy_x_ho_growth/utilities/package_export.dart';
 
 class QuizViwerTemp extends StatelessWidget with text_with_button, utils {
-  const QuizViwerTemp({super.key, required this.url, required this.onTap});
+  const QuizViwerTemp(
+      {super.key,
+      required this.url,
+      required this.onTap,
+      this.showBack = false});
 
   final String url;
   final VoidCallback onTap;
+  final bool showBack;
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -55,14 +60,16 @@ class QuizViwerTemp extends StatelessWidget with text_with_button, utils {
             ],
           ),
         ),
-        iconButton(
-            onTap: () {
-              Navigation.pop();
-            },
-            icon: Icon(
-              Icons.arrow_back,
-              color: white,
-            )),
+        showBack
+            ? iconButton(
+                onTap: () {
+                  Navigation.pop();
+                },
+                icon: Icon(
+                  Icons.arrow_back,
+                  color: white,
+                ))
+            : Container(),
       ],
     );
   }

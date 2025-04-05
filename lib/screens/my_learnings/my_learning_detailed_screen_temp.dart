@@ -149,6 +149,9 @@ class _MyLearningDetailedScreenState extends State<MyLearningDetailedScreenTemp>
                     return Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
+                        CustomAppBar(
+                          showBack: true,
+                        ),
                         type == ContentType.video
                             ? VideoPlayerWidget()
                             : type == ContentType.document
@@ -319,16 +322,7 @@ class _MyLearningDetailedScreenState extends State<MyLearningDetailedScreenTemp>
                                 ],
                               ),
                               // * course details
-                              Container(
-                                alignment: Alignment.center,
-                                child: text(
-                                    maxLines: 2,
-                                    text: "Course other details",
-                                    fontSize: 20,
-                                    textAlign: TextAlign.center,
-                                    fontWeight: 7,
-                                    textColor: theme.cardColor),
-                              )
+                              _buildMoreSection(),
                             ],
                           ),
                         ),
@@ -366,6 +360,77 @@ class _MyLearningDetailedScreenState extends State<MyLearningDetailedScreenTemp>
                 },
               ),
             ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildMoreSection() {
+    return ListView(
+      children: [
+        _buildMoreItem(Icons.info_outline, "About this Course", () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => AboutCourseScreen(courseData: {
+                "title": "Master Python Programming",
+                "description": "Learn Python programming in just a few hours!",
+              }),
+            ),
+          );
+        }),
+        _buildMoreItem(Icons.school, "What you'll learn", () {
+          _showDialog(context, "What you'll learn", [
+            "The basics of Python programming language by examples.",
+            "Object-oriented programming concept (OOP).",
+            "Classes, objects, inheritance, garbage collection.",
+            "Advanced Python programming techniques."
+          ]);
+        }),
+        _buildMoreItem(Icons.library_books, "Course Includes", () {
+          _showDialog(context, "Course Includes", [
+            "19 Total hours on-demand video",
+            "Articles",
+            "Full lifetime access",
+            "Access on mobile, desktop, and TV",
+            "Certificate of completion"
+          ]);
+        }),
+        _buildMoreItem(Icons.info_outline, "Course Certificate", () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => CourseCertificate(course: {
+                "title": "Master Python Programming", // Example course data
+                "description": "Learn Python programming in just a few hours!"
+              }),
+            ),
+          );
+        }),
+        _buildMoreItem(
+          Icons.share,
+          "Share this Course",
+          () {},
+        ),
+      ],
+    );
+  }
+
+  Widget _buildMoreItem(IconData icon, String title, VoidCallback onTap) {
+    final theme = Theme.of(context);
+
+    return inkWell(
+      onTap: onTap,
+      child: ListTile(
+        leading: Icon(
+          icon,
+          color: theme.cardColor,
+        ),
+        title: Text(
+          title,
+          style: TextStyle(
+            color: theme.cardColor,
           ),
         ),
       ),

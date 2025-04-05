@@ -1,10 +1,12 @@
 import 'package:udemy_x_ho_growth/utilities/package_export.dart';
 
 class DocumentViewerTemp extends StatelessWidget with text_with_button, utils {
-  const DocumentViewerTemp({super.key, this.onTap, required this.url});
+  const DocumentViewerTemp(
+      {super.key, this.onTap, required this.url, this.showBack = false});
 
   final VoidCallback? onTap;
   final String url;
+  final bool showBack;
 
   @override
   Widget build(BuildContext context) {
@@ -56,14 +58,16 @@ class DocumentViewerTemp extends StatelessWidget with text_with_button, utils {
             ],
           ),
         ),
-        iconButton(
-            onTap: () {
-              Navigation.pop();
-            },
-            icon: Icon(
-              Icons.arrow_back,
-              color: white,
-            )),
+        showBack
+            ? iconButton(
+                onTap: () {
+                  Navigation.pop();
+                },
+                icon: Icon(
+                  Icons.arrow_back,
+                  color: white,
+                ))
+            : Container(),
       ],
     );
   }

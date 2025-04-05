@@ -4,7 +4,9 @@ import 'package:flick_video_player/flick_video_player.dart';
 import 'package:udemy_x_ho_growth/utilities/package_export.dart';
 
 class VideoPlayerWidget extends StatefulWidget {
-  const VideoPlayerWidget({super.key});
+  const VideoPlayerWidget({super.key, this.showBack = false});
+
+  final bool showBack;
 
   @override
   State<VideoPlayerWidget> createState() => _VideoPlayerWidgetState();
@@ -52,17 +54,19 @@ class _VideoPlayerWidgetState extends State<VideoPlayerWidget>
         // Overlay container for the video
 
         // Back button
-        Positioned(
-          child: iconButton(
-            onTap: () {
-              Navigation.pop();
-            },
-            icon: Icon(
-              Icons.arrow_back,
-              color: white,
-            ),
-          ),
-        ),
+        widget.showBack
+            ? Positioned(
+                child: iconButton(
+                  onTap: () {
+                    Navigation.pop();
+                  },
+                  icon: Icon(
+                    Icons.arrow_back,
+                    color: white,
+                  ),
+                ),
+              )
+            : Container(),
       ],
     );
   }
