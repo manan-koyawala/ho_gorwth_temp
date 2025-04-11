@@ -8,6 +8,7 @@ class SplashScreenCubit extends Cubit<bool> {
 
   void checkUserIsLoggedIn() async {
     await Future.delayed(const Duration(milliseconds: 1500));
+    printDebug(">>> userToken ${CommonSharedPreferences.getUserToken()}");
     if (CommonSharedPreferences.getIntro()) {
       if (CommonSharedPreferences.getUserToken().isEmpty) {
         Navigation.pushNamedReplacement(signInScreen);

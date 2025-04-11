@@ -40,3 +40,11 @@ String formatQuizTime(int seconds) {
 Color getLessonSelectedColor(bool isLightMode) {
   return isLightMode ? CustomColors.lessonSelected : CustomColors.greyDark;
 }
+
+String formatMarks(double marks) {
+  return marks % 1 == 0 ? marks.toInt().toString() : marks.toStringAsFixed(1);
+}
+
+String formatProgress(double marks) {
+  return marks % 1 == 0 ? marks.toInt().toString() : marks.toStringAsFixed(2);
+}

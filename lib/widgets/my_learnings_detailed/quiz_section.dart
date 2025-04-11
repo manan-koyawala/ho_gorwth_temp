@@ -9,7 +9,8 @@ class DetailsQuizSection extends StatelessWidget with text_with_button, utils {
       required this.isCompleted,
       required this.duration,
       required this.hasTimeLimit,
-      required this.isSelected});
+      required this.isSelected,
+      required this.isLock});
 
   final int number;
   final String title;
@@ -18,6 +19,7 @@ class DetailsQuizSection extends StatelessWidget with text_with_button, utils {
   final int duration;
   final bool hasTimeLimit;
   final bool isSelected;
+  final bool isLock;
 
   @override
   Widget build(BuildContext context) {
@@ -69,7 +71,12 @@ class DetailsQuizSection extends StatelessWidget with text_with_button, utils {
                   : "Quiz - ${formatTime(duration)} min",
               style: TextStyle(color: theme.focusColor),
             ),
-            trailing: Icon(Icons.quiz, color: theme.hintColor),
+            trailing: isLock
+                ? Icon(
+                    Icons.lock,
+                    color: theme.hintColor,
+                  )
+                : Icon(Icons.quiz, color: theme.hintColor),
           ),
         ),
       ),

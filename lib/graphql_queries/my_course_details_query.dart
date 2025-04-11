@@ -26,6 +26,10 @@ class MyCourseDetailsQuery {
         hasCertificate
         name
         progressPercentage
+        courseType{
+          slug
+          name
+        }
         images{
           original
         }
@@ -41,6 +45,7 @@ class MyCourseDetailsQuery {
           introduction
           sortNumber
           lessons{
+            sectionId
             description
             duration
             id
@@ -53,6 +58,7 @@ class MyCourseDetailsQuery {
             isLock
             meetingUrl
             quiz{
+              eligibleMarksForCertificate
               duration
               hasTimeLimit
               id

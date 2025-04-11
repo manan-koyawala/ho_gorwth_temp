@@ -30,4 +30,10 @@ class CustomImages {
   static String forgetpassword_asset = "assets/images/forgetpassword_asset.png";
   static String verify_asset = "assets/images/verify_asset.png";
   static String otp_asset = "assets/images/otp_asset.png";
+  static String quiz_result_loading =
+      "assets/animation/quiz_result_loading.json";
+  static String quiz_result_loading1 =
+      "assets/animation/quiz_result_loading_1.json";
+  static String quiz_result_loading2 =
+      "assets/animation/quiz_result_loading_2.json";
 }

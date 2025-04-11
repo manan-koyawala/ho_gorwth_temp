@@ -56,6 +56,7 @@ dependencies:
   syncfusion_flutter_core: ^28.2.12
   dio: ^5.8.0+1
   flutter_launcher_icons: ^0.14.3
+  lottie: ^3.3.1
 
 flutter_launcher_icons:
   android: "launcher_icon"
@@ -77,6 +78,7 @@ flutter:
     - assets/fonts/
     - assets/images/
     - assets/video/
+    - assets/animation/
     - .env
 
   fonts:

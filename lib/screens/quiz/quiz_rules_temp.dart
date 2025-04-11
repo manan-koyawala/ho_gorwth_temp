@@ -2,9 +2,17 @@ import 'package:udemy_x_ho_growth/utilities/package_export.dart';
 import 'package:udemy_x_ho_growth/models/my_course_details_model.dart';
 
 class QuizRulesScreenTemp extends StatelessWidget with text_with_button, utils {
-  const QuizRulesScreenTemp({super.key, required this.quizDetails});
+  const QuizRulesScreenTemp(
+      {super.key,
+      required this.quizDetails,
+      required this.courseId,
+      required this.sectionId,
+      required this.lessonId});
 
   final MyCourseDetailsQuiz quizDetails;
+  final String courseId;
+  final String sectionId;
+  final String lessonId;
 
   @override
   Widget build(BuildContext context) {
@@ -95,8 +103,12 @@ class QuizRulesScreenTemp extends StatelessWidget with text_with_button, utils {
             child: ThemeButton(
               borderRadius: 5,
               onTap: () {
-                Navigation.pushNamedReplacementArgs(
-                    quizQuestionScreenTemp, {"quizDetails": quizDetails});
+                Navigation.pushNamedReplacementArgs(quizQuestionScreenTemp, {
+                  "quizDetails": quizDetails,
+                  "courseId": courseId,
+                  "sectionId": sectionId,
+                  "lessonId": lessonId,
+                });
               },
               label: CustomStrings.start_quiz,
             ),

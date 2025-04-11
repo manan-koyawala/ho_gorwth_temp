@@ -8,7 +8,8 @@ class DetailsVideoSection extends StatelessWidget with text_with_button, utils {
       required this.onTap,
       required this.duration,
       required this.isCompleted,
-      required this.isSelected});
+      required this.isSelected,
+      required this.isLock});
 
   final int number;
   final String title;
@@ -16,6 +17,7 @@ class DetailsVideoSection extends StatelessWidget with text_with_button, utils {
   final int duration;
   final bool isCompleted;
   final bool isSelected;
+  final bool isLock;
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -65,7 +67,12 @@ class DetailsVideoSection extends StatelessWidget with text_with_button, utils {
               "Video - ${formatTime(duration)} mins",
               style: TextStyle(color: theme.focusColor),
             ),
-            trailing: Icon(Icons.play_circle_outline, color: theme.hintColor),
+            trailing: isLock
+                ? Icon(
+                    Icons.lock,
+                    color: theme.hintColor,
+                  )
+                : Icon(Icons.play_circle_outline, color: theme.hintColor),
           ),
         ),
       ),

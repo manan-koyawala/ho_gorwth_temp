@@ -60,6 +60,10 @@ class CustomStrings {
   static String city = "City";
   static String pincode = "Pincode";
 
+  // * Quiz result
+  static String err_load_quiz_result = "Failed to load Quiz result";
+  static String refresh_result = "Refresh result";
+
   // * Quiz rules
   static String quiz = "Quiz";
   static String questions = "Questions";

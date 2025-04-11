@@ -5,7 +5,6 @@ import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:udemy_x_ho_growth/models/my_course_model.dart';
 import 'package:udemy_x_ho_growth/utilities/package_export.dart';
-import 'package:udemy_x_ho_growth/utilities/custom/common_loader.dart';
 import 'package:udemy_x_ho_growth/controllers/bloc/my_course/my_course_bloc.dart';
 import 'package:udemy_x_ho_growth/controllers/bloc/my_course/my_course_state.dart';
 import 'package:udemy_x_ho_growth/controllers/bloc/my_course/my_course_event.dart';

@@ -9,7 +9,8 @@ class DetailsArticleSection extends StatelessWidget
       required this.onTap,
       required this.duration,
       required this.isCompleted,
-      required this.isSelected});
+      required this.isSelected,
+      required this.isLock});
 
   final int number;
   final String title;
@@ -17,6 +18,7 @@ class DetailsArticleSection extends StatelessWidget
   final String duration;
   final bool isCompleted;
   final bool isSelected;
+  final bool isLock;
 
   @override
   Widget build(BuildContext context) {
@@ -66,7 +68,12 @@ class DetailsArticleSection extends StatelessWidget
               "Article",
               style: TextStyle(color: theme.focusColor),
             ),
-            trailing: Icon(Icons.description, color: theme.hintColor),
+            trailing: isLock
+                ? Icon(
+                    Icons.lock,
+                    color: theme.hintColor,
+                  )
+                : Icon(Icons.description, color: theme.hintColor),
           ),
         ),
       ),

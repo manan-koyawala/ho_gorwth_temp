@@ -55,10 +55,12 @@ class MyCourseDetailsOtherDetails {
   final String name;
   final bool hasCertificate;
   final double progressPercentage;
+  final CourseType courseType;
   final List<Images> images;
   final List<MyCourseDetailsSection> sections;
 
   MyCourseDetailsOtherDetails({
+    required this.courseType,
     required this.hasCertificate,
     required this.sections,
     required this.name,
@@ -83,6 +85,7 @@ class MyCourseDetailsOtherDetails {
       images: images,
       hasCertificate: json["hasCertificate"] ?? false,
       sections: sections,
+      courseType: CourseType.fromJson(json["courseType"]),
     );
   }
 }
@@ -126,9 +129,28 @@ class MyCourseDetailsSection {
         "name": name,
         "sortNumber": sortNumber,
       };
+
+  MyCourseDetailsSection copyWith({
+    bool? completed,
+    String? name,
+    String? id,
+    String? introduction,
+    String? sortNumber,
+    List<MyCourseDetailsLesson>? lessons,
+  }) {
+    return MyCourseDetailsSection(
+      completed: completed ?? this.completed,
+      name: name ?? this.name,
+      id: id ?? this.id,
+      introduction: introduction ?? this.introduction,
+      sortNumber: sortNumber ?? this.sortNumber,
+      lessons: lessons ?? this.lessons,
+    );
+  }
 }
 
 class MyCourseDetailsLesson {
+  final String sectionId;
   final String description;
   final double duration;
   final String id;
@@ -155,10 +177,12 @@ class MyCourseDetailsLesson {
     required this.type,
     required this.sortNumber,
     required this.quiz,
+    required this.sectionId,
   });
 
   factory MyCourseDetailsLesson.fromJson(Map<String, dynamic> json) {
     return MyCourseDetailsLesson(
+      sectionId: json["sectionId"] ?? "",
       description: json["description"] ?? "",
       duration: json["duration"] == null ? 0.0 : json["duration"].toDouble(),
       id: json["id"] ?? "",
@@ -185,9 +209,42 @@ class MyCourseDetailsLesson {
         "type": type,
         "sortNumber": sortNumber,
       };
+
+  MyCourseDetailsLesson copyWith({
+    bool? completed,
+    String? contentUrl,
+    bool? isLock,
+    String? meetingUrl,
+    String? description,
+    double? duration,
+    String? id,
+    String? introduction,
+    String? name,
+    String? type,
+    String? sortNumber,
+    MyCourseDetailsQuiz? quiz,
+    String? sectionId,
+  }) {
+    return MyCourseDetailsLesson(
+      completed: completed ?? this.completed,
+      contentUrl: contentUrl ?? this.contentUrl,
+      isLock: isLock ?? this.isLock,
+      meetingUrl: meetingUrl ?? this.meetingUrl,
+      description: description ?? this.description,
+      duration: duration ?? this.duration,
+      id: id ?? this.id,
+      introduction: introduction ?? this.introduction,
+      name: name ?? this.name,
+      type: type ?? this.type,
+      sortNumber: sortNumber ?? this.sortNumber,
+      quiz: quiz ?? this.quiz,
+      sectionId: sectionId ?? this.sectionId,
+    );
+  }
 }
 
 class MyCourseDetailsQuiz {
+  final int eligibleMarksForCertificate;
   final double duration;
   final bool hasTimeLimit;
   final String id;
@@ -199,6 +256,7 @@ class MyCourseDetailsQuiz {
   final List<MyCourseDetailsQuestions> questions;
 
   MyCourseDetailsQuiz({
+    required this.eligibleMarksForCertificate,
     required this.duration,
     required this.hasTimeLimit,
     required this.id,
@@ -216,6 +274,7 @@ class MyCourseDetailsQuiz {
         .map((lesson) => MyCourseDetailsQuestions.fromJson(lesson))
         .toList();
     return MyCourseDetailsQuiz(
+      eligibleMarksForCertificate: json["eligibleMarksForCertificate"] ?? 0,
       duration: json["duration"] == null ? 0.0 : json["duration"].toDouble(),
       hasTimeLimit: json["hasTimeLimit"] ?? false,
       id: json["id"] ?? "",

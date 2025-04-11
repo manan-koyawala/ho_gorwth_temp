@@ -1,6 +1,7 @@
 import 'package:udemy_x_ho_growth/utilities/package_export.dart';
 import 'package:udemy_x_ho_growth/models/my_course_details_model.dart';
 import 'package:udemy_x_ho_growth/widgets/my_learnings_detailed/quiz_section.dart';
+import 'package:udemy_x_ho_growth/widgets/my_learnings_detailed/lesson_locked.dart';
 import 'package:udemy_x_ho_growth/widgets/my_learnings_detailed/video_section.dart';
 import 'package:udemy_x_ho_growth/widgets/my_learnings_detailed/article_section.dart';
 import 'package:udemy_x_ho_growth/widgets/my_learnings_detailed/quiz_viewer_temp.dart';
@@ -9,6 +10,9 @@ import 'package:udemy_x_ho_growth/screens/my_learnings/my_learning_detailed_shim
 import 'package:udemy_x_ho_growth/controllers/bloc/my_learning_details/my_learning_details_bloc.dart';
 import 'package:udemy_x_ho_growth/controllers/bloc/my_learning_details/my_learning_details_event.dart';
 import 'package:udemy_x_ho_growth/controllers/bloc/my_learning_details/my_learning_details_state.dart';
+import 'package:udemy_x_ho_growth/controllers/bloc/update_course_progress/update_course_progress_bloc.dart';
+import 'package:udemy_x_ho_growth/controllers/bloc/update_course_progress/update_course_progress_event.dart';
+import 'package:udemy_x_ho_growth/controllers/bloc/update_course_progress/update_course_progress_state.dart';
 
 class MyLearningDetailedScreenTemp extends StatefulWidget {
   const MyLearningDetailedScreenTemp(
@@ -41,15 +45,25 @@ class _MyLearningDetailedScreenState extends State<MyLearningDetailedScreenTemp>
     super.initState();
   }
 
+  List<MyCourseDetailsSection> courseSections = [];
+
   ContentType type = ContentType.video;
   MyCourseDetailsQuiz? quizDetails;
+
+  String updateSectionId = "";
+  String updateLessonId = "";
 
   // * Document download
   String contentUrl = "";
   String lessonName = "";
 
+  bool isLessonLock = false;
+
   // * select lesson
   String selectLesson = "";
+
+  // * course type slug (only recoded batch progress update)
+  String course_type_slug = "";
 
   onSectionSelect(String sN, String lN) {
     setState(() {
@@ -63,11 +77,16 @@ class _MyLearningDetailedScreenState extends State<MyLearningDetailedScreenTemp>
   }
 
   onDocumentDownload() {
+    updateProgress();
     Navigation.pushNamedArgs(readDocumentScreen, {
       "contentUrl": contentUrl,
       "courseName": widget.courseName,
       "lessonName": lessonName,
     });
+    context.read<UpdateCourseProgressBloc>().add(UpdateCourseProgressLoadEvent(
+        courseId: widget.course_id,
+        sectionId: updateSectionId,
+        lessonId: updateLessonId));
     printDebug(
         ">>> Document download details Url $contentUrl lessonName $lessonName");
   }
@@ -78,6 +97,7 @@ class _MyLearningDetailedScreenState extends State<MyLearningDetailedScreenTemp>
     ContentType newType;
     if (lesson.type == CustomStrings.lesson_type_video) {
       newType = ContentType.video;
+      chnageVideoDetails(lesson);
     } else if (lesson.type == CustomStrings.lesson_type_quiz) {
       newType = ContentType.quiz;
       changeQuizDetails(lesson);
@@ -94,15 +114,70 @@ class _MyLearningDetailedScreenState extends State<MyLearningDetailedScreenTemp>
 
   changeQuizDetails(MyCourseDetailsLesson lesson) {
     setState(() {
+      isLessonLock = lesson.isLock;
       quizDetails = lesson.quiz;
+      updateLessonId = lesson.id;
+      updateSectionId = lesson.sectionId;
     });
   }
 
   changeDocumentDetails(MyCourseDetailsLesson lesson) {
     setState(() {
+      isLessonLock = lesson.isLock;
       contentUrl = lesson.contentUrl;
       lessonName = lesson.name;
+      updateLessonId = lesson.id;
+      updateSectionId = lesson.sectionId;
     });
+  }
+
+  chnageVideoDetails(MyCourseDetailsLesson lesson) {
+    setState(() {
+      isLessonLock = lesson.isLock;
+      contentUrl = lesson.contentUrl;
+      updateLessonId = lesson.id;
+      updateSectionId = lesson.sectionId;
+    });
+    context.read<UpdateCourseProgressBloc>().add(UpdateCourseProgressLoadEvent(
+        courseId: widget.course_id,
+        sectionId: updateSectionId,
+        lessonId: updateLessonId));
+
+    updateProgress();
+  }
+
+  // video and document
+  void updateProgress() {
+    printDebug(">>> course type slug $course_type_slug");
+    if (course_type_slug == CustomStrings.recorded_course_slug) {
+      printDebug(
+          ">>> update progress called sectionID $updateSectionId lessonId $updateLessonId");
+      int sectionIndex =
+          courseSections.indexWhere((s) => s.id == updateSectionId);
+      if (sectionIndex == -1) return;
+
+      int lessonIndex = courseSections[sectionIndex]
+          .lessons
+          .indexWhere((lesson) => lesson.id == updateLessonId);
+      if (lessonIndex == -1) return;
+
+      List<MyCourseDetailsLesson> updatedLessons =
+          List.from(courseSections[sectionIndex].lessons);
+      updatedLessons[lessonIndex] =
+          updatedLessons[lessonIndex].copyWith(completed: true);
+
+      bool allLessonsCompleted =
+          updatedLessons.every((lesson) => lesson.completed);
+
+      setState(() {
+        courseSections[sectionIndex] = courseSections[sectionIndex].copyWith(
+          completed: allLessonsCompleted,
+          lessons: updatedLessons,
+        );
+      });
+    } else {
+      printDebug(">>> Not a recorded course");
+    }
   }
 
   @override
@@ -125,237 +200,289 @@ class _MyLearningDetailedScreenState extends State<MyLearningDetailedScreenTemp>
             body: BlocProvider(
               create: (context) => MyCourseDetailsBloc()
                 ..add(MyCourseDetailsLoadEvent(course_id: widget.course_id)),
-              child: BlocConsumer<MyCourseDetailsBloc, MyCourseDetailsState>(
-                listener: (context, state) {},
-                builder: (context, state) {
-                  if (state is MyCourseDetailsLoadingState) {
-                    printDebug(">>> Loading... My course details");
-                    return MyLearningDetailsScreenShimmerEffect();
-                  } else if (state is MyCourseDetailsLoadedState) {
-                    printDebug(">>> GOT THE DATA");
-                    List<MyCourseDetailsRecords> myCourseDetailsModel =
-                        state.myCourseDetailsModel.getStudentCourses;
-                    // * There are not data for courses
-                    if (myCourseDetailsModel.isEmpty) {
-                      return text(
-                          text: "No course data found",
-                          fontSize: 20,
-                          textColor: theme.cardColor);
+              child: BlocConsumer<UpdateCourseProgressBloc,
+                  UpdateCourseProgressState>(
+                listener: (context, state) {
+                  if (state is UpdateCourseProgressLoadedState) {
+                    if (state.updateCourseProgressModel.upsertCourseProgress ==
+                        "true") {
+                      printDebug(">>> progress updated");
+                    } else {
+                      printDebug(">>> failed to update progress");
                     }
+                  }
+                },
+                builder: (context, state) {
+                  return BlocConsumer<MyCourseDetailsBloc,
+                      MyCourseDetailsState>(
+                    listener: (context, state) {},
+                    builder: (context, state) {
+                      if (state is MyCourseDetailsLoadingState) {
+                        printDebug(">>> Loading... My course details");
+                        return MyLearningDetailsScreenShimmerEffect();
+                      } else if (state is MyCourseDetailsLoadedState) {
+                        printDebug(">>> GOT THE DATA");
+                        List<MyCourseDetailsRecords> myCourseDetailsModel =
+                            state.myCourseDetailsModel.getStudentCourses;
+                        // * There are not data for courses
+                        if (myCourseDetailsModel.isEmpty) {
+                          return text(
+                              text: "No course data found",
+                              fontSize: 20,
+                              textColor: theme.cardColor);
+                        }
 
-                    List<MyCourseDetailsSection> courseSections =
-                        myCourseDetailsModel[0].courseDetails.sections;
+                        course_type_slug = myCourseDetailsModel[0]
+                            .courseDetails
+                            .courseType
+                            .slug;
+                        courseSections =
+                            myCourseDetailsModel[0].courseDetails.sections;
 
-                    return Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        CustomAppBar(
-                          showBack: true,
-                        ),
-                        type == ContentType.video
-                            ? VideoPlayerWidget()
-                            : type == ContentType.document
-                                ? DocumentViewerTemp(
-                                    onTap: () => onDocumentDownload(),
-                                    url: widget.imageUrl,
-                                  )
-                                : QuizViwerTemp(
-                                    url: widget.imageUrl,
-                                    onTap: () {
-                                      Navigation.pushNamedArgs(
-                                          quizRulesScreenTemp, {
-                                        "quiz": quizDetails,
-                                      });
-                                    },
-                                  ),
-                        Headers(
-                          courseName: widget.courseName,
-                          courseAuthors: widget.courseAuthor,
-                        ),
-                        TabBar(
-                          labelStyle: TextStyle(
-                              fontSize: 16, fontWeight: FontWeight.w700),
-                          splashFactory: NoSplash.splashFactory,
-                          indicatorColor: theme.hintColor,
-                          labelColor: theme.cardColor,
-                          indicatorSize: TabBarIndicatorSize.tab,
-                          indicatorWeight: 1,
-                          padding: const EdgeInsets.symmetric(vertical: 5),
-                          dividerColor: Colors.transparent,
-                          unselectedLabelColor: theme.focusColor,
-                          tabs: [
-                            Tab(text: CustomStrings.lecturesL),
-                            Tab(text: CustomStrings.more),
-                          ],
-                        ),
-                        sizeH10(),
-                        Expanded(
-                          child: TabBarView(
-                            children: [
-                              // * course sections
-                              ListView(
-                                children: [
-                                  if (courseSections.isEmpty)
-                                    CP(
-                                      v: 50,
-                                      child: text(
-                                          maxLines: 2,
-                                          text: CustomStrings.no_lessons_found,
-                                          fontSize: 20,
-                                          textAlign: TextAlign.center,
-                                          fontWeight: 7,
-                                          textColor: theme.cardColor),
-                                    )
-                                  else
-                                    ...courseSections.map((s) {
-                                      int currentIndex =
-                                          courseSections.indexOf(s);
+                        for (var section in courseSections) {
+                          section.lessons.sort((a, b) => int.parse(a.sortNumber)
+                              .compareTo(int.parse(b.sortNumber)));
+                        }
 
-                                      return Column(
-                                        children: [
-                                          inkWell(
+                        return Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            CustomAppBar(
+                              showBack: true,
+                            ),
+                            isLessonLock
+                                ? LessonLocked(url: widget.imageUrl)
+                                : type == ContentType.video
+                                    ? VideoPlayerWidget()
+                                    : type == ContentType.document
+                                        ? DocumentViewerTemp(
+                                            onTap: () => onDocumentDownload(),
+                                            url: widget.imageUrl,
+                                          )
+                                        : QuizViwerTemp(
+                                            url: widget.imageUrl,
                                             onTap: () {
-                                              setState(() {
-                                                if (sectionIndex ==
-                                                    currentIndex) {
-                                                  sectionIndex = null;
-                                                } else {
-                                                  sectionIndex = currentIndex;
-                                                }
+                                              Navigation.pushNamedArgs(
+                                                  quizRulesScreenTemp, {
+                                                "quiz": quizDetails,
+                                                "courseId": widget.course_id,
+                                                "sectionId": updateSectionId,
+                                                "lessonId": updateLessonId,
                                               });
                                             },
-                                            child: CP(
-                                              v: 8,
-                                              h: 16,
-                                              child: Row(
-                                                children: [
-                                                  Expanded(
-                                                    child: Text(
-                                                      "${CustomStrings.section} ${currentIndex + 1} - ${s.name}",
-                                                      style: TextStyle(
-                                                        fontSize: 16,
-                                                        fontWeight:
-                                                            FontWeight.normal,
-                                                        color: theme.cardColor,
-                                                      ),
-                                                    ),
-                                                  ),
-                                                  sizeW10(),
-                                                  Icon(
-                                                    sectionIndex == currentIndex
-                                                        ? Icons.remove
-                                                        : Icons.add,
-                                                    color: theme.hintColor,
-                                                    size: 24,
-                                                  ),
-                                                ],
-                                              ),
-                                            ),
                                           ),
-                                          if (sectionIndex == currentIndex) ...[
-                                            Column(
-                                              children: s.lessons.map((lesson) {
-                                                if (lesson.type.toLowerCase() ==
-                                                    "video") {
-                                                  return DetailsVideoSection(
-                                                    isSelected:
-                                                        getLessonSelected(
-                                                            s.name,
-                                                            lesson.name),
-                                                    isCompleted:
-                                                        lesson.completed,
-                                                    number: int.parse(
-                                                        lesson.sortNumber),
-                                                    title: lesson.name,
-                                                    onTap: (val) =>
-                                                        onLessonClicked(
-                                                            val, s, lesson),
-                                                    duration:
-                                                        lesson.duration.toInt(),
-                                                  );
-                                                } else if (lesson.type
-                                                        .toLowerCase() ==
-                                                    "docs") {
-                                                  return DetailsArticleSection(
-                                                      isSelected:
-                                                          getLessonSelected(
-                                                              s.name,
-                                                              lesson.name),
-                                                      isCompleted:
-                                                          lesson.completed,
-                                                      number: int.parse(
-                                                          lesson.sortNumber),
-                                                      title: lesson.name,
-                                                      onTap: (val) =>
-                                                          onLessonClicked(
-                                                              val, s, lesson),
-                                                      duration: lesson.duration
-                                                          .toString());
-                                                } else if (lesson.type
-                                                        .toLowerCase() ==
-                                                    "quiz") {
-                                                  return DetailsQuizSection(
-                                                      isSelected: getLessonSelected(
-                                                          s.name, lesson.name),
-                                                      hasTimeLimit: lesson
-                                                          .quiz!.hasTimeLimit,
-                                                      duration: lesson
-                                                          .quiz!.duration
-                                                          .toInt(),
-                                                      isCompleted:
-                                                          lesson.completed,
-                                                      number: int.parse(
-                                                          lesson.sortNumber),
-                                                      title: lesson.name,
-                                                      onTap: (val) =>
-                                                          onLessonClicked(
-                                                              val, s, lesson));
-                                                } else {
-                                                  return SizedBox.shrink();
-                                                }
-                                              }).toList(),
-                                            ),
-                                          ],
-                                        ],
-                                      );
-                                    }),
+                            Headers(
+                              courseName: widget.courseName,
+                              courseAuthors: widget.courseAuthor,
+                            ),
+                            TabBar(
+                              labelStyle: TextStyle(
+                                  fontSize: 16, fontWeight: FontWeight.w700),
+                              splashFactory: NoSplash.splashFactory,
+                              indicatorColor: theme.hintColor,
+                              labelColor: theme.cardColor,
+                              indicatorSize: TabBarIndicatorSize.tab,
+                              indicatorWeight: 1,
+                              padding: const EdgeInsets.symmetric(vertical: 5),
+                              dividerColor: Colors.transparent,
+                              unselectedLabelColor: theme.focusColor,
+                              tabs: [
+                                Tab(text: CustomStrings.lecturesL),
+                                Tab(text: CustomStrings.more),
+                              ],
+                            ),
+                            sizeH10(),
+                            Expanded(
+                              child: TabBarView(
+                                children: [
+                                  // * course sections
+                                  ListView(
+                                    children: [
+                                      if (courseSections.isEmpty)
+                                        CP(
+                                          v: 50,
+                                          child: text(
+                                              maxLines: 2,
+                                              text: CustomStrings
+                                                  .no_lessons_found,
+                                              fontSize: 20,
+                                              textAlign: TextAlign.center,
+                                              fontWeight: 7,
+                                              textColor: theme.cardColor),
+                                        )
+                                      else
+                                        ...courseSections.map((s) {
+                                          int currentIndex =
+                                              courseSections.indexOf(s);
+
+                                          return Column(
+                                            children: [
+                                              inkWell(
+                                                onTap: () {
+                                                  setState(() {
+                                                    if (sectionIndex ==
+                                                        currentIndex) {
+                                                      sectionIndex = null;
+                                                    } else {
+                                                      sectionIndex =
+                                                          currentIndex;
+                                                    }
+                                                  });
+                                                },
+                                                child: CP(
+                                                  v: 8,
+                                                  h: 16,
+                                                  child: Row(
+                                                    children: [
+                                                      Expanded(
+                                                        child: Text(
+                                                          "${CustomStrings.section} ${currentIndex + 1} - ${s.name}",
+                                                          style: TextStyle(
+                                                            fontSize: 16,
+                                                            fontWeight:
+                                                                FontWeight
+                                                                    .normal,
+                                                            color:
+                                                                theme.cardColor,
+                                                          ),
+                                                        ),
+                                                      ),
+                                                      sizeW10(),
+                                                      Icon(
+                                                        sectionIndex ==
+                                                                currentIndex
+                                                            ? Icons.remove
+                                                            : Icons.add,
+                                                        color: theme.hintColor,
+                                                        size: 24,
+                                                      ),
+                                                    ],
+                                                  ),
+                                                ),
+                                              ),
+                                              if (sectionIndex ==
+                                                  currentIndex) ...[
+                                                Column(
+                                                  children:
+                                                      s.lessons.map((lesson) {
+                                                    if (lesson.type
+                                                            .toLowerCase() ==
+                                                        "video") {
+                                                      return DetailsVideoSection(
+                                                        isLock: lesson.isLock,
+                                                        isSelected:
+                                                            getLessonSelected(
+                                                                s.name,
+                                                                lesson.name),
+                                                        isCompleted:
+                                                            lesson.completed,
+                                                        number: int.parse(
+                                                            lesson.sortNumber),
+                                                        title: lesson.name,
+                                                        onTap: (val) =>
+                                                            onLessonClicked(
+                                                                val, s, lesson),
+                                                        duration: lesson
+                                                            .duration
+                                                            .toInt(),
+                                                      );
+                                                    } else if (lesson.type
+                                                            .toLowerCase() ==
+                                                        "docs") {
+                                                      return DetailsArticleSection(
+                                                          isLock: lesson.isLock,
+                                                          isSelected:
+                                                              getLessonSelected(
+                                                                  s.name,
+                                                                  lesson.name),
+                                                          isCompleted:
+                                                              lesson.completed,
+                                                          number: int.parse(
+                                                              lesson
+                                                                  .sortNumber),
+                                                          title: lesson.name,
+                                                          onTap: (val) =>
+                                                              onLessonClicked(
+                                                                  val,
+                                                                  s,
+                                                                  lesson),
+                                                          duration: lesson
+                                                              .duration
+                                                              .toString());
+                                                    } else if (lesson.type
+                                                            .toLowerCase() ==
+                                                        "quiz") {
+                                                      return DetailsQuizSection(
+                                                          isLock: lesson.isLock,
+                                                          isSelected:
+                                                              getLessonSelected(
+                                                                  s.name,
+                                                                  lesson.name),
+                                                          hasTimeLimit: lesson
+                                                              .quiz!
+                                                              .hasTimeLimit,
+                                                          duration: lesson
+                                                              .quiz!.duration
+                                                              .toInt(),
+                                                          isCompleted:
+                                                              lesson.completed,
+                                                          number: int.parse(
+                                                              lesson
+                                                                  .sortNumber),
+                                                          title: lesson.name,
+                                                          onTap: (val) =>
+                                                              onLessonClicked(
+                                                                  val,
+                                                                  s,
+                                                                  lesson));
+                                                    } else {
+                                                      return SizedBox.shrink();
+                                                    }
+                                                  }).toList(),
+                                                ),
+                                              ],
+                                            ],
+                                          );
+                                        }),
+                                    ],
+                                  ),
+                                  // * course details
+                                  _buildMoreSection(),
                                 ],
                               ),
-                              // * course details
-                              _buildMoreSection(),
-                            ],
-                          ),
+                            ),
+                          ],
+                        );
+                      } else if (state is MyCourseDetailsNoInternetState) {
+                        toast(CustomStrings.no_internet);
+                      } else if (state is MyCourseDetailsErrorState) {
+                        toast(CustomStrings.something_went_wrong);
+                      }
+                      return Center(
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            text(
+                                text: CustomStrings.err_course_details_load,
+                                fontSize: 20,
+                                textColor: theme.cardColor),
+                            sizeH25(),
+                            ThemeButton(
+                              w: getScreenWidth(context) * .5,
+                              onTap: () {
+                                context.read<MyCourseDetailsBloc>().add(
+                                    MyCourseDetailsLoadEvent(
+                                        course_id: widget.course_id));
+                              },
+                              label: "Retry",
+                              h: 55,
+                              borderRadius: 20,
+                            ),
+                          ],
                         ),
-                      ],
-                    );
-                  } else if (state is MyCourseDetailsNoInternetState) {
-                    toast(CustomStrings.no_internet);
-                  } else if (state is MyCourseDetailsErrorState) {
-                    toast(CustomStrings.something_went_wrong);
-                  }
-                  return Center(
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        text(
-                            text: CustomStrings.err_course_details_load,
-                            fontSize: 20,
-                            textColor: theme.cardColor),
-                        sizeH25(),
-                        ThemeButton(
-                          w: getScreenWidth(context) * .5,
-                          onTap: () {
-                            context.read<MyCourseDetailsBloc>().add(
-                                MyCourseDetailsLoadEvent(
-                                    course_id: widget.course_id));
-                          },
-                          label: "Retry",
-                          h: 55,
-                          borderRadius: 20,
-                        ),
-                      ],
-                    ),
+                      );
+                    },
                   );
                 },
               ),

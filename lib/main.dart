@@ -112,10 +112,9 @@ class MyApp extends StatelessWidget {
               theme: lightTheme(),
               darkTheme: darkTheme(),
               navigatorKey: navigatorKey,
-              debugShowCheckedModeBanner: false,
+              debugShowCheckedModeBanner: true,
               onGenerateRoute: route.contoller,
               initialRoute: route.splashScreen,
-              // home: CourseEnrollSuccessScreen(courseName: "dasdfd"),
               builder: EasyLoading.init(
                 builder: (context, child) {
                   return MediaQuery(

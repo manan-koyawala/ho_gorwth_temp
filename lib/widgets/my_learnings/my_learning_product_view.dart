@@ -102,7 +102,7 @@ class MyLearningProductView extends StatelessWidget
                             ),
                             sizeH10(),
                             text(
-                              text: "${progress.toInt()}% complete",
+                              text: "${formatProgress(progress)}% complete",
                               fontSize: 14,
                               textColor: theme.focusColor,
                             ),

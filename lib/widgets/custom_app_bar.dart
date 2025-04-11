@@ -56,11 +56,13 @@ class CustomAppBar extends StatelessWidget with text_with_button, utils {
                     Icons.arrow_back,
                     color: theme.cardColor,
                   )),
-          text(
-              text: title ?? '',
-              fontSize: 20,
-              textColor: theme.cardColor,
-              fontWeight: fontWeight ?? 7),
+          Expanded(
+            child: text(
+                text: title ?? '',
+                fontSize: 20,
+                textColor: theme.cardColor,
+                fontWeight: fontWeight ?? 7),
+          ),
           Expanded(
               child: Row(
             mainAxisAlignment: MainAxisAlignment.end,
