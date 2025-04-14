@@ -25,6 +25,7 @@ class MyCourseDetailsQuery {
       course{
         hasCertificate
         name
+        description
         progressPercentage
         courseType{
           slug
@@ -33,10 +34,23 @@ class MyCourseDetailsQuery {
         images{
           original
         }
+        courseSkills {
+          id
+          name
+          slug
+          status
+          createdAt
+          updatedAt
+          createdById
+          updatedById
+        }
         mentors{
           mentor{
             fullName
           }
+        }
+        highlights{
+          highlightText
         }
          sections{
           completed

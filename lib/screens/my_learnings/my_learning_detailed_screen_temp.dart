@@ -45,6 +45,13 @@ class _MyLearningDetailedScreenState extends State<MyLearningDetailedScreenTemp>
     super.initState();
   }
 
+  // * more about course
+  String description = "";
+  List<String> highlights = [];
+  List<String> courseSkills = [];
+  bool canDownloadCertificate = false;
+  bool hasCertificate = false;
+
   List<MyCourseDetailsSection> courseSections = [];
 
   ContentType type = ContentType.video;
@@ -243,6 +250,27 @@ class _MyLearningDetailedScreenState extends State<MyLearningDetailedScreenTemp>
                           section.lessons.sort((a, b) => int.parse(a.sortNumber)
                               .compareTo(int.parse(b.sortNumber)));
                         }
+
+                        description =
+                            myCourseDetailsModel[0].courseDetails.description;
+                        highlights = myCourseDetailsModel[0]
+                            .courseDetails
+                            .highlights
+                            .map((e) => e.highlightText)
+                            .toList();
+
+                        courseSkills = myCourseDetailsModel[0]
+                            .courseDetails
+                            .courseSkills
+                            .map((e) => e.name)
+                            .toList();
+
+                        canDownloadCertificate =
+                            myCourseDetailsModel[0].allowCertificateDownload;
+
+                        hasCertificate = myCourseDetailsModel[0]
+                            .courseDetails
+                            .hasCertificate;
 
                         return Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -500,41 +528,31 @@ class _MyLearningDetailedScreenState extends State<MyLearningDetailedScreenTemp>
           Navigator.push(
             context,
             MaterialPageRoute(
-              builder: (context) => AboutCourseScreen(courseData: {
-                "title": "Master Python Programming",
-                "description": "Learn Python programming in just a few hours!",
-              }),
+              builder: (context) => AboutCourseScreen(
+                description: description,
+              ),
             ),
           );
         }),
         _buildMoreItem(Icons.school, "What you'll learn", () {
-          _showDialog(context, "What you'll learn", [
-            "The basics of Python programming language by examples.",
-            "Object-oriented programming concept (OOP).",
-            "Classes, objects, inheritance, garbage collection.",
-            "Advanced Python programming techniques."
-          ]);
+          _showDialog(context, "What you'll learn", highlights);
         }),
-        _buildMoreItem(Icons.library_books, "Course Includes", () {
-          _showDialog(context, "Course Includes", [
-            "19 Total hours on-demand video",
-            "Articles",
-            "Full lifetime access",
-            "Access on mobile, desktop, and TV",
-            "Certificate of completion"
-          ]);
+        _buildMoreItem(Icons.library_books, "Skills covered", () {
+          _showDialog(context, "Skills covered", courseSkills);
         }),
-        _buildMoreItem(Icons.info_outline, "Course Certificate", () {
-          Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (context) => CourseCertificate(course: {
-                "title": "Master Python Programming", // Example course data
-                "description": "Learn Python programming in just a few hours!"
-              }),
-            ),
-          );
-        }),
+        if (hasCertificate)
+          _buildMoreItem(Icons.info_outline, "Course Certificate", () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => CourseCertificate(
+                  canDownloadCertificate: canDownloadCertificate,
+                  courseId: widget.course_id,
+                  courseName: widget.courseName,
+                ),
+              ),
+            );
+          }),
         _buildMoreItem(
           Icons.share,
           "Share this Course",
@@ -563,64 +581,98 @@ class _MyLearningDetailedScreenState extends State<MyLearningDetailedScreenTemp>
       ),
     );
   }
-}
 
-void _showDialog(BuildContext context, String title, List<String> content) {
-  bool isDarkMode = Theme.of(context).brightness == Brightness.dark;
-  showDialog(
-    context: context,
-    barrierDismissible: true,
-    builder: (context) {
-      return AlertDialog(
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(10),
-          side: BorderSide(color: Colors.white, width: 2),
-        ),
-        backgroundColor: isDarkMode ? Colors.black : Colors.white,
-        title: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text(
-              title,
-              style: TextStyle(
-                color: isDarkMode ? Colors.white : Colors.black,
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
+  void _showDialog(BuildContext context, String title, List<String> content) {
+    bool isDarkMode = Theme.of(context).brightness == Brightness.dark;
+
+    showDialog(
+      context: context,
+      barrierDismissible: true,
+      builder: (context) {
+        return Dialog(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(10),
+            side: BorderSide(color: Colors.white, width: 2),
+          ),
+          backgroundColor: isDarkMode ? Colors.black : Colors.white,
+          child: IntrinsicHeight(
+            child: ConstrainedBox(
+              constraints: BoxConstraints(
+                maxHeight: getScreenHeight(context) * 0.35,
               ),
-            ),
-            GestureDetector(
-              onTap: () => Navigator.of(context).pop(),
-              child: Icon(
-                Icons.close,
-                color: isDarkMode ? Colors.white : Colors.black,
-              ),
-            ),
-          ],
-        ),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: content.map((item) {
-            return Padding(
-              padding: const EdgeInsets.symmetric(vertical: 4.0),
-              child: Row(
-                children: [
-                  Icon(Icons.check, color: Color(0XFFFFCD00), size: 18),
-                  SizedBox(width: 8),
-                  Expanded(
-                    child: Text(
-                      item,
-                      style: TextStyle(
-                        color: isDarkMode ? Colors.white : Colors.black,
-                        fontSize: 16,
-                      ),
+              child: Padding(
+                padding: EdgeInsets.all(16),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    /// Title & Close Button
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          title,
+                          style: TextStyle(
+                            color: isDarkMode ? Colors.white : Colors.black,
+                            fontSize: 18,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        GestureDetector(
+                          onTap: () => Navigator.of(context).pop(),
+                          child: Icon(
+                            Icons.close,
+                            color: isDarkMode ? Colors.white : Colors.black,
+                          ),
+                        ),
+                      ],
                     ),
-                  ),
-                ],
+                    SizedBox(height: 16),
+
+                    content.isNotEmpty
+                        ? Flexible(
+                            child: Scrollbar(
+                              thumbVisibility: true,
+                              radius: Radius.circular(10),
+                              thickness: 4,
+                              child: SingleChildScrollView(
+                                child: Column(
+                                  children: content.map((item) {
+                                    return Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                          vertical: 4.0),
+                                      child: Row(
+                                        children: [
+                                          Icon(Icons.check,
+                                              color: Color(0XFFFFCD00),
+                                              size: 18),
+                                          SizedBox(width: 8),
+                                          Expanded(
+                                            child: Text(
+                                              item,
+                                              style: TextStyle(
+                                                color: isDarkMode
+                                                    ? Colors.white
+                                                    : Colors.black,
+                                                fontSize: 16,
+                                              ),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    );
+                                  }).toList(),
+                                ),
+                              ),
+                            ),
+                          )
+                        : SizedBox(),
+                  ],
+                ),
               ),
-            );
-          }).toList(),
-        ),
-      );
-    },
-  );
+            ),
+          ),
+        );
+      },
+    );
+  }
 }

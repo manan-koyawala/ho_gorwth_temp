@@ -36,4 +36,6 @@ class CustomImages {
       "assets/animation/quiz_result_loading_1.json";
   static String quiz_result_loading2 =
       "assets/animation/quiz_result_loading_2.json";
+  static String no_internet_light = "assets/images/no_internet_light.svg";
+  static String no_internet_dark = "assets/images/no_internet_dark.svg";
 }

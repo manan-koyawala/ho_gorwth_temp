@@ -57,9 +57,15 @@ class MyCourseDetailsOtherDetails {
   final double progressPercentage;
   final CourseType courseType;
   final List<Images> images;
+  final String description;
+  final List<Highlights> highlights;
+  final List<CourseSkills> courseSkills;
   final List<MyCourseDetailsSection> sections;
 
   MyCourseDetailsOtherDetails({
+    required this.description,
+    required this.highlights,
+    required this.courseSkills,
     required this.courseType,
     required this.hasCertificate,
     required this.sections,
@@ -71,6 +77,8 @@ class MyCourseDetailsOtherDetails {
   factory MyCourseDetailsOtherDetails.fromJson(Map<String, dynamic> json) {
     var imagesList = json['images'] as List;
     var sectionsList = json['sections'] as List;
+    var highlightsList = json['highlights'] as List;
+    var courseSkillList = json['courseSkills'] as List;
 
     List<Images> images =
         imagesList.map((imageJson) => Images.fromJson(imageJson)).toList();
@@ -78,7 +86,11 @@ class MyCourseDetailsOtherDetails {
     List<MyCourseDetailsSection> sections = sectionsList
         .map((imageJson) => MyCourseDetailsSection.fromJson(imageJson))
         .toList();
-
+    List<CourseSkills> courseSkillssList =
+        courseSkillList.map((skill) => CourseSkills.fromJson(skill)).toList();
+    List<Highlights> highlightssList = highlightsList
+        .map((highlight) => Highlights.fromJson(highlight))
+        .toList();
     return MyCourseDetailsOtherDetails(
       name: json["name"] ?? "",
       progressPercentage: (json["progressPercentage"] ?? 0.0).toDouble(),
@@ -86,6 +98,9 @@ class MyCourseDetailsOtherDetails {
       hasCertificate: json["hasCertificate"] ?? false,
       sections: sections,
       courseType: CourseType.fromJson(json["courseType"]),
+      courseSkills: courseSkillssList,
+      highlights: highlightssList,
+      description: json["description"] ?? "",
     );
   }
 }

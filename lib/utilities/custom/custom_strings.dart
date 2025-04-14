@@ -1,4 +1,5 @@
 class CustomStrings {
+  static String retry = "Retry";
   static String certificate_download_path =
       "/storage/emulated/0/HoGrowth Certificate/";
   static String see_more = "See more";

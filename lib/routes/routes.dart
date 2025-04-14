@@ -13,7 +13,6 @@ import 'package:udemy_x_ho_growth/screens/payment_history_screen.dart';
 import 'package:udemy_x_ho_growth/screens/change_password_screen.dart';
 import 'package:udemy_x_ho_growth/screens/quiz/quiz_questions_temp.dart';
 import 'package:udemy_x_ho_growth/screens/course_enroll_success_screen.dart';
-import 'package:udemy_x_ho_growth/screens/my_learnings/my_learning_detailed_screen.dart';
 import 'package:udemy_x_ho_growth/screens/my_learnings/my_learning_detailed_screen_temp.dart';
 
 // * Route names
@@ -91,8 +90,7 @@ MaterialPageRoute<dynamic> contoller(RouteSettings routes) {
         courseList: args![CustomStrings.course_list],
         top_label: args[CustomStrings.course_label],
       ));
-    case myLearningDetailedScreen:
-      return Navigation.route(MyLearningDetailedScreen());
+
     case myLearningDetailedScreenTemp:
       final args = routes.arguments as Map?;
       return Navigation.route(MyLearningDetailedScreenTemp(

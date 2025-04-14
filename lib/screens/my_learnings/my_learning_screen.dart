@@ -5,6 +5,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:udemy_x_ho_growth/models/my_course_model.dart';
 import 'package:udemy_x_ho_growth/utilities/package_export.dart';
+import 'package:udemy_x_ho_growth/widgets/no_internet_retry_button.dart';
 import 'package:udemy_x_ho_growth/controllers/bloc/my_course/my_course_bloc.dart';
 import 'package:udemy_x_ho_growth/controllers/bloc/my_course/my_course_state.dart';
 import 'package:udemy_x_ho_growth/controllers/bloc/my_course/my_course_event.dart';
@@ -126,8 +127,6 @@ class _MyLearningsScreenState extends State<MyLearningsScreen>
           } else if (state is DownloadCertificateLoadedState) {
             CommonLoader.dismissLoader();
             printDebug(">>> GOT THE DATA");
-            // printDebug(
-            //     ">>> ${state.downloadCertificateModel.downloadCertificate}");
             if (state.downloadCertificateModel.downloadCertificate.isNotEmpty) {
               convertToPdf(courseName,
                   state.downloadCertificateModel.downloadCertificate);
@@ -150,7 +149,13 @@ class _MyLearningsScreenState extends State<MyLearningsScreen>
               body: BlocConsumer<MyCourseBloc, MyCourseState>(
                 listener: (context, state) {},
                 builder: (context, state) {
-                  if (state is MyCourseLoadingState) {
+                  if (state is MyCourseNoInternetState) {
+                    return NoInternetRetry(
+                      onTap: () {
+                        context.read<MyCourseBloc>().add(MyCourseLoadEvent());
+                      },
+                    );
+                  } else if (state is MyCourseLoadingState) {
                     printDebug(">>> MY COURSE LOADING...");
                     return MyLearningScreenShimmerEffect();
                   } else if (state is MyCourseLoadedState) {
@@ -474,12 +479,6 @@ class _MyLearningsScreenState extends State<MyLearningsScreen>
                     printDebug(">>> MY COURSE ERROR ${state.errorMessage}");
                     toast(CustomStrings.something_went_wrong);
                     return MyLearningScreenShimmerEffect();
-                  } else if (state is MyCourseNoInternetState) {
-                    toast(CustomStrings.no_internet);
-                    return Center(
-                      child:
-                          text(text: CustomStrings.no_internet, fontSize: 20),
-                    );
                   }
                   printDebug(">>> MY COURSE NOTHING TO SHOW");
                   return MyLearningScreenShimmerEffect();
