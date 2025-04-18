@@ -1,3 +1,4 @@
+import 'package:udemy_x_ho_growth/widgets/checkbox_widget.dart';
 import 'package:udemy_x_ho_growth/utilities/package_export.dart';
 import 'package:udemy_x_ho_growth/models/my_course_details_model.dart';
 
@@ -14,7 +15,9 @@ class QuizOptionsTemp extends StatelessWidget with utils, text_with_button {
 
   @override
   Widget build(BuildContext context) {
-    bool isSelected = optionLabel == question.selectedAnswer;
+    bool isSelected = question.hasMultipleAnswers
+        ? (question.selectedMultipleAnswers?.contains(optionLabel) ?? false)
+        : optionLabel == question.selectedAnswer;
     final theme = Theme.of(context);
     return Padding(
       padding: const EdgeInsets.only(bottom: 20),
@@ -31,7 +34,9 @@ class QuizOptionsTemp extends StatelessWidget with utils, text_with_button {
                   width: isSelected ? 1.5 : 1)),
           child: Row(
             children: [
-              RadioWidget(isSelected: isSelected),
+              question.hasMultipleAnswers
+                  ? CheckBoxWidget(isSelected: isSelected)
+                  : RadioWidget(isSelected: isSelected),
               sizeW(15),
               Expanded(
                 child: text(

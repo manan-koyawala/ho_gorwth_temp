@@ -315,9 +315,11 @@ class MyCourseDetailsQuestions {
   final String id;
   final String selectedAnswer;
   final List<MyCourseDetailsOptions> options;
+  final List<String>? selectedMultipleAnswers;
 
   MyCourseDetailsQuestions(
-      {required this.answers,
+      {required this.selectedMultipleAnswers,
+      required this.answers,
       required this.selectedAnswer,
       required this.duration,
       required this.hasMultipleAnswers,
@@ -347,6 +349,7 @@ class MyCourseDetailsQuestions {
       mark: json["mark"] ?? 0,
       id: json["id"] ?? "",
       options: optionssList,
+      selectedMultipleAnswers: [],
     );
   }
 
@@ -362,8 +365,11 @@ class MyCourseDetailsQuestions {
     String? id,
     List<MyCourseDetailsOptions>? options,
     String? selectedAnswer,
+    List<String>? selectedMultipleAnswers,
   }) {
     return MyCourseDetailsQuestions(
+      selectedMultipleAnswers:
+          selectedMultipleAnswers ?? this.selectedMultipleAnswers,
       selectedAnswer: selectedAnswer ?? this.selectedAnswer,
       answers: answers ?? this.answers,
       duration: duration ?? this.duration,

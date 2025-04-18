@@ -18,7 +18,7 @@ class NoInternetRetry extends StatelessWidget with utils, text_with_button {
             theme.brightness == Brightness.light
                 ? CustomImages.no_internet_light
                 : CustomImages.no_internet_dark,
-            height: getScreenHeight(context) * .2,
+            height: getScreenHeight(context) * .25,
           ),
           sizeH25(),
           text(

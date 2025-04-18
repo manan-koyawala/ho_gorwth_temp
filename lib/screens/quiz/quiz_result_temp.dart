@@ -120,6 +120,8 @@ class QuizResultScreenTemp extends StatelessWidget
                             sum + int.parse(q.mark)); // Sum of all marks
                     obtainedPercentage = (totalMarks / totalPossibleMarks) *
                         100; // Calculate obtained percentage
+
+                    printDebug(">>>Quiz Submit time ${details.quizSubmitTime}");
                   }
                   return CP(
                     h: 16,
@@ -158,6 +160,27 @@ class QuizResultScreenTemp extends StatelessWidget
                             ],
                           ),
                         )),
+                        // CP(
+                        //   v: 16,
+                        //   child: Row(
+                        //     children: [
+                        //       Expanded(
+                        //         child: ThemeButton(
+                        //           onTap: () {
+                        //             context.read<GetQuizResultBloc>().add(
+                        //                 GetQuizResultLoadEvent(
+                        //                     courseId: courseId,
+                        //                     sectionId: sectionId,
+                        //                     lessonId: lessonId,
+                        //                     quizId: quizId));
+                        //           },
+                        //           label: CustomStrings.continue_learning,
+                        //           borderRadius: 5,
+                        //         ),
+                        //       ),
+                        //     ],
+                        //   ),
+                        // ),
                         CP(
                           v: 16,
                           child: Row(

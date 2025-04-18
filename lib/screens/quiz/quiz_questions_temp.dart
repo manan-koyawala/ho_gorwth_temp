@@ -96,6 +96,61 @@ class _QuizQuestionsScreenState extends State<QuizQuestionsScreenTemp>
     return '${minutes.toString().padLeft(2, '0')}:${seconds.toString().padLeft(2, '0')}';
   }
 
+  // void submitQuizDetails() {
+  //   var submitQuestion = quizDetails.questions[currentQuestionIndex];
+
+  //   printDebug(">>>current Index $currentQuestionIndex");
+  //   var selectedAnswerEntry = answers.firstWhere(
+  //     (ans) => ans.index == currentQuestionIndex,
+  //     orElse: () =>
+  //         SubmitQuizAnswersList(index: currentQuestionIndex, answers: []),
+  //   );
+
+  //   if (selectedAnswerEntry.answers.isNotEmpty) {
+  //     int existingIndex = questionAnswer
+  //         .indexWhere((q) => q.questionId == '"${submitQuestion.id}"');
+
+  //     final multipleAnswers =
+  //         submitQuestion.answers.map((e) => '"$e"').toList();
+  //     final correctMultiple = '[${multipleAnswers.join(', ')}]';
+
+  //     if (existingIndex != -1) {
+  //       questionAnswer[existingIndex] = SubmitQuizQuestionAnswer(
+  //         hasMultipleAnswers:
+  //             quizDetails.questions[currentQuestionIndex].hasMultipleAnswers,
+  //         questionId: '"${submitQuestion.id}"',
+  //         answers: selectedAnswerEntry.answers,
+  //         correctAnswer: '"${submitQuestion.answers.first}"',
+  //         mark: '"${submitQuestion.mark.toString()}"',
+  //         correctMultipleAnswer: correctMultiple,
+  //       );
+  //     } else {
+  //       questionAnswer.add(
+  //         SubmitQuizQuestionAnswer(
+  //           hasMultipleAnswers:
+  //               quizDetails.questions[currentQuestionIndex].hasMultipleAnswers,
+  //           questionId: '"${submitQuestion.id}"',
+  //           answers: selectedAnswerEntry.answers,
+  //           correctAnswer: '"${submitQuestion.answers.first}"',
+  //           mark: '"${submitQuestion.mark.toString()}"',
+  //           correctMultipleAnswer: correctMultiple,
+  //         ),
+  //       );
+  //     }
+
+  //     // Todo : call submit quiz api
+  //     context.read<SubmitQuizBloc>().add(SubmitQuizLoadEvent(
+  //         submitQuizModel: submitQuiz,
+  //         questionAnswers: questionAnswer,
+  //         isStart: isStart,
+  //         isQuizSubmit:
+  //             currentQuestionIndex == quizDetails.questions.length - 1));
+  //     setState(() {
+  //       isStart = false;
+  //     });
+  //   }
+  // }
+
   void submitQuizDetails() {
     var submitQuestion = quizDetails.questions[currentQuestionIndex];
 
@@ -106,39 +161,83 @@ class _QuizQuestionsScreenState extends State<QuizQuestionsScreenTemp>
           SubmitQuizAnswersList(index: currentQuestionIndex, answers: []),
     );
 
+    // Ensure answers are not empty
     if (selectedAnswerEntry.answers.isNotEmpty) {
       int existingIndex = questionAnswer
           .indexWhere((q) => q.questionId == '"${submitQuestion.id}"');
 
-      if (existingIndex != -1) {
-        questionAnswer[existingIndex] = SubmitQuizQuestionAnswer(
-          questionId: '"${submitQuestion.id}"',
-          answers: selectedAnswerEntry.answers,
-          correctAnswer: '"${submitQuestion.answers.first}"',
-          mark: '"${submitQuestion.mark.toString()}"',
-        );
+      final multipleAnswers =
+          submitQuestion.answers.map((e) => '"$e"').toList();
+      final correctMultiple = '[${multipleAnswers.join(', ')}]';
+
+      // Check if answers are correctly formatted and correctAnswer isn't empty
+      if (submitQuestion.hasMultipleAnswers) {
+        final correctAnswerList =
+            submitQuestion.selectedMultipleAnswers as List<String>;
+
+        // Make sure correctAnswerList is not empty
+        if (correctAnswerList.isNotEmpty) {
+          if (existingIndex != -1) {
+            questionAnswer[existingIndex] = SubmitQuizQuestionAnswer(
+              hasMultipleAnswers: true,
+              questionId: '"${submitQuestion.id}"',
+              answers: selectedAnswerEntry.answers,
+              correctAnswer: correctAnswerList
+                  .join(', '), // Correct answer as comma-separated string
+              mark: '"${submitQuestion.mark.toString()}"',
+              correctMultipleAnswer: correctMultiple,
+            );
+          } else {
+            questionAnswer.add(SubmitQuizQuestionAnswer(
+              hasMultipleAnswers: true,
+              questionId: '"${submitQuestion.id}"',
+              answers: selectedAnswerEntry.answers,
+              correctAnswer: correctAnswerList
+                  .join(', '), // Correct answer as comma-separated string
+              mark: '"${submitQuestion.mark.toString()}"',
+              correctMultipleAnswer: correctMultiple,
+            ));
+          }
+        } else {
+          printDebug(">>> correctAnswer is empty, check the quiz setup");
+        }
       } else {
-        questionAnswer.add(
-          SubmitQuizQuestionAnswer(
+        // Single answer logic (for non-multiple-choice questions)
+        if (existingIndex != -1) {
+          questionAnswer[existingIndex] = SubmitQuizQuestionAnswer(
+            hasMultipleAnswers: false,
             questionId: '"${submitQuestion.id}"',
             answers: selectedAnswerEntry.answers,
-            correctAnswer: '"${submitQuestion.answers.first}"',
+            correctAnswer: '"${submitQuestion.selectedAnswer}"',
             mark: '"${submitQuestion.mark.toString()}"',
-          ),
-        );
+            correctMultipleAnswer: correctMultiple, // Single correct answer
+          );
+        } else {
+          questionAnswer.add(SubmitQuizQuestionAnswer(
+            hasMultipleAnswers: false,
+            questionId: '"${submitQuestion.id}"',
+            answers: selectedAnswerEntry.answers,
+            correctAnswer: '"${submitQuestion.selectedAnswer}"',
+            mark: '"${submitQuestion.mark.toString()}"',
+            correctMultipleAnswer: correctMultiple, // Single correct answer
+          ));
+        }
       }
 
-      // Todo : call submit quiz api
+      // Todo: call submit quiz api
       context.read<SubmitQuizBloc>().add(SubmitQuizLoadEvent(
-          submitQuizModel: submitQuiz,
-          questionAnswers: questionAnswer,
-          isStart: isStart,
-          isQuizSubmit:
-              currentQuestionIndex == quizDetails.questions.length - 1));
+            submitQuizModel: submitQuiz,
+            questionAnswers: questionAnswer,
+            isStart: isStart,
+            isQuizSubmit:
+                currentQuestionIndex == quizDetails.questions.length - 1,
+          ));
 
       setState(() {
         isStart = false;
       });
+    } else {
+      printDebug(">>> No answers selected for question ${submitQuestion.id}");
     }
   }
 
@@ -167,7 +266,10 @@ class _QuizQuestionsScreenState extends State<QuizQuestionsScreenTemp>
   Widget build(BuildContext context) {
     MyCourseDetailsQuestions currentQuestion =
         quizDetails.questions[currentQuestionIndex];
-    isAnswerSelected = currentQuestion.selectedAnswer == "";
+    isAnswerSelected = currentQuestion.hasMultipleAnswers
+        ? (currentQuestion.selectedMultipleAnswers == null ||
+            currentQuestion.selectedMultipleAnswers!.isEmpty)
+        : currentQuestion.selectedAnswer.isEmpty;
 
     final theme = Theme.of(context);
     return BlocListener<SubmitQuizBloc, SubmitQuizState>(
@@ -256,27 +358,7 @@ class _QuizQuestionsScreenState extends State<QuizQuestionsScreenTemp>
                               question: currentQuestion,
                               optionLabel: option.optionText,
                               onSelect: () {
-                                setState(() {
-                                  quizDetails.questions[currentQuestionIndex] =
-                                      currentQuestion.copyWith(
-                                          selectedAnswer: option.optionText);
-                                  isAnswerSelected = true;
-                                });
-                                int existingIndex = answers.indexWhere(
-                                    (ans) => ans.index == currentQuestionIndex);
-
-                                if (existingIndex != -1) {
-                                  // Update existing answer
-                                  answers[existingIndex] =
-                                      SubmitQuizAnswersList(
-                                          index: currentQuestionIndex,
-                                          answers: ['"${option.optionText}"']);
-                                } else {
-                                  // Add new answer entry
-                                  answers.add(SubmitQuizAnswersList(
-                                      index: currentQuestionIndex,
-                                      answers: ['"${option.optionText}"']));
-                                }
+                                onOptionClick(currentQuestion, option);
                               },
                             );
                           })
@@ -339,6 +421,80 @@ class _QuizQuestionsScreenState extends State<QuizQuestionsScreenTemp>
         )),
       ),
     );
+  }
+
+  onOptionClick(
+      MyCourseDetailsQuestions currentQuestion, MyCourseDetailsOptions option) {
+    if (currentQuestion.hasMultipleAnswers) {
+      setState(() {
+        final question = quizDetails.questions[currentQuestionIndex];
+
+        // Get current selected multiple answers or initialize empty list
+        final currentAnswers = question.selectedMultipleAnswers ?? [];
+
+        // Create a mutable copy
+        List<String> updatedAnswers = List.from(currentAnswers);
+
+        if (updatedAnswers.contains(option.optionText)) {
+          // If already selected, remove it (toggle off)
+          updatedAnswers.remove(option.optionText);
+        } else {
+          // Otherwise, add it (only once)
+          updatedAnswers.add(option.optionText);
+        }
+
+        // Update question with new selectedMultipleAnswer list
+        quizDetails.questions[currentQuestionIndex] =
+            question.copyWith(selectedMultipleAnswers: updatedAnswers);
+
+        // Update isAnswerSelected state
+        printDebug(">>> update answers ${updatedAnswers.isNotEmpty}");
+        isAnswerSelected = updatedAnswers.isEmpty;
+        printDebug(">>> isAnswerSelected ${updatedAnswers.isNotEmpty}");
+      });
+
+      // Sync the answers list
+      int existingIndex =
+          answers.indexWhere((ans) => ans.index == currentQuestionIndex);
+
+      final selectedAnswers =
+          quizDetails.questions[currentQuestionIndex].selectedMultipleAnswers ??
+              [];
+
+      final formattedAnswers = selectedAnswers.map((a) => '"$a"').toList();
+
+      if (existingIndex != -1) {
+        // Update existing
+        answers[existingIndex] = SubmitQuizAnswersList(
+          index: currentQuestionIndex,
+          answers: formattedAnswers,
+        );
+      } else {
+        // Add new
+        answers.add(SubmitQuizAnswersList(
+          index: currentQuestionIndex,
+          answers: formattedAnswers,
+        ));
+      }
+    } else {
+      setState(() {
+        quizDetails.questions[currentQuestionIndex] =
+            currentQuestion.copyWith(selectedAnswer: option.optionText);
+        isAnswerSelected = true;
+      });
+      int existingIndex =
+          answers.indexWhere((ans) => ans.index == currentQuestionIndex);
+
+      if (existingIndex != -1) {
+        // Update existing answer
+        answers[existingIndex] = SubmitQuizAnswersList(
+            index: currentQuestionIndex, answers: ['"${option.optionText}"']);
+      } else {
+        // Add new answer entry
+        answers.add(SubmitQuizAnswersList(
+            index: currentQuestionIndex, answers: ['"${option.optionText}"']));
+      }
+    }
   }
 
   void onDisable() {

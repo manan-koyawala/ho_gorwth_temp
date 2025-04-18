@@ -35,8 +35,8 @@ class GetQuizResultDetailsModel {
       isSubmit: json['isSubmit'] ?? false,
       lessonId: json['lessonId'] ?? "nothing",
       quizSubmitTime: json['quizSubmitTime'] != null
-          ? DateFormat("dd MMMM yyyy").format(
-              DateTime.parse("2025-04-08T11:46:58.000Z").add(Duration(days: 1)))
+          ? DateFormat("dd MMMM yyyy")
+              .format(DateTime.parse(json['quizSubmitTime']))
           : "Invalid submit time",
       questionAnswer: json['questionAnswer'] != null
           ? (json['questionAnswer'] as List)

@@ -1,4 +1,5 @@
 import 'package:udemy_x_ho_growth/models/submit_quiz_model.dart';
+import 'package:udemy_x_ho_growth/utilities/PackageConstants.dart';
 
 class SubmitQuizQuery {
   static String getSubmitQuizQuery(
@@ -6,9 +7,11 @@ class SubmitQuizQuery {
       List<SubmitQuizQuestionAnswer> questionAnswers,
       bool isQuizSubmit,
       bool isStart) {
-    String questionAnswersJson =
-        questionAnswers.map((q) => q.toMap()).toList().toString();
-    // printDebug(">>> format ${questionAnswersJson}");
+    String questionAnswersJson = questionAnswers
+        .map((q) => q.toMap(isMultiple: q.hasMultipleAnswers))
+        .toList()
+        .toString();
+    printDebug(">>> format ${questionAnswersJson}");
     // printDebug(">>> isStart $isStart isSubmit $isQuizSubmit");
     // printDebug(
     //     ">>> courseid ${model.courseId} sectionid ${model.sectionId} lessonid ${model.lessonId} quizid ${model.quizId}");
