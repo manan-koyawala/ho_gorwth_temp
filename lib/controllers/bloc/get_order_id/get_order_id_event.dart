@@ -8,10 +8,15 @@ final class GetOrderIdLoadEvent extends GetOrderIdEvent {
   final String price;
   final String totalPrice;
   final String subTotal;
+  final String countryId;
+  final String stateId;
 
-  GetOrderIdLoadEvent(
-      {required this.courseId,
-      required this.price,
-      required this.totalPrice,
-      required this.subTotal});
+  GetOrderIdLoadEvent({
+    required this.courseId,
+    required this.price,
+    required this.totalPrice,
+    required this.subTotal,
+    required this.countryId,
+    required this.stateId,
+  });
 }

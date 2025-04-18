@@ -123,14 +123,14 @@ class _FeaturedScreenState extends State<FeaturedScreen>
       case 1:
         Navigation.pushNamedArgs(seeAllCoursesScreen, {
           CustomStrings.course_list: liveCoursesList,
-          CustomStrings.course_label: CustomStrings.live_batches
+          CustomStrings.course_label: CustomStrings.live_courses
         });
         break;
       // * recorded courses
       case 2:
         Navigation.pushNamedArgs(seeAllCoursesScreen, {
           CustomStrings.course_list: recordedCoursesList,
-          CustomStrings.course_label: CustomStrings.recorded_batches
+          CustomStrings.course_label: CustomStrings.recorded_courses
         });
         break;
       // * webinars
@@ -248,7 +248,7 @@ class _FeaturedScreenState extends State<FeaturedScreen>
                                 onIndexChanged: onCategoryClicked),
                         sizeH25(),
                         text(
-                          text: CustomStrings.upcoming_offline_batches,
+                          text: CustomStrings.upcoming_offline_courses,
                           fontSize: 25,
                           overflow: TextOverflow.ellipsis,
                           fontWeight: 7,
@@ -322,7 +322,7 @@ class _FeaturedScreenState extends State<FeaturedScreen>
                                                         offlineCoursesList,
                                                     CustomStrings.course_label:
                                                         CustomStrings
-                                                            .upcoming_offline_batches
+                                                            .upcoming_offline_courses
                                                   });
                                                 },
                                               );
@@ -335,7 +335,7 @@ class _FeaturedScreenState extends State<FeaturedScreen>
                         ),
                         sizeH10(),
                         text(
-                          text: CustomStrings.upcoming_online_batches,
+                          text: CustomStrings.upcoming_online_courses,
                           fontSize: 25,
                           overflow: TextOverflow.ellipsis,
                           fontWeight: 7,
@@ -391,7 +391,7 @@ class _FeaturedScreenState extends State<FeaturedScreen>
                                                 onlineCoursesList,
                                             CustomStrings.course_label:
                                                 CustomStrings
-                                                    .upcoming_online_batches
+                                                    .upcoming_online_courses
                                           });
                                         },
                                       );
@@ -403,7 +403,7 @@ class _FeaturedScreenState extends State<FeaturedScreen>
                         ),
                         sizeH10(),
                         text(
-                          text: CustomStrings.recorded_batches,
+                          text: CustomStrings.recorded_courses,
                           fontSize: 25,
                           overflow: TextOverflow.ellipsis,
                           fontWeight: 7,
@@ -458,7 +458,7 @@ class _FeaturedScreenState extends State<FeaturedScreen>
                                             CustomStrings.course_list:
                                                 recordedCoursesList,
                                             CustomStrings.course_label:
-                                                CustomStrings.recorded_batches
+                                                CustomStrings.recorded_courses
                                           });
                                         },
                                       );

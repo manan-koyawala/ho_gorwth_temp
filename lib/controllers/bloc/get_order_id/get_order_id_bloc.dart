@@ -24,6 +24,8 @@ class GetOrderIdBloc extends Bloc<GetOrderIdEvent, GetOrderIdState> {
             event.price,
             event.totalPrice,
             event.subTotal,
+            event.countryId,
+            event.stateId,
           ))));
 
           if (result.hasException) {

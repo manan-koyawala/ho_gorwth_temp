@@ -18,12 +18,15 @@ class CustomAppBar extends StatelessWidget with text_with_button, utils {
     this.onBack,
     this.fontWeight,
     this.downloadDocument,
+    this.showFilter,
+    this.onFilterClick,
   });
   final bool? showBack;
   final bool? showNotification;
   final bool? showAppLogo;
   final bool? showShareIcon;
   final bool? showCart;
+  final bool? showFilter;
   final String? title;
   final VoidCallback? onNotificationTap;
   final VoidCallback? onSignInButtonTap;
@@ -32,6 +35,7 @@ class CustomAppBar extends StatelessWidget with text_with_button, utils {
   final VoidCallback? onBack;
   final int? fontWeight;
   final VoidCallback? downloadDocument;
+  final VoidCallback? onFilterClick;
 
   @override
   Widget build(BuildContext context) {
@@ -57,18 +61,20 @@ class CustomAppBar extends StatelessWidget with text_with_button, utils {
                     color: theme.cardColor,
                   )),
           Expanded(
+            flex: 2,
             child: text(
-                text: title ?? '',
-                fontSize: 20,
-                textColor: theme.cardColor,
-                fontWeight: fontWeight ?? 7),
+              text: title ?? '',
+              fontSize: 20,
+              textColor: theme.cardColor,
+              fontWeight: fontWeight ?? 7,
+            ),
           ),
           Expanded(
               child: Row(
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
               showNotification == null || showNotification == false
-                  ? Container()
+                  ? SizedBox.shrink()
                   : Stack(
                       children: [
                         iconButton(
@@ -88,7 +94,7 @@ class CustomAppBar extends StatelessWidget with text_with_button, utils {
                       ],
                     ),
               showShareIcon == null || showShareIcon == false
-                  ? Container()
+                  ? SizedBox.shrink()
                   : Stack(
                       children: [
                         iconButton(
@@ -100,7 +106,7 @@ class CustomAppBar extends StatelessWidget with text_with_button, utils {
                       ],
                     ),
               showCart == null || showCart == false
-                  ? Container()
+                  ? SizedBox.shrink()
                   : Stack(
                       children: [
                         iconButton(
@@ -111,8 +117,20 @@ class CustomAppBar extends StatelessWidget with text_with_button, utils {
                             )),
                       ],
                     ),
+              showFilter == null || showFilter == false
+                  ? SizedBox.shrink()
+                  : Stack(
+                      children: [
+                        iconButton(
+                            onTap: onFilterClick ?? () {},
+                            icon: Icon(
+                              Icons.filter_list,
+                              color: theme.cardColor,
+                            )),
+                      ],
+                    ),
               downloadDocument == null
-                  ? Container()
+                  ? SizedBox.shrink()
                   : CP(
                       h: 16,
                       child: inkWell(
