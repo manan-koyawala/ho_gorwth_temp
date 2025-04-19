@@ -338,10 +338,6 @@ class _DetailedProductScreenState extends State<DetailedProductScreen>
                                                           );
                                                         },
                                                       ),
-                                                      sizeH25(),
-                                                      AddToCart(
-                                                        onTap: () {},
-                                                      ),
                                                     ],
                                                   ),
                                             sizeH25(),

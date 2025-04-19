@@ -10,6 +10,10 @@ class DashboardCourseQuery {
           amount
           sellPrice
           costType
+          courseLevel {
+            name
+            slug
+          }
           courseType{
             name
             slug

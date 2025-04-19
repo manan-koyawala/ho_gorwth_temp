@@ -12,7 +12,8 @@ class ProductView extends StatelessWidget with text_with_button, utils {
       required this.peopleCount,
       required this.onTap,
       required this.heroTag,
-      this.costType});
+      this.costType,
+      this.courseLevel});
   final bool? bestSeller;
   final String label;
   final String sub_label;
@@ -23,10 +24,12 @@ class ProductView extends StatelessWidget with text_with_button, utils {
   final VoidCallback onTap;
   final String heroTag;
   final String? costType;
+  final String? courseLevel;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    printDebug(">> course level ${courseLevel}");
     return SizedBox(
       height: 300,
       width: getScreenWidth(context) * .6,
@@ -88,22 +91,36 @@ class ProductView extends StatelessWidget with text_with_button, utils {
                 fontWeight: 7,
                 textColor: theme.cardColor,
               ),
-              sizeH(5),
-              bestSeller != null && bestSeller!
+              sizeH10(),
+              courseLevel != null && courseLevel != ""
                   ? Container(
-                      padding: const EdgeInsets.all(6),
+                      padding:
+                          EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                       decoration: BoxDecoration(
-                        color: CustomColors.primaryColor,
-                        borderRadius: radius(2),
-                      ),
+                          color: theme.canvasColor,
+                          border: Border.all(color: theme.hoverColor),
+                          borderRadius: radius(20)),
                       child: text(
-                        text: "Bestseller",
-                        fontSize: 12,
-                        fontWeight: 5,
-                        textColor: black, // black
-                      ),
+                          text: courseLevel!,
+                          fontSize: 14,
+                          textColor: theme.hoverColor),
                     )
                   : Container()
+              // bestSeller != null && bestSeller!
+              //     ? Container(
+              //         padding: const EdgeInsets.all(6),
+              //         decoration: BoxDecoration(
+              //           color: CustomColors.primaryColor,
+              //           borderRadius: radius(2),
+              //         ),
+              //         child: text(
+              //           text: "Bestseller",
+              //           fontSize: 12,
+              //           fontWeight: 5,
+              //           textColor: black, // black
+              //         ),
+              //       )
+              //     : Container()
             ],
           ),
         ),

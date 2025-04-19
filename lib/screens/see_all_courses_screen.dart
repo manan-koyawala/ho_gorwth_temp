@@ -12,11 +12,13 @@ class SeeAllCoursesScreen extends StatefulWidget {
   State<SeeAllCoursesScreen> createState() => _SeeAllCoursesScreenState();
 }
 
-class _SeeAllCoursesScreenState extends State<SeeAllCoursesScreen> {
+class _SeeAllCoursesScreenState extends State<SeeAllCoursesScreen> with utils {
   onProductViewClick(String course_id, String heroTag) {
     Navigation.pushNamedArgs(
         detailedScreen, {"heroTag": heroTag, "courseId": course_id});
   }
+
+  List<String> liveCoursesCategory = ["All", "Online", "Offline"];
 
   List<Records> liveCoursesFilterList = [];
   bool isLiveCourses = false;
@@ -42,6 +44,32 @@ class _SeeAllCoursesScreenState extends State<SeeAllCoursesScreen> {
         },
       ).toList();
     });
+  }
+
+  onCategoryClicked(val) {
+    switch (val) {
+      case 0:
+        filterList("all");
+        break;
+      case 1:
+        filterList("online");
+
+        break;
+      case 2:
+        filterList("offline");
+
+        break;
+      default:
+        filterList("all");
+    }
+  }
+
+  int currentIndex = 0;
+  changeIndex(int index) {
+    setState(() {
+      currentIndex = index;
+    });
+    onCategoryClicked(index);
   }
 
   @override
@@ -92,6 +120,29 @@ class _SeeAllCoursesScreenState extends State<SeeAllCoursesScreen> {
                 },
                 title: widget.top_label,
               ),
+              isLiveCourses
+                  ? CP(
+                      v: 10,
+                      h: 16,
+                      child: ButtonTab(
+                        listValue: liveCoursesCategory,
+                        backgroundColor: theme.canvasColor,
+                        textColorActive: theme.splashColor,
+                        textColorInActive: theme.cardColor,
+                        onIndexChanged: (value) {
+                          changeIndex(value);
+                          onCategoryClicked(value);
+                        },
+                        inActiveBorderColor: CustomColors.primaryColor,
+                        currentIndex: currentIndex,
+                        fontWeight: 5,
+                        textSize: 14,
+                        height: 40,
+                        padding: const EdgeInsets.symmetric(horizontal: 25),
+                        inActiveBackgroundColor: CustomColors.primaryColor,
+                      ),
+                    )
+                  : Container(),
               Expanded(
                 child: CP(
                   h: 16,
@@ -119,6 +170,7 @@ class _SeeAllCoursesScreenState extends State<SeeAllCoursesScreen> {
                             onProductViewClick(course.id, heroTag);
                           },
                           bestSeller: true,
+                          courseLevel: course.courseLevel?.name,
                           heroTag: heroTag);
                     },
                   ),

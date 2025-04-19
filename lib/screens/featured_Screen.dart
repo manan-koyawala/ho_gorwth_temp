@@ -306,6 +306,8 @@ class _FeaturedScreenState extends State<FeaturedScreen>
                                                 peopleCount: 5148,
                                                 heroTag: heroTag,
                                                 costType: course.costType,
+                                                courseLevel:
+                                                    course.courseLevel?.name,
                                                 onTap: () {
                                                   onProductViewClick(
                                                       course.id, heroTag);
@@ -375,6 +377,7 @@ class _FeaturedScreenState extends State<FeaturedScreen>
                                         peopleCount: 5148,
                                         heroTag: heroTag,
                                         costType: course.costType,
+                                        courseLevel: course.courseLevel?.name,
                                         onTap: () {
                                           onProductViewClick(
                                               course.id, heroTag);
@@ -443,6 +446,7 @@ class _FeaturedScreenState extends State<FeaturedScreen>
                                         peopleCount: 5148,
                                         heroTag: heroTag,
                                         costType: course.costType,
+                                        courseLevel: course.courseLevel?.name,
                                         onTap: () {
                                           onProductViewClick(
                                               course.id, heroTag);

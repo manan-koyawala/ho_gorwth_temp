@@ -190,7 +190,7 @@ class CustomStrings {
   static String bannerTimer = "Ends in 30h 20m 54m";
   static String featured_screen_title = "Learning that fits";
   static String featured_screen_body = "Skills for you present (and future)";
-  static String upcoming_offline_courses = "Upcoming Offline Coruses";
+  static String upcoming_offline_courses = "Upcoming Offline Courses";
   static String upcoming_online_courses = "Upcoming Online Courses";
   static String course_list = "course_list";
   static String course_label = "course_label";

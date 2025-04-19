@@ -12,7 +12,8 @@ class ProductViewHorizontal extends StatelessWidget
       required this.image_url,
       required this.peopleCount,
       required this.onTap,
-      required this.heroTag});
+      required this.heroTag,
+      required this.courseLevel});
   final bool? bestSeller;
   final String label;
   final String sub_label;
@@ -22,6 +23,7 @@ class ProductViewHorizontal extends StatelessWidget
   final int peopleCount;
   final VoidCallback onTap;
   final String heroTag;
+  final String? courseLevel;
 
   @override
   Widget build(BuildContext context) {
@@ -91,22 +93,37 @@ class ProductViewHorizontal extends StatelessWidget
                       fontWeight: 7,
                       textColor: theme.cardColor,
                     ),
-                    bestSeller != null && bestSeller!
+                    sizeH10(),
+                    courseLevel != null && courseLevel != ""
                         ? Container(
-                            padding: const EdgeInsets.all(6),
-                            margin: const EdgeInsets.only(top: 10),
+                            padding: EdgeInsets.symmetric(
+                                horizontal: 10, vertical: 4),
                             decoration: BoxDecoration(
-                              color: CustomColors.primaryColor,
-                              borderRadius: radius(2),
-                            ),
+                                color: theme.canvasColor,
+                                border: Border.all(color: theme.hoverColor),
+                                borderRadius: radius(20)),
                             child: text(
-                              text: "Bestseller",
-                              fontSize: 12,
-                              fontWeight: 5,
-                              textColor: black, // black
-                            ),
+                                text: courseLevel!,
+                                fontSize: 14,
+                                textColor: theme.hoverColor),
                           )
                         : Container(),
+                    // bestSeller != null && bestSeller!
+                    //     ? Container(
+                    //         padding: const EdgeInsets.all(6),
+                    //         margin: const EdgeInsets.only(top: 10),
+                    //         decoration: BoxDecoration(
+                    //           color: CustomColors.primaryColor,
+                    //           borderRadius: radius(2),
+                    //         ),
+                    //         child: text(
+                    //           text: "Bestseller",
+                    //           fontSize: 12,
+                    //           fontWeight: 5,
+                    //           textColor: black, // black
+                    //         ),
+                    //       )
+                    //     : Container(),
                     sizeH10(),
                   ],
                 ),

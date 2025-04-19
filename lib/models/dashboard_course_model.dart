@@ -44,6 +44,7 @@ class Records {
   final CourseType courseType;
   final String costType;
   final CourseMode? courseMode;
+  final CourseLevel? courseLevel;
   final List<Images> images;
 
   Records({
@@ -54,6 +55,7 @@ class Records {
     required this.costType,
     required this.courseType,
     this.courseMode,
+    this.courseLevel,
     required this.images,
   });
 
@@ -73,6 +75,9 @@ class Records {
           ? CourseMode.fromJson(json["courseMode"])
           : null,
       images: images,
+      courseLevel: json["courseLevel"] != null
+          ? CourseLevel.fromJson(json["courseLevel"])
+          : null,
     );
   }
 
@@ -85,6 +90,25 @@ class Records {
         "courseType": courseType.toJson(),
         "courseMode": courseMode?.toJson(),
         "images": images.map((image) => image.toJson()).toList(),
+      };
+}
+
+class CourseLevel {
+  final String id;
+  final String name;
+
+  CourseLevel({required this.id, required this.name});
+
+  factory CourseLevel.fromJson(Map<String, dynamic> json) {
+    return CourseLevel(
+      id: json["id"] ?? "",
+      name: json["name"] ?? "",
+    );
+  }
+
+  Map<String, dynamic> toJson() => {
+        "id": id,
+        "name": name,
       };
 }
 
