@@ -154,6 +154,7 @@ MaterialPageRoute<dynamic> contoller(RouteSettings routes) {
         sectionId: args["sectionId"],
         lessonId: args["lessonId"],
         quizId: args["quizId"],
+        isTimeUp: args["isTimeUp"],
       ));
     case courseEnrollSuccessScreen:
       final args = routes.arguments as Map?;

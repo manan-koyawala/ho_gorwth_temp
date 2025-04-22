@@ -10,20 +10,23 @@ import 'package:udemy_x_ho_growth/controllers/bloc/get_quiz_result/get_quiz_resu
 
 class QuizResultScreenTemp extends StatelessWidget
     with text_with_button, utils {
-  QuizResultScreenTemp(
-      {super.key,
-      required this.questions,
-      required this.quizDetails,
-      required this.courseId,
-      required this.sectionId,
-      required this.lessonId,
-      required this.quizId});
+  QuizResultScreenTemp({
+    super.key,
+    required this.questions,
+    required this.quizDetails,
+    required this.courseId,
+    required this.sectionId,
+    required this.lessonId,
+    required this.quizId,
+    required this.isTimeUp,
+  });
   final List<MyCourseDetailsQuestions> questions;
   final MyCourseDetailsQuiz quizDetails;
   final String courseId;
   final String sectionId;
   final String lessonId;
   final String quizId;
+  final bool isTimeUp;
 
   final date = DateFormat('dd MMMM yyyy').format(DateTime.now());
 
@@ -143,11 +146,17 @@ class QuizResultScreenTemp extends StatelessWidget
                               sizeH25(),
                               text(
                                   text:
-                                      "Previous score ${formatMarks(totalMarks)}/$totalQ",
+                                      "Previous score : ${formatMarks(totalMarks)}/$totalQ",
                                   fontSize: 22,
                                   textColor: theme.cardColor,
                                   fontWeight: 7),
                               sizeH25(),
+                              if (isTimeUp)
+                                text(
+                                    text: "Time's Up",
+                                    fontSize: 22,
+                                    fontWeight: 7,
+                                    textColor: Colors.red),
                               (quizDetails.eligibleMarksForCertificate > 0 &&
                                       obtainedPercentage >= percentageRequired)
                                   ? text(

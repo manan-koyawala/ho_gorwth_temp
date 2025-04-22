@@ -24,6 +24,7 @@ class CustomStrings {
   static String err_document_downloaded = "Failed to download document";
   static String err_course_details_load = "Failed to course details";
   static String view_quiz = "Quick Quiz: Test Your Knowledge!";
+  static String time_is_up = "Time's Up";
 
   // * COURSE TYPES
   static String recorded_course_slug = "recorded-course";

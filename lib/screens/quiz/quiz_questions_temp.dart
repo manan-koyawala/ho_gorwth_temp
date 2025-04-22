@@ -96,6 +96,7 @@ class _QuizQuestionsScreenState extends State<QuizQuestionsScreenTemp>
     return '${minutes.toString().padLeft(2, '0')}:${seconds.toString().padLeft(2, '0')}';
   }
 
+  // * working
   // void submitQuizDetails() {
   //   var submitQuestion = quizDetails.questions[currentQuestionIndex];
 
@@ -110,44 +111,53 @@ class _QuizQuestionsScreenState extends State<QuizQuestionsScreenTemp>
   //     int existingIndex = questionAnswer
   //         .indexWhere((q) => q.questionId == '"${submitQuestion.id}"');
 
-  //     final multipleAnswers =
+  //     // This is the actual correct answers from the question data
+  //     final actualCorrectAnswers =
   //         submitQuestion.answers.map((e) => '"$e"').toList();
-  //     final correctMultiple = '[${multipleAnswers.join(', ')}]';
+  //     final correctMultiple = '[${actualCorrectAnswers.join(', ')}]';
 
-  //     if (existingIndex != -1) {
-  //       questionAnswer[existingIndex] = SubmitQuizQuestionAnswer(
-  //         hasMultipleAnswers:
-  //             quizDetails.questions[currentQuestionIndex].hasMultipleAnswers,
+  //     if (submitQuestion.hasMultipleAnswers) {
+  //       final correctAnswerList =
+  //           submitQuestion.answers; // <- the real correct answers from question
+
+  //       if (correctAnswerList.isNotEmpty) {
+  //         final submitObj = SubmitQuizQuestionAnswer(
+  //           hasMultipleAnswers: true,
+  //           questionId: '"${submitQuestion.id}"',
+  //           answers: selectedAnswerEntry.answers, // USER selected
+  //           correctAnswer:
+  //               correctAnswerList.join(', '), // CORRECT answers as string
+  //           mark: '"${submitQuestion.mark.toString()}"',
+  //           correctMultipleAnswer:
+  //               correctMultiple, // CORRECT answers as List<String>
+  //         );
+
+  //         if (existingIndex != -1) {
+  //           questionAnswer[existingIndex] = submitObj;
+  //         } else {
+  //           questionAnswer.add(submitObj);
+  //         }
+  //       } else {
+  //         printDebug(">>> correctAnswer is empty, check the quiz setup");
+  //       }
+  //     } else {
+  //       final correctAnswer =
+  //           submitQuestion.answers.first; // <- the correct single answer
+  //       final submitObj = SubmitQuizQuestionAnswer(
+  //         hasMultipleAnswers: false,
   //         questionId: '"${submitQuestion.id}"',
-  //         answers: selectedAnswerEntry.answers,
-  //         correctAnswer: '"${submitQuestion.answers.first}"',
+  //         answers: selectedAnswerEntry.answers, // USER selected
+  //         correctAnswer: '"$correctAnswer"', // REAL correct answer
   //         mark: '"${submitQuestion.mark.toString()}"',
   //         correctMultipleAnswer: correctMultiple,
   //       );
-  //     } else {
-  //       questionAnswer.add(
-  //         SubmitQuizQuestionAnswer(
-  //           hasMultipleAnswers:
-  //               quizDetails.questions[currentQuestionIndex].hasMultipleAnswers,
-  //           questionId: '"${submitQuestion.id}"',
-  //           answers: selectedAnswerEntry.answers,
-  //           correctAnswer: '"${submitQuestion.answers.first}"',
-  //           mark: '"${submitQuestion.mark.toString()}"',
-  //           correctMultipleAnswer: correctMultiple,
-  //         ),
-  //       );
-  //     }
 
-  //     // Todo : call submit quiz api
-  //     context.read<SubmitQuizBloc>().add(SubmitQuizLoadEvent(
-  //         submitQuizModel: submitQuiz,
-  //         questionAnswers: questionAnswer,
-  //         isStart: isStart,
-  //         isQuizSubmit:
-  //             currentQuestionIndex == quizDetails.questions.length - 1));
-  //     setState(() {
-  //       isStart = false;
-  //     });
+  //       if (existingIndex != -1) {
+  //         questionAnswer[existingIndex] = submitObj;
+  //       } else {
+  //         questionAnswer.add(submitObj);
+  //       }
+  //     }
   //   }
   // }
 
@@ -161,70 +171,57 @@ class _QuizQuestionsScreenState extends State<QuizQuestionsScreenTemp>
           SubmitQuizAnswersList(index: currentQuestionIndex, answers: []),
     );
 
-    // Ensure answers are not empty
     if (selectedAnswerEntry.answers.isNotEmpty) {
       int existingIndex = questionAnswer
           .indexWhere((q) => q.questionId == '"${submitQuestion.id}"');
 
-      final multipleAnswers =
+      final actualCorrectAnswers =
           submitQuestion.answers.map((e) => '"$e"').toList();
-      final correctMultiple = '[${multipleAnswers.join(', ')}]';
+      final correctMultiple = '[${actualCorrectAnswers.join(', ')}]';
 
-      // Check if answers are correctly formatted and correctAnswer isn't empty
       if (submitQuestion.hasMultipleAnswers) {
-        final correctAnswerList =
-            submitQuestion.selectedMultipleAnswers as List<String>;
+        final correctAnswerList = submitQuestion.answers;
 
-        // Make sure correctAnswerList is not empty
         if (correctAnswerList.isNotEmpty) {
+          final submitObj = SubmitQuizQuestionAnswer(
+            hasMultipleAnswers: true,
+            questionId: '"${submitQuestion.id}"',
+            answers: selectedAnswerEntry.answers, // user-selected answers
+            correctAnswer:
+                correctAnswerList.join(', '), // correct answers as string
+            mark: '"${submitQuestion.mark.toString()}"',
+            correctMultipleAnswer:
+                correctMultiple, // correct as list (stringified)
+          );
+
           if (existingIndex != -1) {
-            questionAnswer[existingIndex] = SubmitQuizQuestionAnswer(
-              hasMultipleAnswers: true,
-              questionId: '"${submitQuestion.id}"',
-              answers: selectedAnswerEntry.answers,
-              correctAnswer: correctAnswerList
-                  .join(', '), // Correct answer as comma-separated string
-              mark: '"${submitQuestion.mark.toString()}"',
-              correctMultipleAnswer: correctMultiple,
-            );
+            questionAnswer[existingIndex] = submitObj;
           } else {
-            questionAnswer.add(SubmitQuizQuestionAnswer(
-              hasMultipleAnswers: true,
-              questionId: '"${submitQuestion.id}"',
-              answers: selectedAnswerEntry.answers,
-              correctAnswer: correctAnswerList
-                  .join(', '), // Correct answer as comma-separated string
-              mark: '"${submitQuestion.mark.toString()}"',
-              correctMultipleAnswer: correctMultiple,
-            ));
+            questionAnswer.add(submitObj);
           }
         } else {
           printDebug(">>> correctAnswer is empty, check the quiz setup");
         }
       } else {
-        // Single answer logic (for non-multiple-choice questions)
+        final correctAnswer = submitQuestion.answers.first;
+
+        final submitObj = SubmitQuizQuestionAnswer(
+          hasMultipleAnswers: false,
+          questionId: '"${submitQuestion.id}"',
+          answers: selectedAnswerEntry.answers, // user-selected
+          correctAnswer: '"$correctAnswer"', // correct single answer
+          mark: '"${submitQuestion.mark.toString()}"',
+          correctMultipleAnswer: correctMultiple,
+        );
+
         if (existingIndex != -1) {
-          questionAnswer[existingIndex] = SubmitQuizQuestionAnswer(
-            hasMultipleAnswers: false,
-            questionId: '"${submitQuestion.id}"',
-            answers: selectedAnswerEntry.answers,
-            correctAnswer: '"${submitQuestion.selectedAnswer}"',
-            mark: '"${submitQuestion.mark.toString()}"',
-            correctMultipleAnswer: correctMultiple, // Single correct answer
-          );
+          questionAnswer[existingIndex] = submitObj;
         } else {
-          questionAnswer.add(SubmitQuizQuestionAnswer(
-            hasMultipleAnswers: false,
-            questionId: '"${submitQuestion.id}"',
-            answers: selectedAnswerEntry.answers,
-            correctAnswer: '"${submitQuestion.selectedAnswer}"',
-            mark: '"${submitQuestion.mark.toString()}"',
-            correctMultipleAnswer: correctMultiple, // Single correct answer
-          ));
+          questionAnswer.add(submitObj);
         }
       }
 
-      // Todo: call submit quiz api
+      // ✅ API call to submit the quiz data
       context.read<SubmitQuizBloc>().add(SubmitQuizLoadEvent(
             submitQuizModel: submitQuiz,
             questionAnswers: questionAnswer,
@@ -248,7 +245,7 @@ class _QuizQuestionsScreenState extends State<QuizQuestionsScreenTemp>
       (Timer timer) {
         if (_start == 0) {
           submitQuizDetails();
-          onSubmit();
+          onSubmit(true);
           setState(() {
             timer.cancel();
           });
@@ -394,7 +391,7 @@ class _QuizQuestionsScreenState extends State<QuizQuestionsScreenTemp>
                                   ? CustomColors.buttonDisable
                                   : null,
                               onDisable: onDisable,
-                              onTap: onSubmit,
+                              onTap: () => onSubmit(false),
                               label: CustomStrings.submit,
                               fontSize: 16,
                               borderRadius: 5,
@@ -518,7 +515,7 @@ class _QuizQuestionsScreenState extends State<QuizQuestionsScreenTemp>
     }
   }
 
-  void onSubmit() {
+  void onSubmit(isTimeUp) {
     if (quizDetails.hasTimeLimit) {
       cancelTimer();
     }
@@ -530,6 +527,7 @@ class _QuizQuestionsScreenState extends State<QuizQuestionsScreenTemp>
       "sectionId": widget.sectionId,
       "lessonId": widget.lessonId,
       "quizId": widget.quizDetails.id,
+      "isTimeUp": isTimeUp,
     });
   }
 }
