@@ -11,7 +11,9 @@ class MyCourseBloc extends Bloc<MyCourseEvent, MyCourseState> {
   }
 
   _loadMyCourses(MyCourseLoadEvent event, Emitter<MyCourseState> emit) async {
-    emit(MyCourseLoadingState());
+    emit(MyCourseLoadingState(
+        callingFromDetailsPage: event.callingFromDetailsPage));
+
     await CommonLogic.isConnection().then((hasInternet) async {
       printDebug(">>> MY COURSE API STARTED...");
       if (hasInternet) {
@@ -29,6 +31,7 @@ class MyCourseBloc extends Bloc<MyCourseEvent, MyCourseState> {
           } else {
             printDebug(">>> MY COURSE GOT THE DATA");
             MyCourseModel model = MyCourseModel.fromJson(result.data!);
+
             emit(MyCourseLoadedState(myCourseModel: model));
           }
         } catch (e) {

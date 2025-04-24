@@ -7,6 +7,8 @@ import 'package:udemy_x_ho_growth/widgets/quiz/quiz_result_refresh.dart';
 import 'package:udemy_x_ho_growth/controllers/bloc/get_quiz_result/get_quiz_result_bloc.dart';
 import 'package:udemy_x_ho_growth/controllers/bloc/get_quiz_result/get_quiz_result_event.dart';
 import 'package:udemy_x_ho_growth/controllers/bloc/get_quiz_result/get_quiz_result_state.dart';
+import 'package:udemy_x_ho_growth/controllers/bloc/my_learning_details/my_learning_details_bloc.dart';
+import 'package:udemy_x_ho_growth/controllers/bloc/my_learning_details/my_learning_details_event.dart';
 
 class QuizResultScreenTemp extends StatelessWidget
     with text_with_button, utils {
@@ -19,6 +21,7 @@ class QuizResultScreenTemp extends StatelessWidget
     required this.lessonId,
     required this.quizId,
     required this.isTimeUp,
+    required this.buildContext,
   });
   final List<MyCourseDetailsQuestions> questions;
   final MyCourseDetailsQuiz quizDetails;
@@ -27,6 +30,7 @@ class QuizResultScreenTemp extends StatelessWidget
   final String lessonId;
   final String quizId;
   final bool isTimeUp;
+  final BuildContext buildContext;
 
   final date = DateFormat('dd MMMM yyyy').format(DateTime.now());
 
@@ -73,7 +77,6 @@ class QuizResultScreenTemp extends StatelessWidget
                   printDebug(">>> got the data");
                   GetQuizResultDetailsModel details =
                       state.quizResultModel.details;
-                  int totalQ = details.questionAnswer.length;
                   printDebug(">>>courseid ${details.courseId}");
                   printDebug(">>>id ${details.id}");
                   printDebug(">>>isSubmit ${details.isSubmit}");
@@ -146,7 +149,7 @@ class QuizResultScreenTemp extends StatelessWidget
                               sizeH25(),
                               text(
                                   text:
-                                      "Previous score : ${formatMarks(totalMarks)}/$totalQ",
+                                      "Previous score : ${formatMarks(totalMarks)}/${formatMarks(totalPossibleMarks)}",
                                   fontSize: 22,
                                   textColor: theme.cardColor,
                                   fontWeight: 7),
@@ -169,27 +172,6 @@ class QuizResultScreenTemp extends StatelessWidget
                             ],
                           ),
                         )),
-                        // CP(
-                        //   v: 16,
-                        //   child: Row(
-                        //     children: [
-                        //       Expanded(
-                        //         child: ThemeButton(
-                        //           onTap: () {
-                        //             context.read<GetQuizResultBloc>().add(
-                        //                 GetQuizResultLoadEvent(
-                        //                     courseId: courseId,
-                        //                     sectionId: sectionId,
-                        //                     lessonId: lessonId,
-                        //                     quizId: quizId));
-                        //           },
-                        //           label: CustomStrings.continue_learning,
-                        //           borderRadius: 5,
-                        //         ),
-                        //       ),
-                        //     ],
-                        //   ),
-                        // ),
                         CP(
                           v: 16,
                           child: Row(
@@ -197,6 +179,11 @@ class QuizResultScreenTemp extends StatelessWidget
                               Expanded(
                                 child: ThemeButton(
                                   onTap: () {
+                                    buildContext
+                                        .read<MyCourseDetailsBloc>()
+                                        .add(MyCourseDetailsLoadEvent(
+                                            course_id: courseId,
+                                            callingAfterQuizResult: true));
                                     Navigation.pop();
                                     Navigation.pop();
                                   },

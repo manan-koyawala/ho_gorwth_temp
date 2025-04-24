@@ -98,6 +98,7 @@ MaterialPageRoute<dynamic> contoller(RouteSettings routes) {
         courseName: args["courseName"],
         courseAuthor: args["courseAuthor"],
         imageUrl: args["imageUrl"],
+        buildContext: args["buildContext"],
       ));
     case notificationScreen:
       return Navigation.route(NotificationScreen());
@@ -122,11 +123,11 @@ MaterialPageRoute<dynamic> contoller(RouteSettings routes) {
       final args = routes.arguments as Map?;
       return Navigation.route(
         QuizRulesScreenTemp(
-          quizDetails: args!["quiz"],
-          courseId: args["courseId"],
-          sectionId: args["sectionId"],
-          lessonId: args["lessonId"],
-        ),
+            quizDetails: args!["quiz"],
+            courseId: args["courseId"],
+            sectionId: args["sectionId"],
+            lessonId: args["lessonId"],
+            buildContext: args["buildContext"]),
       );
 
     case quizQuestionScreen:
@@ -139,6 +140,7 @@ MaterialPageRoute<dynamic> contoller(RouteSettings routes) {
         courseId: args["courseId"],
         sectionId: args["sectionId"],
         lessonId: args["lessonId"],
+        buildContext: args["buildContext"],
       ));
     case quizResultScreen:
       final args = routes.arguments as Map?;
@@ -155,6 +157,7 @@ MaterialPageRoute<dynamic> contoller(RouteSettings routes) {
         lessonId: args["lessonId"],
         quizId: args["quizId"],
         isTimeUp: args["isTimeUp"],
+        buildContext: args["buildContext"],
       ));
     case courseEnrollSuccessScreen:
       final args = routes.arguments as Map?;

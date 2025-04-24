@@ -62,123 +62,129 @@ class _AccountScreenState extends State<AccountScreen>
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     double temp = getScreenHeight(context) / 7;
-    return SafeArea(
-      child: Scaffold(
-        backgroundColor: theme.canvasColor,
-        body: Column(
-          children: [
-            CP(
-              h: 16,
-              child: CustomAppBar(
-                title: CustomStrings.account,
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) {
+        context.read<DashboardCubit>().changeIndicator(0);
+      },
+      child: SafeArea(
+        child: Scaffold(
+          backgroundColor: theme.canvasColor,
+          body: Column(
+            children: [
+              CP(
+                h: 16,
+                child: CustomAppBar(
+                  title: CustomStrings.account,
+                ),
               ),
-            ),
-            Expanded(
-              child: CustomScroll(
-                child: Column(
-                  children: [
-                    sizeH25(),
-                    AccountImage(
-                      height: temp,
-                      showEditIcon: false,
-                    ),
-                    sizeH25(),
-                    text(
-                      text: CommonSharedPreferences.getUserName(),
-                      fontSize: 20,
-                      textColor: theme.cardColor,
-                      maxLines: 1,
-                    ),
-                    sizeH10(),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Image.asset(
-                          CustomImages.auth_with_google,
-                          height: 24,
-                        ),
-                        sizeW10(),
-                        text(
-                          text: CommonSharedPreferences.getUserEmail(),
-                          fontSize: 16,
-                          textColor: theme.focusColor,
-                          overflow: TextOverflow.ellipsis,
-                          maxLines: 1,
-                        ),
-                      ],
-                    ),
-                    sizeH(30),
-                    inkWell(
-                      onTap: () {},
-                      child: text(
-                        text: CustomStrings.become_an_instructor,
-                        fontSize: 18,
-                        textColor: theme.hintColor,
-                        fontWeight: 7,
+              Expanded(
+                child: CustomScroll(
+                  child: Column(
+                    children: [
+                      sizeH25(),
+                      AccountImage(
+                        height: temp,
+                        showEditIcon: false,
                       ),
-                    ),
-                    sizeH25(),
-                    AccountTile(label: CustomStrings.account_settings),
-                    SubAccountTile(
-                        onTap: () {
-                          Navigation.pushNamed(myProfileScreen);
-                        },
-                        label: CustomStrings.my_profile),
-                    SubAccountTile(
-                        onTap: () {
-                          Navigation.pushNamed(changePasswordScreen);
-                        },
-                        label: CustomStrings.change_password),
-                    SubAccountTile(
-                        onTap: () {
-                          Navigation.pushNamed(paymentHistoryScreen);
-                        },
-                        label: CustomStrings.payment_history),
-                    sizeH10(),
-                    AccountTile(label: CustomStrings.appereance),
-                    SubAccountTile(
-                        onTap: () {
-                          showThemeDialog(context);
-                        },
-                        label: CustomStrings.theme),
-                    sizeH10(),
-                    AccountTile(label: CustomStrings.help_and_support),
-                    SubAccountTile(
-                        onTap: () {
-                          Navigation.pushNamed(aboutHoGrowthScreen);
-                        },
-                        label: CustomStrings.about_ho_growth),
-                    SubAccountTile(onTap: () {}, label: CustomStrings.faq),
-                    SubAccountTile(
-                        onTap: () {}, label: CustomStrings.share_app),
-                    sizeH25(),
-                    inkWell(
-                      onTap: () {
-                        _signOut(context);
-                      },
-                      child: Row(
+                      sizeH25(),
+                      text(
+                        text: CommonSharedPreferences.getUserName(),
+                        fontSize: 20,
+                        textColor: theme.cardColor,
+                        maxLines: 1,
+                      ),
+                      sizeH10(),
+                      Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Icon(
-                            Icons.logout,
-                            color: theme.hintColor,
+                          Image.asset(
+                            CustomImages.auth_with_google,
+                            height: 24,
                           ),
                           sizeW10(),
                           text(
-                            text: CustomStrings.sign_out,
-                            fontSize: 18,
-                            textColor: theme.hintColor,
-                            fontWeight: 7,
+                            text: CommonSharedPreferences.getUserEmail(),
+                            fontSize: 16,
+                            textColor: theme.focusColor,
+                            overflow: TextOverflow.ellipsis,
+                            maxLines: 1,
                           ),
                         ],
                       ),
-                    ),
-                    sizeH25(),
-                  ],
+                      sizeH(30),
+                      inkWell(
+                        onTap: () {},
+                        child: text(
+                          text: CustomStrings.become_an_instructor,
+                          fontSize: 18,
+                          textColor: theme.hintColor,
+                          fontWeight: 7,
+                        ),
+                      ),
+                      sizeH25(),
+                      AccountTile(label: CustomStrings.account_settings),
+                      SubAccountTile(
+                          onTap: () {
+                            Navigation.pushNamed(myProfileScreen);
+                          },
+                          label: CustomStrings.my_profile),
+                      SubAccountTile(
+                          onTap: () {
+                            Navigation.pushNamed(changePasswordScreen);
+                          },
+                          label: CustomStrings.change_password),
+                      SubAccountTile(
+                          onTap: () {
+                            Navigation.pushNamed(paymentHistoryScreen);
+                          },
+                          label: CustomStrings.payment_history),
+                      sizeH10(),
+                      AccountTile(label: CustomStrings.appereance),
+                      SubAccountTile(
+                          onTap: () {
+                            showThemeDialog(context);
+                          },
+                          label: CustomStrings.theme),
+                      sizeH10(),
+                      AccountTile(label: CustomStrings.help_and_support),
+                      SubAccountTile(
+                          onTap: () {
+                            Navigation.pushNamed(aboutHoGrowthScreen);
+                          },
+                          label: CustomStrings.about_ho_growth),
+                      SubAccountTile(onTap: () {}, label: CustomStrings.faq),
+                      SubAccountTile(
+                          onTap: () {}, label: CustomStrings.share_app),
+                      sizeH25(),
+                      inkWell(
+                        onTap: () {
+                          _signOut(context);
+                        },
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Icon(
+                              Icons.logout,
+                              color: theme.hintColor,
+                            ),
+                            sizeW10(),
+                            text(
+                              text: CustomStrings.sign_out,
+                              fontSize: 18,
+                              textColor: theme.hintColor,
+                              fontWeight: 7,
+                            ),
+                          ],
+                        ),
+                      ),
+                      sizeH25(),
+                    ],
+                  ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

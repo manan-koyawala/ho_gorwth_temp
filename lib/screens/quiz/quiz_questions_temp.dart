@@ -14,12 +14,14 @@ class QuizQuestionsScreenTemp extends StatefulWidget {
       required this.quizDetails,
       required this.courseId,
       required this.sectionId,
-      required this.lessonId});
+      required this.lessonId,
+      required this.buildContext});
 
   final MyCourseDetailsQuiz quizDetails;
   final String courseId;
   final String sectionId;
   final String lessonId;
+  final BuildContext buildContext;
 
   @override
   State<QuizQuestionsScreenTemp> createState() => _QuizQuestionsScreenState();
@@ -528,6 +530,7 @@ class _QuizQuestionsScreenState extends State<QuizQuestionsScreenTemp>
       "lessonId": widget.lessonId,
       "quizId": widget.quizDetails.id,
       "isTimeUp": isTimeUp,
+      "buildContext": widget.buildContext,
     });
   }
 }

@@ -25,6 +25,7 @@ class CustomStrings {
   static String err_course_details_load = "Failed to course details";
   static String view_quiz = "Quick Quiz: Test Your Knowledge!";
   static String time_is_up = "Time's Up";
+  static String msg_press_back = "Press back again to exit";
 
   // * COURSE TYPES
   static String recorded_course_slug = "recorded-course";

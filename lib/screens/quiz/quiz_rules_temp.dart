@@ -7,12 +7,14 @@ class QuizRulesScreenTemp extends StatelessWidget with text_with_button, utils {
       required this.quizDetails,
       required this.courseId,
       required this.sectionId,
-      required this.lessonId});
+      required this.lessonId,
+      required this.buildContext});
 
   final MyCourseDetailsQuiz quizDetails;
   final String courseId;
   final String sectionId;
   final String lessonId;
+  final BuildContext buildContext;
 
   @override
   Widget build(BuildContext context) {
@@ -108,6 +110,7 @@ class QuizRulesScreenTemp extends StatelessWidget with text_with_button, utils {
                   "courseId": courseId,
                   "sectionId": sectionId,
                   "lessonId": lessonId,
+                  "buildContext": buildContext,
                 });
               },
               label: CustomStrings.start_quiz,

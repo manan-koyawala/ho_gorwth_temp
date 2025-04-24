@@ -1,4 +1,3 @@
-import 'dart:io';
 import 'package:graphql_flutter/graphql_flutter.dart';
 import 'package:udemy_x_ho_growth/utilities/package_export.dart';
 import 'package:udemy_x_ho_growth/models/my_course_details_model.dart';
@@ -14,7 +13,8 @@ class MyCourseDetailsBloc
 
   _loadMyCourseDetails(MyCourseDetailsLoadEvent event,
       Emitter<MyCourseDetailsState> emit) async {
-    emit(MyCourseDetailsLoadingState());
+    emit(MyCourseDetailsLoadingState(
+        callingAfterQuizResult: event.callingAfterQuizResult));
 
     await CommonLogic.isConnection().then((hasInternet) async {
       if (hasInternet) {
@@ -35,7 +35,8 @@ class MyCourseDetailsBloc
             MyCourseDetailsModel myCourseDetailsModel =
                 MyCourseDetailsModel.fromJson(result.data!);
             emit(MyCourseDetailsLoadedState(
-                myCourseDetailsModel: myCourseDetailsModel));
+                myCourseDetailsModel: myCourseDetailsModel,
+                callingAfterQuizResult: event.callingAfterQuizResult));
           }
         } catch (e, stacktrace) {
           emit(MyCourseDetailsErrorState(

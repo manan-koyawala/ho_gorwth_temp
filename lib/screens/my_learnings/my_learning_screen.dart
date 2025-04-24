@@ -50,6 +50,8 @@ class _MyLearningsScreenState extends State<MyLearningsScreen>
 
   List<MyCourseRecords> completedMyCourses = [];
 
+  late BuildContext buildContext;
+
   @override
   void initState() {
     allMyCourses.clear();
@@ -58,6 +60,8 @@ class _MyLearningsScreenState extends State<MyLearningsScreen>
     CommonSharedPreferences.setShowMyLearning(false);
     super.initState();
   }
+
+  List<MyCourseRecords>? myCourse;
 
   downloadCertificate(String course_name, String course_id) async {
     PermissionStatus permission =
@@ -109,7 +113,14 @@ class _MyLearningsScreenState extends State<MyLearningsScreen>
       "courseName": courseName,
       "courseAuthor": courseAuthor,
       "imageUrl": imageUrl,
+      "buildContext": buildContext,
     });
+  }
+
+  Future<void> _pullToRefresh() async {
+    buildContext
+        .read<MyCourseBloc>()
+        .add(MyCourseLoadEvent(callingFromDetailsPage: false));
   }
 
   @override
@@ -118,7 +129,8 @@ class _MyLearningsScreenState extends State<MyLearningsScreen>
     context.read<ButtonTabCubit>().resetButtonTab();
 
     return BlocProvider<MyCourseBloc>(
-      create: (context) => MyCourseBloc()..add(MyCourseLoadEvent()),
+      create: (context) =>
+          MyCourseBloc()..add(MyCourseLoadEvent(callingFromDetailsPage: false)),
       child: BlocConsumer<DownloadCertificateBloc, DownloadCertificateState>(
         listener: (context, state) {
           if (state is DownloadCertificateLoadingState) {
@@ -143,351 +155,319 @@ class _MyLearningsScreenState extends State<MyLearningsScreen>
           }
         },
         builder: (context, state) {
-          return SafeArea(
-            child: Scaffold(
-              backgroundColor: theme.canvasColor,
-              body: BlocConsumer<MyCourseBloc, MyCourseState>(
-                listener: (context, state) {},
-                builder: (context, state) {
-                  if (state is MyCourseNoInternetState) {
-                    return NoInternetRetry(
-                      onTap: () {
-                        context.read<MyCourseBloc>().add(MyCourseLoadEvent());
-                      },
-                    );
-                  } else if (state is MyCourseLoadingState) {
-                    printDebug(">>> MY COURSE LOADING...");
-                    return MyLearningScreenShimmerEffect();
-                  } else if (state is MyCourseLoadedState) {
-                    final myCourse = state.myCourseModel.getStudentCourses;
-
-                    if (myCourse != null && allMyCourses.isEmpty) {
-                      allMyCourses = myCourse;
-                      for (var record in myCourse) {
-                        if (record.status ==
-                            CustomStrings.mycourse_state_in_progress) {
-                          ongoingMyCourses.add(record);
+          return PopScope(
+            canPop: false,
+            onPopInvokedWithResult: (didPop, result) {
+              context.read<DashboardCubit>().changeIndicator(0);
+            },
+            child: SafeArea(
+              child: RefreshIndicator(
+                onRefresh: _pullToRefresh,
+                child: Scaffold(
+                  backgroundColor: theme.canvasColor,
+                  body: BlocConsumer<MyCourseBloc, MyCourseState>(
+                    listener: (context, state) {},
+                    builder: (context, state) {
+                      buildContext = context;
+                      if (state is MyCourseNoInternetState) {
+                        return NoInternetRetry(
+                          onTap: () {
+                            context.read<MyCourseBloc>().add(MyCourseLoadEvent(
+                                callingFromDetailsPage: false));
+                          },
+                        );
+                      } else if (state is MyCourseLoadingState) {
+                        if (state.callingFromDetailsPage) {
+                          return _myCourseList(theme);
                         }
-                        if (record.status ==
-                            CustomStrings.mycourse_state_completed) {
-                          completedMyCourses.add(record);
+
+                        printDebug(">>> MY COURSE LOADING...");
+                        return MyLearningScreenShimmerEffect();
+                      } else if (state is MyCourseLoadedState) {
+                        printDebug(">>> User My Learning data loaded");
+                        myCourse = state.myCourseModel.getStudentCourses;
+
+                        if (myCourse != null && allMyCourses.isEmpty) {
+                          allMyCourses = myCourse!;
+                          for (var record in myCourse!) {
+                            if (record.status ==
+                                CustomStrings.mycourse_state_in_progress) {
+                              ongoingMyCourses.add(record);
+                            }
+                            if (record.status ==
+                                CustomStrings.mycourse_state_completed) {
+                              completedMyCourses.add(record);
+                            }
+                          }
+
+                          printDebug(">>>MY COURSES ${myCourse!.length}");
+                          printDebug(
+                              ">>>ONGOING COURSES ${ongoingMyCourses.length}");
+                          printDebug(
+                              ">>>COMPLETED COURSES ${completedMyCourses.length}");
                         }
-                      }
 
-                      printDebug(">>>MY COURSES ${myCourse.length}");
-                      printDebug(
-                          ">>>ONGOING COURSES ${ongoingMyCourses.length}");
-                      printDebug(
-                          ">>>COMPLETED COURSES ${completedMyCourses.length}");
-                    }
-
-                    // * No courses
-                    if (myCourse == null || myCourse.isEmpty) {
-                      return Center(
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            text(
-                                text: CustomStrings.no_course_here,
-                                fontSize: 25,
-                                textColor: theme.cardColor,
-                                fontWeight: 7),
-                            sizeH10(),
-                            text(
-                              maxLines: 2,
-                              text: CustomStrings.no_course_here_sublabel,
-                              fontSize: 16,
-                              textAlign: TextAlign.center,
-                              textColor: theme.cardColor,
+                        // * No courses
+                        if (myCourse == null || myCourse!.isEmpty) {
+                          return Center(
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              children: [
+                                text(
+                                    text: CustomStrings.no_course_here,
+                                    fontSize: 25,
+                                    textColor: theme.cardColor,
+                                    fontWeight: 7),
+                                sizeH10(),
+                                text(
+                                  maxLines: 2,
+                                  text: CustomStrings.no_course_here_sublabel,
+                                  fontSize: 16,
+                                  textAlign: TextAlign.center,
+                                  textColor: theme.cardColor,
+                                ),
+                                sizeH(20),
+                                ThemeButton(
+                                  onTap: () {
+                                    context
+                                        .read<DashboardCubit>()
+                                        .resetIndicator();
+                                  },
+                                  label: "Explore courses",
+                                  w: getScreenWidth(context) / 2,
+                                  borderRadius: 20,
+                                )
+                              ],
                             ),
-                            sizeH(20),
-                            ThemeButton(
-                              onTap: () {
-                                context.read<DashboardCubit>().resetIndicator();
-                              },
-                              label: "Explore courses",
-                              w: getScreenWidth(context) / 2,
-                              borderRadius: 20,
-                            )
-                          ],
-                        ),
-                      );
-                    }
+                          );
+                        }
 
-                    return RemoveScrollViewColor(
-                        child: CP(
-                      h: 16,
-                      v: 16,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          CustomAppBar(
-                            title: CustomStrings.my_courses,
-                            showCart: false,
-                          ),
-                          sizeH10(),
-                          // * button tab
-                          ButtonTab(
-                            listValue: categoriesList,
-                            backgroundColor: theme.canvasColor,
-                            textColorActive: theme.splashColor,
-                            textColorInActive: theme.cardColor,
-                            onIndexChanged: (value) {
-                              changeIndex(value);
-                            },
-                            inActiveBorderColor: CustomColors.primaryColor,
-                            currentIndex: currentIndex,
-                            fontWeight: 5,
-                            textSize: 14,
-                            height: 40,
-                            padding: const EdgeInsets.symmetric(horizontal: 25),
-                            inActiveBackgroundColor: CustomColors.primaryColor,
-                          ),
-
-                          sizeH(10),
-                          currentIndex == 0
-                              ? Expanded(
-                                  child: ListView(
-                                  children: [
-                                    Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        sizeH(15),
-                                        text(
-                                            text: CustomStrings.my_courses,
-                                            fontSize: 26,
-                                            fontWeight: 7,
-                                            textColor: theme.cardColor),
-                                        sizeH25(),
-                                        ListView.builder(
-                                          physics:
-                                              NeverScrollableScrollPhysics(),
-                                          shrinkWrap: true,
-                                          itemCount: myCourse.length,
-                                          itemBuilder: (context, index) {
-                                            final course = myCourse[index];
-                                            String authors = course
-                                                .courseDetails.mentor
-                                                .map((m) => m.fullName)
-                                                .join(" | ");
-
-                                            return MyLearningProductView(
-                                                allowCertificateDownload: course
-                                                    .allowCertificateDownload,
-                                                label:
-                                                    course.courseDetails.name,
-                                                sub_label: authors,
-                                                image_url: course.courseDetails
-                                                    .images[0].original,
-                                                onCertificateClick: () =>
-                                                    downloadCertificate(
-                                                        course
-                                                            .courseDetails.name,
-                                                        course.courseId),
-                                                showCertificateButton:
-                                                    course.status ==
-                                                        CustomStrings
-                                                            .mycourse_state_completed,
-                                                showProgress: course.status ==
-                                                    CustomStrings
-                                                        .mycourse_state_in_progress,
-                                                showEntrolled: course.status ==
-                                                    CustomStrings
-                                                        .mycourse_state_enrolled,
-                                                progress: course.courseDetails
-                                                    .progressPercentage,
-                                                onTap: () {
-                                                  onCourseCliked(
-                                                      course.courseId,
-                                                      myCourse[index]
-                                                          .courseDetails
-                                                          .name,
-                                                      authors,
-                                                      course.courseDetails
-                                                          .images[0].original);
-                                                },
-                                                heroTag: 'mycourses$index');
-                                          },
-                                        )
-                                      ],
-                                    )
-                                  ],
-                                ))
-                              : currentIndex == 1
-                                  ? Expanded(
-                                      child: ListView(
-                                      children: [
-                                        Column(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                          children: [
-                                            sizeH(15),
-                                            text(
-                                                text: CustomStrings.my_courses,
-                                                fontSize: 26,
-                                                fontWeight: 7,
-                                                textColor: theme.cardColor),
-                                            sizeH25(),
-                                            ListView.builder(
-                                              physics:
-                                                  NeverScrollableScrollPhysics(),
-                                              shrinkWrap: true,
-                                              itemCount:
-                                                  ongoingMyCourses.length,
-                                              itemBuilder: (context, index) {
-                                                final course =
-                                                    ongoingMyCourses[index];
-                                                String authors = course
-                                                    .courseDetails.mentor
-                                                    .map((m) => m.fullName)
-                                                    .join(" | ");
-
-                                                return MyLearningProductView(
-                                                    allowCertificateDownload: course
-                                                        .allowCertificateDownload,
-                                                    label: course
-                                                        .courseDetails.name,
-                                                    sub_label: authors,
-                                                    image_url: course
-                                                        .courseDetails
-                                                        .images[0]
-                                                        .original,
-                                                    onCertificateClick:
-                                                        () =>
-                                                            downloadCertificate(
-                                                                course.courseDetails
-                                                                    .name,
-                                                                course
-                                                                    .courseId),
-                                                    showCertificateButton: course
-                                                            .status ==
-                                                        CustomStrings
-                                                            .mycourse_state_completed,
-                                                    showProgress: course
-                                                            .status ==
-                                                        CustomStrings
-                                                            .mycourse_state_in_progress,
-                                                    showEntrolled: course
-                                                            .status ==
-                                                        CustomStrings
-                                                            .mycourse_state_enrolled,
-                                                    progress: course
-                                                        .courseDetails
-                                                        .progressPercentage,
-                                                    onTap: () {
-                                                      onCourseCliked(
-                                                        course.courseId,
-                                                        myCourse[index]
-                                                            .courseDetails
-                                                            .name,
-                                                        authors,
-                                                        course.courseDetails
-                                                            .images[0].original,
-                                                      );
-                                                    },
-                                                    heroTag: 'mycourses$index');
-                                              },
-                                            )
-                                          ],
-                                        )
-                                      ],
-                                    ))
-                                  : Expanded(
-                                      child: ListView(
-                                      children: [
-                                        Column(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                          children: [
-                                            sizeH(15),
-                                            text(
-                                                text: CustomStrings.my_courses,
-                                                fontSize: 26,
-                                                fontWeight: 7,
-                                                textColor: theme.cardColor),
-                                            sizeH25(),
-                                            ListView.builder(
-                                              physics:
-                                                  NeverScrollableScrollPhysics(),
-                                              shrinkWrap: true,
-                                              itemCount:
-                                                  completedMyCourses.length,
-                                              itemBuilder: (context, index) {
-                                                final course =
-                                                    completedMyCourses[index];
-                                                String authors = course
-                                                    .courseDetails.mentor
-                                                    .map((m) => m.fullName)
-                                                    .join(" | ");
-
-                                                return MyLearningProductView(
-                                                    allowCertificateDownload: course
-                                                        .allowCertificateDownload,
-                                                    label: course
-                                                        .courseDetails.name,
-                                                    sub_label: authors,
-                                                    image_url: course
-                                                        .courseDetails
-                                                        .images[0]
-                                                        .original,
-                                                    onCertificateClick:
-                                                        () =>
-                                                            downloadCertificate(
-                                                                course.courseDetails
-                                                                    .name,
-                                                                course
-                                                                    .courseId),
-                                                    showCertificateButton: course
-                                                            .status ==
-                                                        CustomStrings
-                                                            .mycourse_state_completed,
-                                                    showProgress: course
-                                                            .status ==
-                                                        CustomStrings
-                                                            .mycourse_state_in_progress,
-                                                    showEntrolled: course
-                                                            .status ==
-                                                        CustomStrings
-                                                            .mycourse_state_enrolled,
-                                                    progress: course
-                                                        .courseDetails
-                                                        .progressPercentage,
-                                                    onTap: () {
-                                                      onCourseCliked(
-                                                        course.courseId,
-                                                        myCourse[index]
-                                                            .courseDetails
-                                                            .name,
-                                                        authors,
-                                                        course.courseDetails
-                                                            .images[0].original,
-                                                      );
-                                                    },
-                                                    heroTag: 'mycourses$index');
-                                              },
-                                            )
-                                          ],
-                                        )
-                                      ],
-                                    ))
-                        ],
-                      ),
-                    ));
-                  } else if (state is MyCourseErrorState) {
-                    printDebug(">>> MY COURSE ERROR ${state.errorMessage}");
-                    toast(CustomStrings.something_went_wrong);
-                    return MyLearningScreenShimmerEffect();
-                  }
-                  printDebug(">>> MY COURSE NOTHING TO SHOW");
-                  return MyLearningScreenShimmerEffect();
-                },
+                        return _myCourseList(theme);
+                      } else if (state is MyCourseErrorState) {
+                        printDebug(">>> MY COURSE ERROR ${state.errorMessage}");
+                        toast(state.errorMessage);
+                        return MyLearningScreenShimmerEffect();
+                      }
+                      printDebug(">>> MY COURSE NOTHING TO SHOW");
+                      return Container();
+                    },
+                  ),
+                ),
               ),
             ),
           );
         },
       ),
     );
+  }
+
+  RemoveScrollViewColor _myCourseList(ThemeData theme) {
+    return RemoveScrollViewColor(
+        child: CP(
+      h: 16,
+      v: 16,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          CustomAppBar(
+            title: CustomStrings.my_courses,
+            showCart: false,
+          ),
+          sizeH10(),
+          // * button tab
+          ButtonTab(
+            listValue: categoriesList,
+            backgroundColor: theme.canvasColor,
+            textColorActive: theme.splashColor,
+            textColorInActive: theme.cardColor,
+            onIndexChanged: (value) {
+              changeIndex(value);
+            },
+            inActiveBorderColor: CustomColors.primaryColor,
+            currentIndex: currentIndex,
+            fontWeight: 5,
+            textSize: 14,
+            height: 40,
+            padding: const EdgeInsets.symmetric(horizontal: 25),
+            inActiveBackgroundColor: CustomColors.primaryColor,
+          ),
+
+          sizeH(10),
+          currentIndex == 0
+              ? Expanded(
+                  child: ListView(
+                  children: [
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        sizeH(15),
+                        text(
+                            text: CustomStrings.my_courses,
+                            fontSize: 26,
+                            fontWeight: 7,
+                            textColor: theme.cardColor),
+                        sizeH25(),
+                        ListView.builder(
+                          physics: NeverScrollableScrollPhysics(),
+                          shrinkWrap: true,
+                          itemCount: myCourse!.length,
+                          itemBuilder: (context, index) {
+                            final course = myCourse![index];
+                            String authors = course.courseDetails.mentor
+                                .map((m) => m.fullName)
+                                .join(" | ");
+
+                            return MyLearningProductView(
+                                allowCertificateDownload:
+                                    course.allowCertificateDownload,
+                                label: course.courseDetails.name,
+                                sub_label: authors,
+                                image_url:
+                                    course.courseDetails.images[0].original,
+                                onCertificateClick: () => downloadCertificate(
+                                    course.courseDetails.name, course.courseId),
+                                showCertificateButton: course.status ==
+                                    CustomStrings.mycourse_state_completed,
+                                showProgress: course.status ==
+                                    CustomStrings.mycourse_state_in_progress,
+                                showEntrolled: course.status ==
+                                    CustomStrings.mycourse_state_enrolled,
+                                progress:
+                                    course.courseDetails.progressPercentage,
+                                onTap: () {
+                                  onCourseCliked(
+                                      course.courseId,
+                                      myCourse![index].courseDetails.name,
+                                      authors,
+                                      course.courseDetails.images[0].original);
+                                },
+                                heroTag: 'mycourses$index');
+                          },
+                        )
+                      ],
+                    )
+                  ],
+                ))
+              : currentIndex == 1
+                  ? Expanded(
+                      child: ListView(
+                      children: [
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            sizeH(15),
+                            text(
+                                text: CustomStrings.my_courses,
+                                fontSize: 26,
+                                fontWeight: 7,
+                                textColor: theme.cardColor),
+                            sizeH25(),
+                            ListView.builder(
+                              physics: NeverScrollableScrollPhysics(),
+                              shrinkWrap: true,
+                              itemCount: ongoingMyCourses.length,
+                              itemBuilder: (context, index) {
+                                final course = ongoingMyCourses[index];
+                                String authors = course.courseDetails.mentor
+                                    .map((m) => m.fullName)
+                                    .join(" | ");
+
+                                return MyLearningProductView(
+                                    allowCertificateDownload:
+                                        course.allowCertificateDownload,
+                                    label: course.courseDetails.name,
+                                    sub_label: authors,
+                                    image_url:
+                                        course.courseDetails.images[0].original,
+                                    onCertificateClick: () =>
+                                        downloadCertificate(
+                                            course.courseDetails.name,
+                                            course.courseId),
+                                    showCertificateButton: course.status ==
+                                        CustomStrings.mycourse_state_completed,
+                                    showProgress: course.status ==
+                                        CustomStrings
+                                            .mycourse_state_in_progress,
+                                    showEntrolled: course.status ==
+                                        CustomStrings.mycourse_state_enrolled,
+                                    progress:
+                                        course.courseDetails.progressPercentage,
+                                    onTap: () {
+                                      onCourseCliked(
+                                        course.courseId,
+                                        myCourse![index].courseDetails.name,
+                                        authors,
+                                        course.courseDetails.images[0].original,
+                                      );
+                                    },
+                                    heroTag: 'mycourses$index');
+                              },
+                            )
+                          ],
+                        )
+                      ],
+                    ))
+                  : Expanded(
+                      child: ListView(
+                      children: [
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            sizeH(15),
+                            text(
+                                text: CustomStrings.my_courses,
+                                fontSize: 26,
+                                fontWeight: 7,
+                                textColor: theme.cardColor),
+                            sizeH25(),
+                            ListView.builder(
+                              physics: NeverScrollableScrollPhysics(),
+                              shrinkWrap: true,
+                              itemCount: completedMyCourses.length,
+                              itemBuilder: (context, index) {
+                                final course = completedMyCourses[index];
+                                String authors = course.courseDetails.mentor
+                                    .map((m) => m.fullName)
+                                    .join(" | ");
+
+                                return MyLearningProductView(
+                                    allowCertificateDownload:
+                                        course.allowCertificateDownload,
+                                    label: course.courseDetails.name,
+                                    sub_label: authors,
+                                    image_url:
+                                        course.courseDetails.images[0].original,
+                                    onCertificateClick: () =>
+                                        downloadCertificate(
+                                            course.courseDetails.name,
+                                            course.courseId),
+                                    showCertificateButton: course.status ==
+                                        CustomStrings.mycourse_state_completed,
+                                    showProgress: course.status ==
+                                        CustomStrings
+                                            .mycourse_state_in_progress,
+                                    showEntrolled: course.status ==
+                                        CustomStrings.mycourse_state_enrolled,
+                                    progress:
+                                        course.courseDetails.progressPercentage,
+                                    onTap: () {
+                                      onCourseCliked(
+                                        course.courseId,
+                                        myCourse![index].courseDetails.name,
+                                        authors,
+                                        course.courseDetails.images[0].original,
+                                      );
+                                    },
+                                    heroTag: 'mycourses$index');
+                              },
+                            )
+                          ],
+                        )
+                      ],
+                    ))
+        ],
+      ),
+    ));
   }
 }

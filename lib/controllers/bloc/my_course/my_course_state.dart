@@ -6,7 +6,11 @@ sealed class MyCourseState {}
 
 final class MyCourseInitialState extends MyCourseState {}
 
-final class MyCourseLoadingState extends MyCourseState {}
+final class MyCourseLoadingState extends MyCourseState {
+  final bool callingFromDetailsPage;
+
+  MyCourseLoadingState({required this.callingFromDetailsPage});
+}
 
 final class MyCourseLoadedState extends MyCourseState {
   final MyCourseModel myCourseModel;
