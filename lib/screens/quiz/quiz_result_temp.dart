@@ -93,6 +93,9 @@ class QuizResultScreenTemp extends StatelessWidget
                   double totalPossibleMarks = 0;
                   double obtainedPercentage = 0;
 
+                  int totalQuizMarks = details.questionAnswer
+                      .fold(0, (sum, e) => sum + int.parse(e.mark));
+
                   for (var q in details.questionAnswer) {
                     int totalMark =
                         int.parse(q.mark); // Convert string mark to integer
@@ -149,7 +152,7 @@ class QuizResultScreenTemp extends StatelessWidget
                               sizeH25(),
                               text(
                                   text:
-                                      "Previous score : ${formatMarks(totalMarks)}/${formatMarks(totalPossibleMarks)}",
+                                      "Previous score : ${formatMarks(totalMarks)}/${formatMarks(totalQuizMarks.toDouble())}",
                                   fontSize: 22,
                                   textColor: theme.cardColor,
                                   fontWeight: 7),
