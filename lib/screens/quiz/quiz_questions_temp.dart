@@ -9,19 +9,22 @@ import 'package:udemy_x_ho_growth/controllers/bloc/submit_quiz/submit_quiz_event
 import 'package:udemy_x_ho_growth/controllers/bloc/submit_quiz/submit_quiz_state.dart';
 
 class QuizQuestionsScreenTemp extends StatefulWidget {
-  const QuizQuestionsScreenTemp(
-      {super.key,
-      required this.quizDetails,
-      required this.courseId,
-      required this.sectionId,
-      required this.lessonId,
-      required this.buildContext});
+  const QuizQuestionsScreenTemp({
+    super.key,
+    required this.quizDetails,
+    required this.courseId,
+    required this.sectionId,
+    required this.lessonId,
+    required this.buildContext,
+    required this.eligiblePercentageForCertificate,
+  });
 
   final MyCourseDetailsQuiz quizDetails;
   final String courseId;
   final String sectionId;
   final String lessonId;
   final BuildContext buildContext;
+  final double eligiblePercentageForCertificate;
 
   @override
   State<QuizQuestionsScreenTemp> createState() => _QuizQuestionsScreenState();
@@ -531,6 +534,8 @@ class _QuizQuestionsScreenState extends State<QuizQuestionsScreenTemp>
       "quizId": widget.quizDetails.id,
       "isTimeUp": isTimeUp,
       "buildContext": widget.buildContext,
+      "eligiblePercentageForCertificate":
+          widget.eligiblePercentageForCertificate,
     });
   }
 }

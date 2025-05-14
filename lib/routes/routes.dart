@@ -127,7 +127,9 @@ MaterialPageRoute<dynamic> contoller(RouteSettings routes) {
             courseId: args["courseId"],
             sectionId: args["sectionId"],
             lessonId: args["lessonId"],
-            buildContext: args["buildContext"]),
+            buildContext: args["buildContext"],
+            eligiblePercentageForCertificate:
+                args["eligiblePercentageForCertificate"]),
       );
 
     case quizQuestionScreen:
@@ -141,6 +143,8 @@ MaterialPageRoute<dynamic> contoller(RouteSettings routes) {
         sectionId: args["sectionId"],
         lessonId: args["lessonId"],
         buildContext: args["buildContext"],
+        eligiblePercentageForCertificate:
+            args["eligiblePercentageForCertificate"],
       ));
     case quizResultScreen:
       final args = routes.arguments as Map?;
@@ -158,6 +162,8 @@ MaterialPageRoute<dynamic> contoller(RouteSettings routes) {
         quizId: args["quizId"],
         isTimeUp: args["isTimeUp"],
         buildContext: args["buildContext"],
+        eligiblePercentageForCertificate:
+            args["eligiblePercentageForCertificate"],
       ));
     case courseEnrollSuccessScreen:
       final args = routes.arguments as Map?;

@@ -54,6 +54,7 @@ class MyCourseDetailsRecords {
 class MyCourseDetailsOtherDetails {
   final String name;
   final bool hasCertificate;
+  final double eligibleMarksForCertificate;
   final double progressPercentage;
   final CourseType courseType;
   final List<Images> images;
@@ -72,6 +73,7 @@ class MyCourseDetailsOtherDetails {
     required this.name,
     required this.progressPercentage,
     required this.images,
+    required this.eligibleMarksForCertificate,
   });
 
   factory MyCourseDetailsOtherDetails.fromJson(Map<String, dynamic> json) {
@@ -93,6 +95,10 @@ class MyCourseDetailsOtherDetails {
         .toList();
     return MyCourseDetailsOtherDetails(
       name: json["name"] ?? "",
+      eligibleMarksForCertificate:
+          json["eligiblePercentageForCertificate"] == null
+              ? 0.0
+              : json["eligiblePercentageForCertificate"].toDouble(),
       progressPercentage: (json["progressPercentage"] ?? 0.0).toDouble(),
       images: images,
       hasCertificate: json["hasCertificate"] ?? false,

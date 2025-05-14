@@ -22,6 +22,7 @@ class QuizResultScreenTemp extends StatelessWidget
     required this.quizId,
     required this.isTimeUp,
     required this.buildContext,
+    required this.eligiblePercentageForCertificate,
   });
   final List<MyCourseDetailsQuestions> questions;
   final MyCourseDetailsQuiz quizDetails;
@@ -31,6 +32,7 @@ class QuizResultScreenTemp extends StatelessWidget
   final String quizId;
   final bool isTimeUp;
   final BuildContext buildContext;
+  final double eligiblePercentageForCertificate;
 
   final date = DateFormat('dd MMMM yyyy').format(DateTime.now());
 
@@ -85,12 +87,6 @@ class QuizResultScreenTemp extends StatelessWidget
                   printDebug(">>>Question ${details.questionAnswer.length}");
                   double totalMarks = 0;
 
-                  printDebug(
-                      ">>> required percentage ${quizDetails.eligibleMarksForCertificate}");
-
-                  double percentageRequired =
-                      quizDetails.eligibleMarksForCertificate.toDouble();
-                  double totalPossibleMarks = 0;
                   double obtainedPercentage = 0;
 
                   int totalQuizMarks = details.questionAnswer
@@ -122,16 +118,8 @@ class QuizResultScreenTemp extends StatelessWidget
 
                     totalMarks += (totalMark *
                         (correctSelections / q.correctAnswer.length));
-
-                    totalPossibleMarks = details.questionAnswer.fold(
-                        0,
-                        (sum, q) =>
-                            sum + int.parse(q.mark)); // Sum of all marks
-                    obtainedPercentage = (totalMarks / totalPossibleMarks) *
-                        100; // Calculate obtained percentage
-
-                    printDebug(">>>Quiz Submit time ${details.quizSubmitTime}");
                   }
+                  obtainedPercentage = (totalMarks / totalQuizMarks) * 100;
                   return CP(
                     h: 16,
                     child: Column(
@@ -150,12 +138,20 @@ class QuizResultScreenTemp extends StatelessWidget
                                 textColor: theme.focusColor,
                               ),
                               sizeH25(),
-                              text(
-                                  text:
-                                      "Previous score : ${formatMarks(totalMarks)}/${formatMarks(totalQuizMarks.toDouble())}",
-                                  fontSize: 22,
-                                  textColor: theme.cardColor,
-                                  fontWeight: 7),
+                              (obtainedPercentage <
+                                      eligiblePercentageForCertificate)
+                                  ? text(
+                                      text:
+                                          "Previous score : ${formatMarks(totalMarks)}/${formatMarks(totalQuizMarks.toDouble())}",
+                                      fontSize: 22,
+                                      textColor: theme.cardColor,
+                                      fontWeight: 7)
+                                  : text(
+                                      text:
+                                          "Your score : ${formatMarks(totalMarks)}/${formatMarks(totalQuizMarks.toDouble())}",
+                                      fontSize: 22,
+                                      textColor: theme.cardColor,
+                                      fontWeight: 7),
                               sizeH25(),
                               if (isTimeUp)
                                 text(
@@ -163,11 +159,11 @@ class QuizResultScreenTemp extends StatelessWidget
                                     fontSize: 22,
                                     fontWeight: 7,
                                     textColor: Colors.red),
-                              (quizDetails.eligibleMarksForCertificate > 0 &&
-                                      obtainedPercentage >= percentageRequired)
+                              (obtainedPercentage <
+                                      eligiblePercentageForCertificate)
                                   ? text(
                                       text:
-                                          "Required Percentage is ${quizDetails.eligibleMarksForCertificate.toString()}%",
+                                          "Required Percentage is ${formatMarks(eligiblePercentageForCertificate)}%",
                                       fontSize: 20,
                                       textColor: theme.focusColor,
                                       fontWeight: 7)

@@ -23,6 +23,7 @@ class MyCourseDetailsQuery {
       completedDatetime
       allow_certificate_download
       course{
+        eligiblePercentageForCertificate
         hasCertificate
         name
         description

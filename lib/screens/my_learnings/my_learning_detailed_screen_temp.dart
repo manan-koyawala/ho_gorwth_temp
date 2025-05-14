@@ -57,6 +57,7 @@ class _MyLearningDetailedScreenState extends State<MyLearningDetailedScreenTemp>
   List<String> courseSkills = [];
   bool canDownloadCertificate = false;
   bool hasCertificate = false;
+  double eligiblePercentageForCertificate = 0.0;
 
   List<MyCourseDetailsSection> courseSections = [];
 
@@ -291,6 +292,14 @@ class _MyLearningDetailedScreenState extends State<MyLearningDetailedScreenTemp>
                             .courseDetails
                             .hasCertificate;
 
+                        eligiblePercentageForCertificate =
+                            myCourseDetailsModel[0]
+                                .courseDetails
+                                .eligibleMarksForCertificate;
+
+                        printDebug(
+                            ">>> Eligible ceritificate ${myCourseDetailsModel[0].courseDetails.eligibleMarksForCertificate}");
+
                         return _myLearningDetailsList(theme);
                       } else if (state is MyCourseDetailsNoInternetState) {
                         toast(CustomStrings.no_internet);
@@ -358,6 +367,8 @@ class _MyLearningDetailedScreenState extends State<MyLearningDetailedScreenTemp>
                             "sectionId": updateSectionId,
                             "lessonId": updateLessonId,
                             "buildContext": detailsContext,
+                            "eligiblePercentageForCertificate":
+                                eligiblePercentageForCertificate,
                           });
                         },
                       ),
